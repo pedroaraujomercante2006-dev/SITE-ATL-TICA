@@ -14,8 +14,8 @@
    - "id" é o nome interno do item: sem espaço nem acento, e não pode
      repetir. Não mude o id de um item que já está à venda.
    - "foto": caminho de uma foto dentro da pasta fotos/, por exemplo
-     "fotos/camisa-2027.jpg". Deixe null para usar o desenho padrão.
-   - "desenho" (usado quando não há foto): card, ticket, shirt, sweater,
+     "fotos/camisa-2027.jpg". Deixe null para mostrar uma etiqueta com o nome do item.
+   - "desenho" (tipo do item, aparece quando não há foto): card, ticket, shirt, sweater,
      pants, shorts, mug, band, pin, kit.
    - "custo" só aparece para a diretoria (para calcular o lucro).
 
