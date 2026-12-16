@@ -221,7 +221,9 @@ section.sec{padding:56px 0;border-top:1px solid var(--line)}
 .socio-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,400px);gap:32px;align-items:center}
 #g-socio{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:none}
 #g-socio .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;gap:0}
-#g-socio .card:last-child{border-color:rgba(242,194,48,.55);background:linear-gradient(180deg,#1b1e5c,var(--card))}
+#g-socio .card.featured,#g-socio .card:last-child{border-color:rgba(242,194,48,.58);background:linear-gradient(180deg,#1b1e5c,var(--card));box-shadow:0 16px 36px rgba(4,5,24,.45),0 0 0 1px rgba(242,194,48,.16) inset}
+.plan-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-bottom:10px;padding:4px 9px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-2);background:rgba(242,194,48,.14);border:1px solid rgba(242,194,48,.42)}
+.plan-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(242,194,48,.85)}
 #g-socio .pic{display:none}
 #g-socio h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;line-height:1.05}
 #g-socio .desc{margin-top:4px;flex:0}
@@ -248,7 +250,7 @@ section.sec{padding:56px 0;border-top:1px solid var(--line)}
 .c3d-chip{display:flex;align-items:center;gap:8px}
 .c3d-tag{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(242,194,48,.45);background:rgba(242,194,48,.1);padding:4px 7px;border-radius:4px}
 .c3d-mid{margin:auto 0}
-.c3d-title{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(26px,5vw,32px);line-height:.95;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(120deg,#fff 20%,var(--gold-2) 65%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c3d-title{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(26px,5vw,32px);line-height:1.18;padding-top:.14em;margin-top:-.1em;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(120deg,#fff 20%,var(--gold-2) 65%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .c3d-nm{display:block;margin-top:5px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#dfe2fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .c3d-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .c3d-meta{display:flex;gap:16px}
@@ -773,7 +775,7 @@ html.lenis,html.lenis body{height:auto}
                 </div>
               </div>
               <div class="c3d-mid">
-                <div class="c3d-title">Sócio Croco</div>
+                <div class="c3d-title">SÓCIO CROCO</div>
                 <span class="c3d-nm" id="c3dName">Seu nome aqui</span>
               </div>
               <div class="c3d-foot">
@@ -826,7 +828,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="tabs prod-tabs rv" role="tablist" aria-label="Categoria dos produtos">
       <button type="button" role="tab" id="ctab-vestimentas" aria-selected="true" aria-controls="g-produto" data-ctab="vestimentas">Vestimentas</button>
       <button type="button" role="tab" id="ctab-acessorios" aria-selected="false" aria-controls="g-produto" data-ctab="acessorios">Acessórios</button>
-      <button type="button" role="tab" id="ctab-produtos" aria-selected="false" aria-controls="g-produto" data-ctab="produtos">Produtos</button>
+      <button type="button" role="tab" id="ctab-produtos" aria-selected="false" aria-controls="g-produto" data-ctab="produtos">Canecas e Kits</button>
     </div>
     <div class="prod-subtabs rv" id="prodSubtabs" role="tablist" aria-label="Gênero de vestimentas">
       <button type="button" role="tab" id="gtab-masculino" aria-selected="true" aria-controls="g-produto" data-gtab="masculino">Masculino</button>
@@ -998,7 +1000,7 @@ const $=s=>document.querySelector(s);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const rid=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint32Array(n);crypto.getRandomValues(b);return [...b].map(x=>a[x%a.length]).join('')};
 const SEC={socio:'Plano sócio',ingresso:'Ingressos',produto:'Produtos'};
-const PCAT={vestimentas:'Vestimentas',acessorios:'Acessórios',produtos:'Produtos'};
+const PCAT={vestimentas:'Vestimentas',acessorios:'Acessórios',produtos:'Canecas e Kits'};
 const GEN={masculino:'Masculino',feminino:'Feminino',unissex:'Unissex'};
 const CATS=['Vendas','Eventos','Fornecedores','Marketing','Outros'];
 const FORMAS=['Pix','Dinheiro','Cartão','Transferência'];
@@ -1064,11 +1066,70 @@ const DT=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'';
 const ms=t=>t?new Date(t).getTime():undefined;
 const dbErr=e=>['P0001','P0002','28000','42501'].includes(e?.code)?e.message:/rate|limit|seconds/i.test(e?.message||'')?'Muitas tentativas. Espere um minuto e tente de novo.':'Algo deu errado. Confira a internet e tente de novo.';
 function pixFake(o){return '00020126580014BR.GOV.BCB.PIX0136exemplo-atletica-univaco5204000053039865405'+Number(o.total).toFixed(2)+'5802BR5925ATLETICA MEDICINA UNIVACO6008IPATINGA62090505'+String(o.id).replace('-','')+'6304TEST'}
+const SKEY='aamu-res-sid-v1';
+const RES_SID=(()=>{try{let s=localStorage.getItem(SKEY);if(s&&/^[A-Za-z0-9_-]{16,64}$/.test(s))return s;s=rid(24);localStorage.setItem(SKEY,s);return s}catch(e){return rid(24)}})();
+let dbResCapable=true,cartSyncQ=Promise.resolve(),cartSyncBusy=0,cartHasSyncedOnce=false,lastSyncedCart={},lastSyncedExp=0;
+const isMissingRpc=e=>!!e&&(e.code==='PGRST202'||e.code==='42883'||/Could not find the function/i.test(e.message||''));
+const hasStockedItems=c=>Object.keys(c||{}).some(k=>{const it=item(k);return it&&it.estoque!=null});
+const cartPayload=c=>Object.entries(c||{}).filter(([,q])=>q>0).map(([k,q])=>({id:k.split(':')[0],tamanho:sz(k),qtd:q}));
+function liberarReservaDb(){
+  lastSyncedCart={};lastSyncedExp=0;
+  if(!sb||!dbResCapable)return Promise.resolve();
+  return sb.rpc('liberar_reserva_carrinho',{p_sessao:RES_SID}).then(({error})=>{if(isMissingRpc(error))dbResCapable=false}).catch(()=>{});
+}
+function syncCartDb(silent=false){
+  if(!sb||!dbResCapable)return Promise.resolve();
+  cartSyncQ=cartSyncQ.then(async()=>{
+    cartSyncBusy++;
+    try{
+      const snap={...cart};
+      if(!Object.keys(snap).length||!hasStockedItems(snap)){
+        const {error}=await sb.rpc('liberar_reserva_carrinho',{p_sessao:RES_SID});
+        if(isMissingRpc(error)){dbResCapable=false;return}
+        lastSyncedCart={...snap};lastSyncedExp=Object.keys(snap).length?cartExp:0;
+        if(!Object.keys(snap).length){cartExp=0;saveCart()}
+        await dbItens().catch(()=>{});
+        if(curPage==='loja')renderShop();
+        syncResBar();
+        return;
+      }
+      const {data,error}=await sb.rpc('reservar_carrinho',{p_sessao:RES_SID,p_itens:cartPayload(snap)});
+      if(isMissingRpc(error)){dbResCapable=false;return}
+      if(error){
+        cart={...lastSyncedCart};
+        cartExp=Object.keys(cart).length?lastSyncedExp:0;
+        saveCart();
+        await dbItens().catch(()=>{});
+        renderShop();
+        if(sheetProdId&&$('#modal').classList.contains('on'))openProductSheet(sheetProdId);
+        if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
+        else syncResBar();
+        if(!silent){haptic([14,35,14]);toast(dbErr(error),'warn')}
+        return;
+      }
+      cartHasSyncedOnce=true;
+      lastSyncedCart={...snap};
+      const srvExp=data?.[0]?.expira_em?ms(data[0].expira_em):0;
+      if(srvExp>Date.now()){cartExp=srvExp;lastSyncedExp=srvExp;saveCart()}
+      else lastSyncedExp=cartExp;
+      syncResBar();
+      dbItens().then(()=>{if(curPage==='loja')renderShop()},()=>{});
+    }finally{cartSyncBusy=Math.max(0,cartSyncBusy-1)}
+  }).catch(()=>{});
+  return cartSyncQ;
+}
 async function dbItens(){
   const custo=can('produtos')||can('estoque')||can('venda');
-  const [cat,disp]=await Promise.all([custo?sb.from('itens').select('*').eq('ativo',true).order('ordem'):sb.from('catalogo').select('*').order('ordem'),sb.rpc('disponibilidade')]);
+  const catReq=custo?sb.from('itens').select('*').eq('ativo',true).order('ordem'):sb.from('catalogo').select('*').order('ordem');
+  const dispReq=dbResCapable?sb.rpc('disponibilidade',{p_sessao:RES_SID}):sb.rpc('disponibilidade');
+  let [cat,disp]=await Promise.all([catReq,dispReq]);
+  if(disp.error&&dbResCapable&&isMissingRpc(disp.error)){dbResCapable=false;disp=await sb.rpc('disponibilidade')}
   if(cat.error)throw cat.error;if(disp.error)throw disp.error;
-  const est={};for(const e of disp.data)(est[e.item_id]??=[]).push(e);
+  const est={};let srvExp=0;
+  for(const e of disp.data){
+    (est[e.item_id]??=[]).push(e);
+    if(e.minha_expira_em){const t=ms(e.minha_expira_em);if(t>srvExp)srvExp=t}
+  }
   S.items=cat.data.map(x=>{
     const es=est[x.id]||[];
     const i={id:x.id,sec:x.secao,art:x.desenho||(x.secao==='ingresso'?'ticket':x.secao==='socio'?'card':'kit'),nome:x.nome,desc:x.descricao||'',preco:+x.preco,custo:+(x.custo||0),img:x.foto||null,...(Number(x.preco_socio)>0?{precoSocio:+x.preco_socio}:{}),...(Number(x.lote_total)>0?{loteTotal:+x.lote_total}:{}),estoque:es.length?es.reduce((a,e)=>a+e.quantidade,0):null,ordem:x.ordem};
@@ -1077,6 +1138,18 @@ async function dbItens(){
     i.res=Object.fromEntries(es.map(e=>[e.tamanho,e.quantidade-e.disponivel]));
     for(const k of ['beneficios','categoria','genero','data','hora','local'])if(x[k]!=null)i[k]=k==='data'?String(x[k]).slice(0,10):x[k];
     return i});
+  if(dbResCapable&&!cartSyncBusy&&hasStockedItems(cart)){
+    if(srvExp>Date.now()){
+      cartExp=srvExp;lastSyncedCart={...cart};lastSyncedExp=srvExp;cartHasSyncedOnce=true;saveCart();syncResBar();
+    }else if(cartHasSyncedOnce){
+      cart={};lastSyncedCart={};lastSyncedExp=0;cartExp=0;cartExpired=true;saveCart();
+      if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
+      else syncResBar();
+      toast(`Reserva de ${RES_MIN} min expirou. Os itens voltaram para a loja.`,'warn');
+    }else{
+      syncCartDb(true);
+    }
+  }
 }
 async function dbSessao(){
   const {data}=await sb.auth.getSession();sess=data.session;
@@ -1207,7 +1280,7 @@ async function authSubmitDb(id){
     }
   }finally{if(btn&&document.body.contains(btn))btn.disabled=false}
 }
-async function sairDb(){await sb.auth.signOut();cart={};await carregar();location.hash='loja';toast('Você saiu da conta.')}
+async function sairDb(){await liberarReservaDb();await sb.auth.signOut();cart={};cartExp=0;cartExpired=false;saveCart();await carregar();location.hash='loja';toast('Você saiu da conta.')}
 async function excluirDb(){
   const {error}=await sb.rpc('excluir_minha_conta');
   if(error)return toast(dbErr(error));
@@ -1223,10 +1296,17 @@ async function salvarDadosDb(){
 }
 async function checkoutDb(){
   const btn=document.querySelector('[form="fCheck"]');if(btn){btn.disabled=true;btn.textContent='Reservando…'}
-  const itens=Object.entries(cart).map(([k,q])=>({id:k.split(':')[0],tamanho:sz(k),qtd:q}));
-  const {data,error}=await sb.rpc('criar_pedido',{p_itens:itens,p_avisar_whats:!!$('#cWaOk')?.checked});
-  if(error){await dbItens().catch(()=>{});renderShop();renderCart();$('#cErr').textContent=dbErr(error);return}
-  cart={};cartExp=0;cartExpired=false;try{saveCart()}catch(e){}curOrder=data[0].id;
+  await cartSyncQ.catch(()=>{});
+  const itens=cartPayload(cart);
+  if(!itens.length){renderCart();return}
+  const args={p_itens:itens,p_avisar_whats:!!$('#cWaOk')?.checked,...(dbResCapable?{p_sessao:RES_SID}:{})};
+  let {data,error}=await sb.rpc('criar_pedido',args);
+  if(error&&dbResCapable&&isMissingRpc(error)){
+    dbResCapable=false;
+    ({data,error}=await sb.rpc('criar_pedido',{p_itens:itens,p_avisar_whats:!!$('#cWaOk')?.checked}));
+  }
+  if(error){await dbItens().catch(()=>{});renderShop();renderCart();if($('#cErr'))$('#cErr').textContent=dbErr(error);return}
+  cart={};lastSyncedCart={};lastSyncedExp=0;cartHasSyncedOnce=false;cartExp=0;cartExpired=false;try{saveCart()}catch(e){}curOrder=data[0].id;
   await Promise.all([dbConta(),dbItens()]).catch(()=>{});
   renderShop();renderPix();
 }
@@ -1704,7 +1784,7 @@ function renderShop(){
         </div></article>`}
       const inCart=cart[i.id]||0;
       const btn=sold?`<button disabled>Esgotado</button>`:inCart?`<div class="qty"><button data-dec="${esc(i.id)}" aria-label="Menos um">−</button><output>${inCart}</output><button data-inc="${esc(i.id)}" aria-label="Mais um" ${inCart>=a||i.sec==='socio'?'disabled':''}>+</button><span class="note">no carrinho</span></div>`:`<button class="${s==='produto'?'b-ghost':'b-gold'}" data-inc="${esc(i.id)}">${s==='socio'?'Escolher plano':'Adicionar'}</button>`;
-      if(s==='socio'){return `<article class="card"><div class="body"><h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p><div class="price">${brl(i.preco)}</div>${i.beneficios?`<ul>${i.beneficios.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${btn}</div></article>`}
+      if(s==='socio'){const isAnual=i.id==='socio-anual'||/anual/i.test(i.nome);return `<article class="card${isAnual?' featured':''}"><div class="body">${isAnual?'<span class="plan-badge">Mais vantajoso</span>':''}<h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p><div class="price">${brl(i.preco)}</div>${i.beneficios?`<ul>${i.beneficios.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${btn}</div></article>`}
       if(s==='ingresso'){
         const dp=passDateParts(i),lot=lotInfo(i),dtTxt=[dp?dp.full:'',i.hora||''].filter(Boolean).join(' · ')||'Data a definir',locTxt=i.local||'Local a confirmar';
         return `<article class="card">
@@ -1767,6 +1847,7 @@ function add(id,d){
   if(sheetProdId&&$('#modal').classList.contains('on'))openProductSheet(sheetProdId);
   if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
   else syncResBar();
+  if(sb)syncCartDb();
 }
 
 /* carrinho e checkout */
@@ -1781,6 +1862,7 @@ function expireCart(notify=true){
   if(!Object.keys(cart).length){if(cartExp){cartExp=0;saveCart()}return false}
   if(cartExp&&Date.now()>=cartExp){
     cart={};cartExp=0;cartExpired=true;saveCart();
+    if(sb)liberarReservaDb().then(()=>dbItens().then(()=>{if(curPage==='loja')renderShop()},()=>{}));
     renderShop();
     if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
     if(notify)toast(`Reserva de ${RES_MIN} min expirou. Os itens voltaram para a loja.`);
@@ -1798,7 +1880,10 @@ function syncResBar(){
   else if(view==='pix'){
     const o=S.orders.find(x=>x.id===curOrder);
     if(o&&o.status==='aguardando'){
-      if(Date.now()>=o.expira){expire();renderPix();renderShop();ensureResLoop();return}
+      if(Date.now()>=o.expira){
+        if(sb){o.status='expirado';Promise.all([dbConta(),dbItens()]).then(()=>{renderPix();renderShop()},()=>{});renderPix();ensureResLoop();return}
+        expire();renderPix();renderShop();ensureResLoop();return
+      }
       exp=o.expira;mode='pix';
     }
   }
@@ -2235,7 +2320,7 @@ document.addEventListener('click',e=>{
   if(d.baixa){const pk=(S.pickups||[]).find(p=>p.code===d.baixa);if(pk&&pk.status!=='retirado'){pk.status='retirado';pk.retiradoEm=Date.now();pk.entreguePor=S.user?.email;save();haptic(12);renderAdm();toast('Retirada marcada como entregue.','ok')}return}
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
   else if(d.go){haptic(10);goSec(d.go)}
-  else if(b.id==='openCart'){haptic(10);renderCart();openDrawer()}
+  else if(b.id==='openCart'){haptic(10);renderCart();openDrawer();if(sb)dbItens().then(()=>{if(curPage==='loja')renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart()},()=>{})}
   else if(b.id==='closeCart'||b.id==='keep'){haptic(10);closeDrawer();location.hash='loja'}
   else if(b.id==='goSocioCart'){haptic(10);closeDrawer();if(location.hash!=='#socios')location.hash='socios';else goSec('s-socio')}
   else if(b.id==='copyPix'){haptic(10);navigator.clipboard?.writeText($('#pixCode').value).then(()=>toast('Código Pix copiado.','ok'),()=>{$('#pixCode').select();toast('Selecione e copie o código.','warn')})}
@@ -2316,7 +2401,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 addEventListener('hashchange',route);
-if(sb){$('#protoTxt').textContent='o login é real; o Pix e o WhatsApp ainda são simulados (nada é cobrado).';iniciarDb();setInterval(()=>{if(!document.hidden&&curPage==='loja'&&!$('#modal').classList.contains('on'))dbItens().then(renderShop,()=>{})},60000)}
+if(sb){$('#protoTxt').textContent='o login é real; o Pix e o WhatsApp ainda são simulados (nada é cobrado).';iniciarDb();setInterval(()=>{if(!document.hidden&&curPage==='loja'&&!$('#modal').classList.contains('on'))dbItens().then(()=>{renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart()},()=>{})},20000)}
 /* destaca no menu a seção da loja que está na tela */
 
 /* menu suspenso da Loja */
@@ -2334,7 +2419,7 @@ let secRaf=0;function markSec(){secRaf=0;if(!$('#p-loja').classList.contains('on
   document.querySelectorAll('nav a[data-s]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===cur))}
 addEventListener('scroll',()=>{if(!secRaf)secRaf=requestAnimationFrame(markSec)},{passive:true});
 setInterval(()=>{const before=S.orders.filter(o=>o.status==='aguardando').length;expire();if(S.orders.filter(o=>o.status==='aguardando').length!==before&&location.hash.slice(1)!=='diretoria')renderShop()},15000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncResBar()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncResBar();if(sb&&curPage==='loja')dbItens().then(()=>{renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart()},()=>{})}});
 renderAcctBtn();
 route();
 syncResBar();
