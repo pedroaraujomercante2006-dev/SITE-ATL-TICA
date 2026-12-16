@@ -595,6 +595,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .rep-table tfoot td,.rep-table tfoot th{border-top:2px solid rgba(242,194,48,.42);border-bottom:0;font-weight:800;color:var(--ink);background:rgba(242,194,48,.07);padding-top:12px;padding-bottom:12px}
 .rep-table tfoot td.n{color:var(--gold-2)}
 .rep-st-pair{display:inline-flex;gap:5px;flex-wrap:wrap}
+.rep-demo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;margin:14px 0 0;border-radius:var(--r);background:rgba(242,194,48,.11);border:1px dashed rgba(242,194,48,.46);font-size:13.5px;color:var(--ink)}
+.rep-demo-bar b{color:var(--gold-2)}
 .rep-print-hd{display:none}
 @media(max-width:600px){
   .rep-table tfoot tr{background:rgba(242,194,48,.08);border-radius:8px;padding:10px 12px;margin-top:8px}
@@ -603,7 +605,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 }
 @media print{
   @page{margin:14mm}
-  body::before,body::after,.proto,header,footer,.pghead,.who,.tabs,.rep-controls,.rep-bar,.toast,.scrim,.drawer,.modal,.qrfocus,.imgzoom,.splash,.confetti-cv,.skip{display:none!important}
+  body::before,body::after,.proto,header,footer,.pghead,.who,.tabs,.rep-controls,.rep-bar,.rep-demo-bar,.toast,.scrim,.drawer,.modal,.qrfocus,.imgzoom,.splash,.confetti-cv,.skip{display:none!important}
   html,body{background:#fff!important;color:#111!important;padding:0!important;margin:0!important;font-size:12px!important}
   .page{display:none!important}#p-diretoria.on{display:block!important}
   .wrap{max-width:none!important;padding:0!important;margin:0!important}
@@ -2500,9 +2502,42 @@ function repPeriodoTxt(){
   if(rep.ini&&rep.fim)return rep.ini===rep.fim?fmtDateBR(rep.ini):`${fmtDateBR(rep.ini)} a ${fmtDateBR(rep.fim)}`;
   return rep.ini?`A partir de ${fmtDateBR(rep.ini)}`:`Até ${fmtDateBR(rep.fim)}`;
 }
+const REP_DEMO_KEY='aamu-rep-demo-v1';
+let repDemoOn=(()=>{try{return localStorage.getItem(REP_DEMO_KEY)!=='0'}catch(e){return true}})();
+function setRepDemo(on){repDemoOn=!!on;try{localStorage.setItem(REP_DEMO_KEY,repDemoOn?'1':'0')}catch(e){}}
+function buildRepDemo(){
+  const at=(daysAgo,hr=14,mn=20)=>{const d=new Date();d.setDate(d.getDate()-daysAgo);d.setHours(hr,mn,0,0);return d.getTime()};
+  const pr=(id,soc)=>{const it=item(id);if(!it)return 50;return soc&&it.precoSocio?it.precoSocio:it.preco};
+  const mk=(id,days,hr,mn,nome,status,retirado,origem,itens)=>{
+    const ts=at(days,hr,mn);
+    const list=itens.map(([k,qtd,soc])=>({id:k,qtd,preco:pr(k,soc),nome:nomeVar(k)||k}));
+    const total=list.reduce((a,x)=>a+x.qtd*x.preco,0);
+    return {
+      order:{id,nome,email:'',whats:'',itens:list,total,criado:ts,pagoEm:status==='pago'?ts+120000:undefined,status,origem,forma:origem==='site'?'Pix':'Cartão',demo:true},
+      pickup:status==='pago'?{code:'RET-'+id.replace(/[^A-Z0-9]/g,''),orderId:id,nome,itens:list,status:retirado?'retirado':'pronto',criadoEm:ts+120000,retiradoEm:retirado?ts+3600000:null,demo:true}:null
+    };
+  };
+  const packs=[
+    mk('P-SIM01',0,10,15,'Beatriz Almeida','pago',false,'site',[['p-camisa:M',2,true],['p-caneca',1,true]]),
+    mk('P-SIM02',0,9,40,'Gabriel Nogueira','pago',true,'manual',[['p-kit',1,false],['p-pin',2,false]]),
+    mk('P-SIM03',0,8,55,'Mariana Duarte','aguardando',false,'site',[['p-sueter:G',1,false],['p-faixa',1,false]]),
+    mk('P-SIM04',2,16,30,'Pedro Henrique Silva','pago',true,'site',[['p-camisa:G',2,false],['p-bermuda:M',1,false]]),
+    mk('P-SIM05',3,19,10,'Lara Vasconcelos','pago',false,'site',[['p-camisa:M',1,true],['p-sueter:M',1,true],['ing-calourada',1,true]]),
+    mk('P-SIM06',4,12,20,'Lucas Martins','expirado',false,'site',[['p-kit',2,false]]),
+    mk('P-SIM07',5,15,45,'Sofia Rezende','pago',true,'site',[['p-camisa:P',1,false],['p-faixa',2,false],['p-pin',3,false]]),
+    mk('P-SIM08',9,18,5,'Matheus Oliveira','pago',true,'manual',[['p-camisa:M',3,false],['p-caneca',2,false]]),
+    mk('P-SIM09',13,11,50,'Camila Ferreira','pago',false,'site',[['p-sueter:M',2,true],['p-caneca',1,true]]),
+    mk('P-SIM10',21,17,15,'Rafael Teixeira','pago',true,'site',[['p-kit',2,false],['p-camisa:GG',1,false]]),
+    mk('P-SIM11',44,14,35,'Júlia Mendonça','pago',true,'site',[['p-camisa:G',1,true],['p-sueter:G',1,true],['p-pin',2,true]])
+  ];
+  return {orders:packs.map(p=>p.order),pickups:packs.map(p=>p.pickup).filter(Boolean)};
+}
 function calcRelatorioProdutos(){
   expire();
-  const pkByOrder=new Map((S.pickups||[]).map(p=>[p.orderId,p]));
+  const demo=repDemoOn?buildRepDemo():{orders:[],pickups:[]};
+  const allOrders=[...S.orders,...demo.orders];
+  const allPickups=[...(S.pickups||[]),...demo.pickups];
+  const pkByOrder=new Map(allPickups.map(p=>[p.orderId,p]));
   const isProdLine=x=>{
     const it=item(x.id);
     if(it)return it.sec==='produto';
@@ -2518,7 +2553,7 @@ function calcRelatorioProdutos(){
   };
   const grupos=new Map(),detalhes=[],pedidosSet=new Set();
   let totalUnid=0,totalVal=0;
-  for(const o of S.orders){
+  for(const o of allOrders){
     if(!matchPay(o.status))continue;
     const prodItens=(o.itens||[]).filter(isProdLine);
     if(!prodItens.length)continue;
@@ -2611,6 +2646,7 @@ function tRelatorio(){
       </div>
       <p class="err" id="repErr"></p>
     </form>
+    ${repDemoOn?`<div class="rep-demo-bar"><span><b>Modo teste ativo:</b> incluindo 11 vendas simuladas para testar filtros, CSV e PDF (sem alterar estoque nem banco real).</span><button type="button" class="mini b-ghost" id="repDemoToggle">Desativar simulação</button></div>`:`<div style="display:flex;justify-content:flex-end;margin:-6px 0 4px"><button type="button" class="mini b-ghost" id="repDemoToggle">Simular vendas de teste</button></div>`}
     <div class="kpis">
       <div class="kpi"><span>Unidades vendidas</span><b>${R.totalUnid}</b></div>
       <div class="kpi pos"><span>Faturamento em produtos</span><b>${brl(R.totalVal)}</b></div>
@@ -2767,6 +2803,7 @@ document.addEventListener('click',e=>{
   else if(d.repView){haptic(10);rep.view=d.repView;tRelatorio()}
   else if(b.id==='repCsv'){haptic(10);exportRelatorioCsv()}
   else if(b.id==='repPrint'){haptic(10);printRelatorio()}
+  else if(b.id==='repDemoToggle'){haptic(10);setRepDemo(!repDemoOn);tRelatorio();toast(repDemoOn?'11 vendas simuladas ativadas para teste.':'Vendas simuladas desativadas. Exibindo apenas pedidos reais.',repDemoOn?'ok':undefined)}
   else if(d.edit!==undefined){haptic(10);editItem(d.edit)}
   else if(d.del&&sb){removerDb(d.del)}
   else if(d.delEq&&sb){removerEquipeDb(d.delEq)}
