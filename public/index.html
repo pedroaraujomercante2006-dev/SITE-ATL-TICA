@@ -697,6 +697,30 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:clip}
 .lenis [data-lenis-prevent]{overscroll-behavior:contain}
 
+/* movimento fluido: indicadores que deslizam, conteúdos que aparecem sem pulo */
+.tabs{position:relative}
+.tabs::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:var(--iw,0);transform:translateX(var(--ix,0));background:var(--gold);border-radius:2px;display:none;pointer-events:none}
+.tabs.ind::after{display:block}
+.tabs.ind button[aria-selected=true]{border-bottom-color:transparent}
+.tabs.ind.anim::after{transition:transform .38s var(--ease),width .38s var(--ease)}
+.atabs{position:relative}
+.atabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:9px;background:var(--gold);transition:transform .34s var(--ease);pointer-events:none}
+.atabs:has(button:nth-child(2)[aria-selected=true])::before{transform:translateX(calc(100% + 4px))}
+.atabs button{position:relative;z-index:1;transition:color .25s ease}
+.atabs button[aria-selected=true]{background:transparent}
+.prod-subtabs button,.sz,.tabs button,nav a,.acbtn{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .16s var(--ease)}
+@media(prefers-reduced-motion:no-preference){
+  .resbar,.rewbar{animation:fluIn .34s var(--ease)}
+  .prod-subtabs:not([hidden]),#gateOn:not([hidden]),#cam:not([hidden]){animation:fluIn .32s var(--ease)}
+  nav .staff-only:not([hidden]),.card3d-ios:not([hidden]),.cartbtn b:not([hidden]){animation:fluFade .3s ease}
+  @keyframes fluIn{from{opacity:0;transform:translateY(-6px)}}
+  @keyframes fluFade{from{opacity:0}}
+  ::view-transition-old(root){animation:vtOut .16s ease-in both}
+  ::view-transition-new(root){animation:vtIn .34s var(--ease) both}
+  @keyframes vtOut{to{opacity:0}}
+  @keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
+}
+
 /* iPhone com o site instalado na tela inicial: nada embaixo do relógio */
 @supports(padding:env(safe-area-inset-top)){
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--navy-2);z-index:45;pointer-events:none}
@@ -996,6 +1020,85 @@ header{top:env(safe-area-inset-top)}
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 {
+/* ===== Movimento fluido: nada "teleporta" =====
+   As áreas abaixo deixam de trocar o conteúdo de uma vez. Quando o novo conteúdo
+   é do mesmo tipo, só o que mudou é atualizado (os botões animam a cor, as barras
+   deslizam, as fotos não piscam). Quando muda de tipo (ex.: carrinho -> Pix),
+   o novo conteúdo entra com um fade curto e a janela muda de altura suavemente. */
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const EZ='cubic-bezier(.23,1,.32,1)';
+const SMART='#g-socio,#g-ingresso,#g-produto,#dBody,#dFoot,#dRes,#dRew,#mBox,#mc,#adm,#tabBody,#gateRes,#gateLock,#gateList,#gatePickups';
+const HTMLd=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+const vis=el=>!!(el.offsetParent||el.getClientRects().length);
+const sigOf=n=>n&&n.nodeType===1?n.nodeName+'#'+n.id+'.'+((n.getAttribute('class')||'').split(' ')[0]):'';
+const keyOf=n=>n&&n.nodeType===1?(n.getAttribute('data-key')||''):'';
+const KEEPC=['loaded','pop'];
+function sameNode(a,b){
+  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName)return false;
+  if(a.nodeType!==1)return true;
+  if((b.id&&a.id!==b.id)||keyOf(a)!==keyOf(b))return false;
+  if(/^(INPUT|SELECT|TEXTAREA)$/.test(a.nodeName)&&a.getAttribute('type')!==b.getAttribute('type'))return false;
+  if(a.nodeName==='IMG'&&a.getAttribute('src')!==b.getAttribute('src'))return false;
+  if(/^(CANVAS|VIDEO|svg)$/i.test(a.nodeName))return a.outerHTML===b.outerHTML;
+  return true;
+}
+function patchAttrs(a,b){
+  for(const at of b.attributes){
+    let v=at.value;
+    if(at.name==='class'){const keep=KEEPC.filter(c=>a.classList.contains(c));if(keep.length)v=[v,...keep.filter(c=>!b.classList.contains(c))].join(' ')}
+    if(a.getAttribute(at.name)!==v)a.setAttribute(at.name,v);
+  }
+  for(const at of [...a.attributes]){
+    if(b.hasAttribute(at.name))continue;
+    if(at.name==='style'||at.name==='data-l'||at.name==='id'||(at.name==='open'&&a.nodeName==='DETAILS'))continue;
+    a.removeAttribute(at.name);
+  }
+  if(a.nodeName==='INPUT'&&(a.type==='checkbox'||a.type==='radio')&&a.checked!==b.hasAttribute('checked')&&document.activeElement!==a)a.checked=b.hasAttribute('checked');
+}
+let fadeOk=true;
+function entra(n,keyed){
+  if(!fadeOk||n.nodeType!==1)return;
+  n.animate(keyed?[{opacity:0,transform:'translateY(8px) scale(.985)'},{opacity:1,transform:'none'}]:[{opacity:0},{opacity:1}],{duration:keyed?320:220,easing:EZ});
+}
+function morph(o,n){
+  const old=[...o.childNodes],novo=[...n.childNodes];
+  const pool=new Map(old.filter(keyOf).map(x=>[keyOf(x),x]));
+  let cur=o.firstChild;
+  for(const b of novo){
+    const k=keyOf(b);let a=null;
+    if(k){a=pool.get(k)||null;if(a)pool.delete(k)}
+    else{while(cur&&keyOf(cur)&&!novo.some(x=>keyOf(x)===keyOf(cur)))cur=cur.nextSibling;if(cur&&!keyOf(cur)&&!sameNode(cur,b)&&cur.nextSibling&&!keyOf(cur.nextSibling)&&sameNode(cur.nextSibling,b)){const x=cur;cur=cur.nextSibling;x.remove()}if(cur&&!keyOf(cur)&&sameNode(cur,b))a=cur}
+    if(a&&sameNode(a,b)){
+      if(a===cur)cur=cur.nextSibling;else o.insertBefore(a,cur);
+      if(a.nodeType===1){patchAttrs(a,b);morph(a,b)}else if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;
+    }else{o.insertBefore(b,cur);entra(b,!!k)}
+  }
+  while(cur){const nx=cur.nextSibling;cur.remove();cur=nx}
+  for(const x of pool.values())x.remove();
+}
+function alturaSuave(t,antes){
+  if(!fadeOk||!t)return;const depois=t.offsetHeight;if(Math.abs(depois-antes)<3)return;
+  t.animate([{height:antes+'px',overflow:'hidden'},{height:depois+'px',overflow:'hidden'}],{duration:300,easing:EZ});
+}
+function smartHTML(el,html){
+  const tpl=document.createElement('template');HTMLd.set.call(tpl,html);
+  const v=vis(el);fadeOk=v&&!RM()&&!el.closest('.rvg:not(.in)')&&!el.closest('.js-rv .rv:not(.in)');
+  const box=el.id==='mBox'?document.getElementById('mSheet'):el.id==='dFoot'?el:null;
+  const h0=box?box.offsetHeight:0;
+  const mesmo=el.matches('.grid,#dRes,#dRew')||(el.firstElementChild&&sigOf(el.firstElementChild)===sigOf(tpl.content.firstElementChild));
+  if(mesmo){
+    const pos=new Map();
+    if(fadeOk)for(const c of el.children)if(keyOf(c))pos.set(c,c.getBoundingClientRect());
+    morph(el,tpl.content);
+    if(fadeOk)for(const [c,r] of pos){if(!c.isConnected)continue;const r2=c.getBoundingClientRect(),dx=r.left-r2.left,dy=r.top-r2.top;if(Math.abs(dx)>1||Math.abs(dy)>1)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:380,easing:EZ})}
+  }else{
+    const tinha=el.childNodes.length>0;
+    HTMLd.set.call(el,'');el.appendChild(tpl.content);
+    if(fadeOk&&tinha&&el.childNodes.length)el.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:280,easing:EZ});
+  }
+  alturaSuave(box,h0);fadeOk=true;
+}
+Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get(){return HTMLd.get.call(this)},set(v){if(this.nodeType===1&&this.id&&this.matches(SMART))smartHTML(this,String(v));else HTMLd.set.call(this,v)}});
 const D=window.DADOS||{planosSocio:[],ingressos:[],produtos:[]};
 /* Supabase ligado quando config.js tem url e chave; senão, modo protótipo */
 const CFG=window.SUPABASE||{};
@@ -1770,8 +1873,14 @@ function switchProdTab(apply){
   if(!g||matchMedia('(prefers-reduced-motion:reduce)').matches){renderShop();lenis?.resize();return}
   clearTimeout(prodSkelTm);
   g.classList.add('in');$('#prodSubtabs')?.classList.add('in');
-  g.innerHTML=Array.from({length:4},()=>'<div class="sk-card" aria-hidden="true"><div class="sk-b sk-pic"></div><div class="sk-b sk-h"></div><div class="sk-b sk-sm"></div><div class="sk-b sk-btn"></div></div>').join('');
-  prodSkelTm=setTimeout(()=>{renderShop();lenis?.resize()},130);
+  const sec=$('#s-produto'),h0=sec.offsetHeight;
+  g.getAnimations().forEach(a=>a.cancel());
+  const out=g.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(6px)'}],{duration:140,easing:'ease-in',fill:'forwards'});
+  prodSkelTm=setTimeout(()=>{
+    HTMLd.set.call(g,'');renderShop();out.cancel();
+    g.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340,easing:EZ});
+    alturaSuave(sec,h0);lenis?.resize();
+  },140);
 }
 function renderShop(){
   expire();
@@ -1792,7 +1901,7 @@ function renderShop(){
         const sel=pickSize[i.id]&&avail(i,pickSize[i.id])>0?pickSize[i.id]:(livres.length===1&&pickSize[i.id]!==''?livres[0]:'');
         const noCart=Object.keys(cart).filter(k=>item(k)===i).reduce((n,k)=>n+cart[k],0);
         const chips=sizeChipsHtml(i,sel);
-        return `<article class="card${sold?' sold':''}">
+        return `<article class="card${sold?' sold':''}" data-key="${esc(i.id)}">
         <div class="pic${i.img?' img-sk':''}" data-prod="${esc(i.id)}">${pic(i)}${stockTag(i)}<span class="pic-qv">Detalhes</span><button type="button" class="pic-zoom" data-zoom="${esc(i.id)}" aria-label="Ampliar foto de ${esc(i.nome)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></button></div>
         <div class="body"><h3 data-prod="${esc(i.id)}">${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p>
         ${priceHtml(i)}
@@ -1800,10 +1909,10 @@ function renderShop(){
         </div></article>`}
       const inCart=cart[i.id]||0;
       const btn=sold?`<button disabled>Esgotado</button>`:inCart?`<div class="qty"><button data-dec="${esc(i.id)}" aria-label="Menos um">−</button><output>${inCart}</output><button data-inc="${esc(i.id)}" aria-label="Mais um" ${inCart>=a||i.sec==='socio'?'disabled':''}>+</button><span class="note">no carrinho</span></div>`:`<button class="${s==='produto'?'b-ghost':'b-gold'}" data-inc="${esc(i.id)}">${s==='socio'?'Escolher plano':'Adicionar'}</button>`;
-      if(s==='socio'){const isAnual=i.id==='socio-anual'||/anual/i.test(i.nome);return `<article class="card${isAnual?' featured':''}"><div class="body">${isAnual?'<span class="plan-badge">Mais vantajoso</span>':''}<h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p><div class="price">${brl(i.preco)}</div>${i.beneficios?`<ul>${i.beneficios.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${btn}</div></article>`}
+      if(s==='socio'){const isAnual=i.id==='socio-anual'||/anual/i.test(i.nome);return `<article class="card${isAnual?' featured':''}" data-key="${esc(i.id)}"><div class="body">${isAnual?'<span class="plan-badge">Mais vantajoso</span>':''}<h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p><div class="price">${brl(i.preco)}</div>${i.beneficios?`<ul>${i.beneficios.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${btn}</div></article>`}
       if(s==='ingresso'){
         const dp=passDateParts(i),lot=lotInfo(i),dtTxt=[dp?dp.full:'',i.hora||''].filter(Boolean).join(' · ')||'Data a definir',locTxt=i.local||'Local a confirmar';
-        return `<article class="card">
+        return `<article class="card" data-key="${esc(i.id)}">
           <div class="pass-main">
             <div class="pass-head">
               ${dp?`<div class="pass-date" aria-hidden="true"><span class="pass-day">${dp.day}</span><span class="pass-mon">${dp.mon}</span><span class="pass-wd">${dp.wd}</span></div>`:''}
@@ -1826,7 +1935,7 @@ function renderShop(){
           <div class="pass-stub">${btn}</div>
         </article>`;
       }
-      return `<article class="card${sold?' sold':''}">
+      return `<article class="card${sold?' sold':''}" data-key="${esc(i.id)}">
         <div class="pic${i.img?' img-sk':''}" data-prod="${esc(i.id)}">${pic(i)}${stockTag(i)}<span class="pic-qv">Detalhes</span><button type="button" class="pic-zoom" data-zoom="${esc(i.id)}" aria-label="Ampliar foto de ${esc(i.nome)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></button></div>
         <div class="body"><h3 data-prod="${esc(i.id)}">${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p>
         ${priceHtml(i)}
@@ -1963,7 +2072,7 @@ function renderCart(){
   const total=list.reduce((a,x)=>a+x.qtd*unitPrice(item(x.id)),0);
   const economia=list.reduce((a,x)=>{const i=item(x.id);return a+(hasSocioPrice(i)?x.qtd*(i.preco-i.precoSocio):0)},0);
   const wonGift=total>=REWARD_GOAL;
-  $('#dBody').innerHTML=list.map(x=>{const i=item(x.id),p=unitPrice(i),disc=soc&&hasSocioPrice(i);return `<div class="line"><div class="th">${pic(i)}</div><div><div class="nm">${esc(nomeVar(x.id))}</div><div class="qty"><button class="mini" data-dec="${esc(x.id)}" aria-label="Menos um">−</button><output>${x.qtd}</output><button class="mini" data-inc="${esc(x.id)}" aria-label="Mais um" ${x.qtd>=avail(i,sz(x.id))||i.sec==='socio'?'disabled':''}>+</button></div></div><div>${disc?`<s class="p-was">${brl(x.qtd*i.preco)}</s>`:''}<b>${brl(x.qtd*p)}</b></div></div>`}).join('')+
+  $('#dBody').innerHTML=list.map(x=>{const i=item(x.id),p=unitPrice(i),disc=soc&&hasSocioPrice(i);return `<div class="line" data-key="${esc(x.id)}"><div class="th">${pic(i)}</div><div><div class="nm">${esc(nomeVar(x.id))}</div><div class="qty"><button class="mini" data-dec="${esc(x.id)}" aria-label="Menos um">−</button><output>${x.qtd}</output><button class="mini" data-inc="${esc(x.id)}" aria-label="Mais um" ${x.qtd>=avail(i,sz(x.id))||i.sec==='socio'?'disabled':''}>+</button></div></div><div>${disc?`<s class="p-was">${brl(x.qtd*i.preco)}</s>`:''}<b>${brl(x.qtd*p)}</b></div></div>`}).join('')+
   (wonGift?`<div class="gift-line"><div class="gift-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></div><div><div class="nm">${esc(REWARD_GIFT)}</div><div class="sm">Brinde automático · meta de ${brl(REWARD_GOAL)} atingida</div></div><span class="gift-free">Grátis</span></div>`:'')+
   (!soc&&economia>0?`<div class="soc-save"><div><b>Economize ${brl(economia)} como Sócio</b><span>O desconto entra na hora neste pedido.</span></div><button type="button" class="mini b-gold" id="goSocioCart">Ver planos</button></div>`:'')+
   (me()?`<form id="fCheck" novalidate><div class="panel" style="margin:14px 0 0;padding:12px">Comprando como <b>${esc(me().nome)}</b><br><span class="note">${esc(me().email)}</span></div>
@@ -2305,15 +2414,19 @@ function route(){
   if($('#drawer').classList.contains('on')&&view!=='pix')closeDrawer();
   if(location.hash==='#meu-ingresso')return void(location.hash='minha-conta');
   const h=location.hash.slice(1),r=SECS[h]?'loja':ROUTES.includes(h)?h:'loja';
-  const mudou=curPage!==r;curPage=r;
-  document.querySelectorAll('.page').forEach(p=>{p.classList.toggle('on',p.id==='p-'+r);if(mudou&&p.id==='p-'+r){p.classList.remove('in');void p.offsetWidth;p.classList.add('in')}});
-  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r&&(!a.dataset.s||a.dataset.s===SECS[h])));
-  if(r==='loja')renderShop();if(r==='minha-conta')renderConta();if(r==='portaria')renderGate();if(r==='diretoria')renderAdm();
-  if(mudou)topo(false);
-  if(SECS[h])requestAnimationFrame(()=>goSec(SECS[h]));
-  else if(!mudou&&(!h||ROUTES.includes(h)))topo(true);
+  const antes=curPage,mudou=curPage!==r;curPage=r;
+  const vt=mudou&&antes&&document.startViewTransition&&!RM();
+  const troca=()=>{
+    document.querySelectorAll('.page').forEach(p=>{p.classList.toggle('on',p.id==='p-'+r);if(mudou&&!vt&&p.id==='p-'+r){p.classList.remove('in');void p.offsetWidth;p.classList.add('in')}});
+    document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r&&(!a.dataset.s||a.dataset.s===SECS[h])));
+    if(r==='loja')renderShop();if(r==='minha-conta')renderConta();if(r==='portaria')renderGate();if(r==='diretoria')renderAdm();
+    if(mudou)topo(false);
+  };
+  let t=null;if(vt){try{t=document.startViewTransition(troca)}catch(e){t=null;troca()}}else troca();
+  const depois=()=>{if(SECS[h])requestAnimationFrame(()=>goSec(SECS[h]));else if(!mudou&&(!h||ROUTES.includes(h)))topo(true)};
+  if(t)t.updateCallbackDone.then(depois,depois);else depois();
 }
-let tt;function toast(m,kind){const t=$('#toast');$('#toastMsg').textContent=m;t.classList.remove('t-ok','t-warn');if(kind==='ok')t.classList.add('t-ok');else if(kind==='warn')t.classList.add('t-warn');t.style.bottom=$('#drawer').classList.contains('on')?`calc(${$('#dFoot').offsetHeight+14}px + env(safe-area-inset-bottom))`:'';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+let tt;function toast(m,kind){const t=$('#toast');if(t.classList.contains('on')&&!RM())$('#toastMsg').animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240,easing:EZ});$('#toastMsg').textContent=m;t.classList.remove('t-ok','t-warn');if(kind==='ok')t.classList.add('t-ok');else if(kind==='warn')t.classList.add('t-warn');t.style.bottom=$('#drawer').classList.contains('on')?`calc(${$('#dFoot').offsetHeight+14}px + env(safe-area-inset-bottom))`:'';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
 
 /* eventos */
 document.addEventListener('click',e=>{
@@ -2416,6 +2529,13 @@ document.addEventListener('keydown',e=>{
     prodGen=next.dataset.gtab;$('#g-produto').classList.add('in');renderShop();lenis?.resize();next.focus();
   }
 });
+
+/* indicador dourado que desliza entre as abas */
+function indicador(t){const b=t.querySelector('[aria-selected=true]');if(!b||!b.offsetWidth)return;const ja=t.classList.contains('ind');t.style.setProperty('--ix',b.offsetLeft+'px');t.style.setProperty('--iw',b.offsetWidth+'px');if(!ja){t.classList.add('ind');requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('anim')))}}
+let indRaf=0;const indTodos=()=>{indRaf=0;document.querySelectorAll('.tabs').forEach(indicador)};
+new MutationObserver(()=>{if(!indRaf)indRaf=requestAnimationFrame(indTodos)}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-selected','class']});
+addEventListener('resize',()=>{if(!indRaf)indRaf=requestAnimationFrame(indTodos)},{passive:true});
+document.fonts?.ready.then(indTodos);
 addEventListener('hashchange',route);
 if(sb){$('#protoTxt').textContent='o login é real; o Pix e o WhatsApp ainda são simulados (nada é cobrado).';iniciarDb();setInterval(()=>{if(!document.hidden&&curPage==='loja'&&!$('#modal').classList.contains('on'))dbItens().then(()=>{renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart()},()=>{})},20000)}
 /* destaca no menu a seção da loja que está na tela */
