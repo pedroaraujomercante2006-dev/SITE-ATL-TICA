@@ -326,6 +326,21 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   button:active:not(:disabled){transform:none}.dd-m,.modal .box,.card .pic{transform:none!important}
   .drawer{transition:visibility 0s .2s,opacity .2s ease;opacity:0}.drawer.on{opacity:1;transition:visibility 0s,opacity .2s ease}
   .toast,.toast.on{transform:translateX(-50%)}}
+
+/* movimento ao rolar: seções aparecem deslizando; crocodilo do topo com parallax */
+@media(prefers-reduced-motion:no-preference){
+  .js-rv .rv:not(.in),.js-rv .rvg:not(.in)>*{opacity:0;transform:translateY(26px)}
+  .js-rv .rv,.js-rv .rvg>*{transition:opacity .7s var(--ease),transform .85s var(--ease)}
+  .js-rv .rvg.in>:nth-child(2){transition-delay:70ms}.js-rv .rvg.in>:nth-child(3){transition-delay:130ms}.js-rv .rvg.in>:nth-child(4){transition-delay:180ms}
+  .js-rv .rvg.in>:nth-child(5){transition-delay:220ms}.js-rv .rvg.in>:nth-child(6){transition-delay:250ms}.js-rv .rvg.in>:nth-child(n+7){transition-delay:280ms}
+  #heroMark,#heroTxt{will-change:transform}
+}
+#heroTxt{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -356,7 +371,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div class="page" id="p-loja">
   <div class="hero">
     <div class="wrap">
-      <div>
+      <div id="heroTxt">
         <h1>Vista o <em>Crocodilo</em>.</h1>
         <p>Seja sócio, garanta seu ingresso e compre os produtos oficiais da Atlética Medicina Univaço. Tudo no Pix.</p>
         <div class="ctas">
@@ -364,24 +379,24 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           <button class="b-ghost" data-go="s-ingresso">Ver ingressos</button>
         </div>
       </div>
-      <div class="mark"><img src="logo.webp" alt="Logo da Atlética Medicina Univaço"></div>
+      <div class="mark" id="heroMark"><img src="logo.webp" alt="Logo da Atlética Medicina Univaço"></div>
     </div>
   </div>
   <section class="sec socio" id="s-socio"><div class="wrap">
-    <div class="sec-h"><h2>Seja sócio</h2><p>Escolha o plano, pague no Pix e a carteirinha digital aparece na sua conta na hora.</p></div>
-    <div class="grid" id="g-socio"></div>
+    <div class="sec-h rv"><h2>Seja sócio</h2><p>Escolha o plano, pague no Pix e a carteirinha digital aparece na sua conta na hora.</p></div>
+    <div class="grid rvg" id="g-socio"></div>
   </div></section>
   <section class="sec" id="s-ingresso"><div class="wrap">
-    <div class="sec-h"><h2>Ingressos</h2><p>Cada ingresso vira um QR Code no seu nome, guardado na sua conta. Vale uma entrada.</p></div>
-    <div class="grid" id="g-ingresso"></div>
+    <div class="sec-h rv"><h2>Ingressos</h2><p>Cada ingresso vira um QR Code no seu nome, guardado na sua conta. Vale uma entrada.</p></div>
+    <div class="grid rvg" id="g-ingresso"></div>
   </div></section>
   <section class="sec" id="s-produto"><div class="wrap">
-    <div class="sec-h"><h2>Produtos oficiais</h2><p>Coleção da Crocs Store, feita sob encomenda.</p></div>
-    <div class="grid" id="g-produto"></div>
+    <div class="sec-h rv"><h2>Produtos oficiais</h2><p>Coleção da Crocs Store, feita sob encomenda.</p></div>
+    <div class="grid rvg" id="g-produto"></div>
   </div></section>
   <section class="sec faq"><div class="wrap">
-    <div class="sec-h"><h2>Como funciona</h2></div>
-    <div class="cols">
+    <div class="sec-h rv"><h2>Como funciona</h2></div>
+    <div class="cols rvg">
       <div><h3>Pagamento no Pix</h3><p>Ao finalizar, o site gera o QR Code e o código copia e cola. O pedido é confirmado assim que o banco aprova.</p></div>
       <div><h3>Reserva de 15 minutos</h3><p>Os itens do seu pedido ficam guardados por 15 minutos enquanto você paga. Depois disso voltam para a loja.</p></div>
       <div><h3>Ingresso na sua conta</h3><p>Entre com Google ou com um código no e-mail. Seus ingressos e sua carteirinha ficam em Minha conta.</p></div>
@@ -426,7 +441,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </div>
 </main>
 
-<footer><div class="wrap">
+<footer><div class="wrap rv">
   <img src="logo.webp" alt="">
   <div><b>A.A.A.M.U.</b>Atlética Medicina Univaço. <a href="https://www.instagram.com/atleticamedunivaco/" rel="noopener">@atleticamedunivaco</a></div>
   <div class="lgpd">Usamos seu nome, e-mail e WhatsApp (se você informar) só para seus pedidos, ingressos e plano sócio, conforme a LGPD.</div>
@@ -434,12 +449,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 <!-- carrinho -->
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Carrinho">
+<aside class="drawer" id="drawer" data-lenis-prevent aria-label="Carrinho">
   <div class="dh"><h2 id="dTitle">Carrinho</h2><button class="close" id="closeCart" aria-label="Fechar carrinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="db" id="dBody"></div>
   <div class="df" id="dFoot"></div>
 </aside>
-<div class="modal" id="modal"><div class="box" id="mBox"></div></div>
+<div class="modal" id="modal" data-lenis-prevent><div class="box" id="mBox"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="dados.js"></script>
@@ -537,7 +552,7 @@ let auth={step:'start'},afterLogin=null;
 const staffOf=email=>USERS.find(u=>u.email===String(email||'').trim().toLowerCase());
 function renderNav(){const st=!!S.user;document.querySelectorAll('.staff-only').forEach(a=>a.hidden=!st);document.documentElement.classList.toggle("is-staff",st)}
 function renderAcctBtn(){const c=me();$('#acctBtn').textContent=c?c.nome.split(' ')[0]:'Entrar'}
-function openAuth(next){afterLogin=next||null;auth={step:'start'};renderAuth();$('#modal').classList.add('on');$('#scrim').classList.add('on')}
+function openAuth(next){afterLogin=next||null;auth={step:'start'};renderAuth();$('#modal').classList.add('on');$('#scrim').classList.add('on');lenis?.stop()}
 function renderAuth(){
   const st=auth.step;let h='';
   if(st==='start')h=`<h2>Entre para comprar</h2><p class="note">Sua conta guarda seus ingressos, sua carteirinha de sócio e seus pedidos.</p>
@@ -643,8 +658,8 @@ function add(id,d){
 
 /* carrinho e checkout */
 let view='cart',curOrder=null,tick=null;
-function openDrawer(){$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
-function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');clearInterval(tick)}
+function openDrawer(){$('#drawer').classList.add('on');$('#scrim').classList.add('on');lenis?.stop()}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');clearInterval(tick);if(!$('#modal').classList.contains('on'))lenis?.start()}
 function lines(list){return list.map(x=>{const i=item(x.id)||x;return `<div class="line"><div class="th">${pic(i)}</div><div><div class="nm">${esc(x.nome||i.nome)}</div><div class="sm">${x.qtd} × ${brl(x.preco??i.preco)}</div></div><b>${brl(x.qtd*(x.preco??i.preco))}</b></div>`}).join('')}
 function renderCart(){
   view='cart';$('#dTitle').textContent='Carrinho';
@@ -808,7 +823,7 @@ function editItem(id){
   $('#mBox').dataset.id=id;$('#mBox').dataset.img='';
   const sync=()=>$('#wEst').hidden=$('#iSec').value==='socio';sync();$('#iSec').onchange=sync;
   $('#iImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.8);$('#mBox').dataset.img=d;$('#iPrev').innerHTML=`<img src="${d}" alt="">`};im.src=r.result};r.readAsDataURL(f)};
-  $('#modal').classList.add('on');$('#scrim').classList.add('on');
+  $('#modal').classList.add('on');$('#scrim').classList.add('on');lenis?.stop();
 }
 function saveItem(e){
   e.preventDefault();const id=$('#mBox').dataset.id;
@@ -819,7 +834,7 @@ function saveItem(e){
   if(id)Object.assign(item(id),v);else S.items.push({id:'x-'+rid(6),art:sec==='ingresso'?'ticket':sec==='socio'?'card':'kit',img:null,...v});
   save();closeModal();renderAdm();renderShop();toast('Item salvo. A loja já mostra a mudança.');
 }
-function closeModal(){$('#modal').classList.remove('on');if(!$('#drawer').classList.contains('on'))$('#scrim').classList.remove('on')}
+function closeModal(){$('#modal').classList.remove('on');if(!$('#drawer').classList.contains('on')){$('#scrim').classList.remove('on');lenis?.start()}}
 function tVenda(){
   const opts=S.items.flatMap(i=>i.tamanhos?Object.keys(i.tamanhos).map(t=>[i.id+':'+t,i,t]):[[i.id,i,'']]).filter(([k,i,t])=>avail(i,t)>0).map(([k,i,t])=>`<option value="${esc(k)}">${esc(nomeVar(k))} · ${brl(i.preco)}${i.estoque!=null?` · ${avail(i,t)} disp.`:''}</option>`).join('');
   $('#tabBody').innerHTML=`<form class="panel" id="fVenda"><h3 style="font-size:24px">Registrar venda presencial ou por WhatsApp</h3>
@@ -885,7 +900,10 @@ function tUsuarios(){
 const ROUTES=['loja','minha-conta','portaria','diretoria'];
 const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto'};
 const BEH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
-const goSec=id=>document.getElementById(id)?.scrollIntoView({behavior:BEH()});
+let lenis=null;
+const padTop=()=>parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+const goSec=id=>{const el=document.getElementById(id);if(!el)return;if(lenis){lenis.resize();lenis.scrollTo(el,{duration:1.1})}else el.scrollIntoView({behavior:BEH()})};
+const topo=suave=>{if(lenis){lenis.resize();lenis.scrollTo(0,suave?{duration:1}:{immediate:true})}else scrollTo({top:0,behavior:suave?BEH():'instant'})};
 let curPage='';
 function route(){
   renderNav();
@@ -897,26 +915,26 @@ function route(){
   document.querySelectorAll('.page').forEach(p=>{p.classList.toggle('on',p.id==='p-'+r);if(mudou&&p.id==='p-'+r){p.classList.remove('in');void p.offsetWidth;p.classList.add('in')}});
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r&&(!a.dataset.s||a.dataset.s===SECS[h])));
   if(r==='loja')renderShop();if(r==='minha-conta')renderConta();if(r==='portaria')renderGate();if(r==='diretoria')renderAdm();
-  if(mudou)scrollTo({top:0,behavior:'instant'});
+  if(mudou)topo(false);
   if(SECS[h])requestAnimationFrame(()=>goSec(SECS[h]));
-  else if(!mudou&&(!h||ROUTES.includes(h)))scrollTo({top:0,behavior:BEH()});
+  else if(!mudou&&(!h||ROUTES.includes(h)))topo(true);
 }
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
 
 /* eventos */
 document.addEventListener('click',e=>{
   const sl=e.target.closest('a[data-s]');if(sl&&location.hash===sl.getAttribute('href')){e.preventDefault();goSec(sl.dataset.s);return}
-  const tl=e.target.closest('a[href^="#"]');if(tl&&!tl.dataset.s&&location.hash===tl.getAttribute('href')){e.preventDefault();scrollTo({top:0,behavior:BEH()});return}
+  const tl=e.target.closest('a[href^="#"]');if(tl&&!tl.dataset.s&&location.hash===tl.getAttribute('href')){e.preventDefault();topo(true);return}
   const g2=e.target.closest('[data-go2]');if(g2){setTimeout(()=>goSec(g2.dataset.go2),50)}
   const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
   if(d.size){const [id,t]=d.size.split(':');pickSize[id]=pickSize[id]===t?'':t;renderShop();return}
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
-  else if(d.go)document.getElementById(d.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  else if(d.go)goSec(d.go);
   else if(b.id==='openCart'){renderCart();openDrawer()}
   else if(b.id==='closeCart'||b.id==='keep'){closeDrawer();location.hash='loja'}
   else if(b.id==='copyPix'){navigator.clipboard?.writeText($('#pixCode').value).then(()=>toast('Código Pix copiado.'),()=>{$('#pixCode').select();toast('Selecione e copie o código.')})}
   else if(b.id==='simPay'){const o=S.orders.find(x=>x.id===curOrder);expire();if(o.status!=='aguardando')return renderPix();confirmPay(o,'Pix');clearInterval(tick);renderDone(o);renderShop()}
-  else if(b.id==='seeTk'){closeDrawer();if(location.hash==='#minha-conta')renderConta();else location.hash='minha-conta';scrollTo(0,0)}
+  else if(b.id==='seeTk'){closeDrawer();if(location.hash==='#minha-conta')renderConta();else location.hash='minha-conta';topo(false)}
   else if(b.id==='acctBtn'){if(me())location.hash='minha-conta';else openAuth()}
   else if(b.id==='loginBtn')openAuth();
   else if(b.id==='loginCart')openAuth('cart');
@@ -976,6 +994,26 @@ addEventListener('scroll',()=>{if(!secRaf)secRaf=requestAnimationFrame(markSec)}
 setInterval(()=>{const before=S.orders.filter(o=>o.status==='aguardando').length;expire();if(S.orders.filter(o=>o.status==='aguardando').length!==before&&location.hash.slice(1)!=='diretoria')renderShop()},15000);
 renderAcctBtn();
 route();
+/* movimento ao rolar (respeita "reduzir movimento") */
+(()=>{
+  const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(calmo||!('IntersectionObserver' in window))return;
+  document.documentElement.classList.add('js-rv');
+  const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv,.rvg').forEach(el=>io.observe(el));
+  /* parallax leve no topo: o crocodilo desce mais devagar que a página e o texto sobe um pouco */
+  const mark=$('#heroMark'),txt=$('#heroTxt'),hero=$('.hero');let raf=0;
+  const par=()=>{raf=0;if(!$('#p-loja').classList.contains('on'))return;const y=scrollY,h=hero.offsetHeight;if(y>h)return;
+    mark.style.transform=`translate3d(0,${(y*.35).toFixed(1)}px,0)`;txt.style.transform=`translate3d(0,${(y*-.08).toFixed(1)}px,0)`};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(par)},{passive:true});
+  /* computador: rolagem com inércia (Lenis, arquivo em vendor/) */
+  if(matchMedia('(hover:hover) and (pointer:fine) and (min-width:1021px)').matches){
+    const sc=document.createElement('script');sc.src='vendor/lenis.min.js';sc.defer=true;
+    sc.onload=()=>{try{lenis=new Lenis({lerp:.09,wheelMultiplier:1,autoRaf:true,anchors:false})}catch(e){lenis=null}};
+    document.head.appendChild(sc);
+  }
+})();
+
 }
 </script>
 </body>
