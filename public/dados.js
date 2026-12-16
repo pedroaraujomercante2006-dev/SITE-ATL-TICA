@@ -21,6 +21,9 @@
    - Roupas: use "tamanhos" no lugar de "estoque", com a quantidade de
      cada tamanho, por exemplo  tamanhos: { P: 5, M: 8, G: 8, GG: 4 }
      O estoque total é a soma. Tamanho com 0 aparece riscado na loja.
+   - "categoria" (só nos produtos): "vestimentas", "acessorios" ou "produtos".
+   - "genero" (só em vestimentas): "masculino", "feminino" ou "unissex"
+     (unissex aparece nas duas abas).
    - Ingressos: "data" no formato "AAAA-MM-DD" (ex.: "2027-03-13"),
      "hora" e "local" aparecem no canhoto. Lote com estoque 0 sai da loja.
 
@@ -70,14 +73,14 @@ window.DADOS = {
   // ------------------------------------------------------------------
   produtos: [
     // EXEMPLO: quantidades por tamanho inventadas até a diretoria mandar as reais
-    { id: "p-camisa",  nome: "Camisa oficial 2027",       descricao: "Dry fit azul-marinho com o Croco.",            preco: 90,  custo: 42, tamanhos: { P: 5, M: 8, G: 8, GG: 4 }, foto: null, desenho: "shirt" },
-    { id: "p-sueter",  nome: "Suéter quarter zip",        descricao: "Azul-marinho, bordado da atlética.",           preco: 160, custo: 88, tamanhos: { P: 2, M: 4, G: 4, GG: 2 }, foto: null, desenho: "sweater" },
-    { id: "p-calca",   nome: "Calça de moletom unissex",  descricao: "Moletom flanelado com bolsos.",                preco: 155, custo: 80, tamanhos: { P: 0, M: 0, G: 0, GG: 0 }, foto: null, desenho: "pants" },
-    { id: "p-bermuda", nome: "Bermuda de moletom",        descricao: "Masculina, com bolso.",                        preco: 85,  custo: 44, tamanhos: { P: 0, M: 1, G: 0, GG: 0 }, foto: null, desenho: "shorts" },
-    { id: "p-caneca",  nome: "Caneca do Croco",           descricao: "Porcelana 325 ml.",                            preco: 45,  custo: 18, estoque: 5,  foto: null, desenho: "mug" },
-    { id: "p-faixa",   nome: "Faixa de cabelo",           descricao: "\"Medicina Univaço\", azul-marinho ou branca.", preco: 55,  custo: 22, estoque: 8,  foto: null, desenho: "band" },
-    { id: "p-pin",     nome: "Pin Crocs Univaço",         descricao: "Escudo ou cabeça do crocodilo.",               preco: 20,  custo: 6,  estoque: 30, foto: null, desenho: "pin" },
-    { id: "p-kit",     nome: "Kit Calouro",               descricao: "Camisa, caneca e pin com desconto.",           preco: 140, custo: 66, estoque: 10, foto: null, desenho: "kit" },
+    { id: "p-camisa",  nome: "Camisa oficial 2027",       descricao: "Dry fit azul-marinho com o Croco.",            categoria: "vestimentas", genero: "unissex",   preco: 90,  custo: 42, tamanhos: { P: 5, M: 8, G: 8, GG: 4 }, foto: null, desenho: "shirt" },
+    { id: "p-sueter",  nome: "Suéter quarter zip",        descricao: "Azul-marinho, bordado da atlética.",           categoria: "vestimentas", genero: "unissex",   preco: 160, custo: 88, tamanhos: { P: 2, M: 4, G: 4, GG: 2 }, foto: null, desenho: "sweater" },
+    { id: "p-calca",   nome: "Calça de moletom unissex",  descricao: "Moletom flanelado com bolsos.",                categoria: "vestimentas", genero: "unissex",   preco: 155, custo: 80, tamanhos: { P: 0, M: 0, G: 0, GG: 0 }, foto: null, desenho: "pants" },
+    { id: "p-bermuda", nome: "Bermuda de moletom",        descricao: "Masculina, com bolso.",                        categoria: "vestimentas", genero: "masculino", preco: 85,  custo: 44, tamanhos: { P: 0, M: 1, G: 0, GG: 0 }, foto: null, desenho: "shorts" },
+    { id: "p-faixa",   nome: "Faixa de cabelo",           descricao: "\"Medicina Univaço\", azul-marinho ou branca.", categoria: "acessorios",  preco: 55,  custo: 22, estoque: 8,  foto: null, desenho: "band" },
+    { id: "p-pin",     nome: "Pin Crocs Univaço",         descricao: "Escudo ou cabeça do crocodilo.",               categoria: "acessorios",  preco: 20,  custo: 6,  estoque: 30, foto: null, desenho: "pin" },
+    { id: "p-caneca",  nome: "Caneca do Croco",           descricao: "Porcelana 325 ml.",                            categoria: "produtos",    preco: 45,  custo: 18, estoque: 5,  foto: null, desenho: "mug" },
+    { id: "p-kit",     nome: "Kit Calouro",               descricao: "Camisa, caneca e pin com desconto.",           categoria: "produtos",    preco: 140, custo: 66, estoque: 10, foto: null, desenho: "kit" },
   ],
 
 };

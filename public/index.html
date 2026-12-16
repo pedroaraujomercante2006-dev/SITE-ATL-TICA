@@ -123,6 +123,13 @@ section.sec{padding:56px 0;border-top:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 
 /* produtos: vitrine */
+.prod-tabs{margin:0 0 24px;padding-top:0;gap:4px}
+.prod-tabs button{padding:0 18px;font-size:16px;font-weight:700}
+.prod-subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:-10px 0 24px}
+.prod-subtabs[hidden]{display:none}
+.prod-subtabs button{min-height:40px;padding:0 16px;background:transparent;border:1.5px solid var(--line);color:var(--mute);font-size:14px;font-weight:700;border-radius:var(--r)}
+.prod-subtabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+@media(hover:hover) and (pointer:fine){.tabs button:hover{color:var(--ink)}.prod-subtabs button:hover:not([aria-selected=true]){border-color:var(--mute);color:var(--ink)}}
 #g-produto{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 16px}
 @media(max-width:560px){#g-produto{grid-template-columns:1fr 1fr;gap:18px 12px}}
 .card{display:flex;flex-direction:column;gap:10px}
@@ -392,7 +399,16 @@ html.lenis,html.lenis body{height:auto}
   </div></section>
   <section class="sec" id="s-produto"><div class="wrap">
     <div class="sec-h rv"><h2>Produtos oficiais</h2><p>Coleção da Crocs Store, feita sob encomenda.</p></div>
-    <div class="grid rvg" id="g-produto"></div>
+    <div class="tabs prod-tabs rv" role="tablist" aria-label="Categoria dos produtos">
+      <button type="button" role="tab" id="ctab-vestimentas" aria-selected="true" aria-controls="g-produto" data-ctab="vestimentas">Vestimentas</button>
+      <button type="button" role="tab" id="ctab-acessorios" aria-selected="false" aria-controls="g-produto" data-ctab="acessorios">Acessórios</button>
+      <button type="button" role="tab" id="ctab-produtos" aria-selected="false" aria-controls="g-produto" data-ctab="produtos">Produtos</button>
+    </div>
+    <div class="prod-subtabs rv" id="prodSubtabs" role="tablist" aria-label="Gênero de vestimentas">
+      <button type="button" role="tab" id="gtab-masculino" aria-selected="true" aria-controls="g-produto" data-gtab="masculino">Masculino</button>
+      <button type="button" role="tab" id="gtab-feminino" aria-selected="false" aria-controls="g-produto" data-gtab="feminino">Feminino</button>
+    </div>
+    <div class="grid rvg" id="g-produto" role="tabpanel" aria-labelledby="gtab-masculino"></div>
   </div></section>
   <section class="sec faq"><div class="wrap">
     <div class="sec-h rv"><h2>Como funciona</h2></div>
@@ -470,6 +486,8 @@ const $=s=>document.querySelector(s);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const rid=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint32Array(n);crypto.getRandomValues(b);return [...b].map(x=>a[x%a.length]).join('')};
 const SEC={socio:'Plano sócio',ingresso:'Ingressos',produto:'Produtos'};
+const PCAT={vestimentas:'Vestimentas',acessorios:'Acessórios',produtos:'Produtos'};
+const GEN={masculino:'Masculino',feminino:'Feminino',unissex:'Unissex'};
 const CATS=['Vendas','Eventos','Fornecedores','Marketing','Outros'];
 const FORMAS=['Pix','Dinheiro','Cartão','Transferência'];
 const ROLES={
@@ -487,7 +505,7 @@ const USERS=[
 
 function seed(){
   const it=(id,sec,art,nome,desc,preco,custo,estoque,extra={})=>({id,sec,art,nome,desc,preco,custo,estoque,img:null,...extra});
-  const de=(sec,l)=>(l||[]).map(x=>({id:x.id,sec,art:x.desenho||(sec==='ingresso'?'ticket':sec==='socio'?'card':'kit'),nome:x.nome,desc:x.descricao||'',preco:Number(x.preco)||0,custo:Number(x.custo)||0,estoque:sec==='socio'?null:(x.tamanhos?Object.values(x.tamanhos).reduce((a,b)=>a+(+b||0),0):(x.estoque??null)),img:x.foto||null,...(x.beneficios?{beneficios:x.beneficios}:{}),...(x.tamanhos?{tamanhos:{...x.tamanhos}}:{}),...(x.data?{data:x.data}:{}),...(x.hora?{hora:x.hora}:{}),...(x.local?{local:x.local}:{})}));
+  const de=(sec,l)=>(l||[]).map(x=>({id:x.id,sec,art:x.desenho||(sec==='ingresso'?'ticket':sec==='socio'?'card':'kit'),nome:x.nome,desc:x.descricao||'',preco:Number(x.preco)||0,custo:Number(x.custo)||0,estoque:sec==='socio'?null:(x.tamanhos?Object.values(x.tamanhos).reduce((a,b)=>a+(+b||0),0):(x.estoque??null)),img:x.foto||null,...(x.beneficios?{beneficios:x.beneficios}:{}),...(x.tamanhos?{tamanhos:{...x.tamanhos}}:{}),...(x.categoria?{categoria:x.categoria}:{}),...(x.genero?{genero:x.genero}:{}),...(x.data?{data:x.data}:{}),...(x.hora?{hora:x.hora}:{}),...(x.local?{local:x.local}:{})}));
   const items=[...de('socio',D.planosSocio),...de('ingresso',D.ingressos),...de('produto',D.produtos)];
   const d=today(), m=d.slice(0,8);
   const fin=[
@@ -613,11 +631,19 @@ function renderConta(){
 }
 
 /* loja */
+let prodCat='vestimentas',prodGen='masculino';
+const prodCatOf=i=>i.categoria||(i.tamanhos?'vestimentas':'produtos');
+const matchProd=i=>prodCatOf(i)===prodCat&&(prodCat!=='vestimentas'||!i.genero||i.genero==='unissex'||i.genero===prodGen);
 function renderShop(){
   expire();
+  document.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ctab===prodCat)));
+  const sub=$('#prodSubtabs');
+  if(sub)sub.hidden=prodCat!=='vestimentas';
+  document.querySelectorAll('[data-gtab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.gtab===prodGen)));
+  $('#g-produto')?.setAttribute('aria-labelledby',prodCat==='vestimentas'?'gtab-'+prodGen:'ctab-'+prodCat);
   for(const s of ['socio','ingresso','produto']){
     // lotes de ingresso esgotados saem da vitrine
-    const lista=S.items.filter(i=>i.sec===s&&!(s==='ingresso'&&avail(i)<=0));
+    const lista=S.items.filter(i=>i.sec===s&&!(s==='ingresso'&&avail(i)<=0)&&(s!=='produto'||matchProd(i)));
     $('#g-'+s).innerHTML=lista.length?lista.map(i=>{
       const a=avail(i),sold=a<=0;
       if(i.tamanhos){
@@ -640,7 +666,7 @@ function renderShop(){
         <div class="body"><h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p>
         <div class="price">${brl(i.preco)}</div>
         ${btn}
-        </div></article>`}).join(''):(s==='ingresso'?'<div class="panel empty"><b>Nenhum ingresso à venda agora.</b><p class="note">Os próximos lotes são anunciados no Instagram @atleticamedunivaco.</p></div>':'');
+        </div></article>`}).join(''):(s==='ingresso'?'<div class="panel empty"><b>Nenhum ingresso à venda agora.</b><p class="note">Os próximos lotes são anunciados no Instagram @atleticamedunivaco.</p></div>':s==='produto'?'<div class="panel empty"><b>Nenhum produto nesta aba agora.</b></div>':'');
   }
   const qtd=Object.values(cart).reduce((a,b)=>a+b,0);
   {const c=$('#cartCount'),old=+c.textContent||0;c.textContent=qtd;if(qtd>old){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}$('#cartCount').hidden=!qtd;$('#openCart').setAttribute('aria-label',qtd?`Abrir carrinho, ${qtd} ${qtd===1?'item':'itens'}`:'Abrir carrinho');
@@ -807,12 +833,15 @@ function tEstoque(){
 }
 function tProdutos(){
   $('#tabBody').innerHTML=`<div class="row" style="margin:16px 0"><button class="b-lime" data-edit="">+ Novo item</button></div>
-   <div class="panel scroll"><table class="stack"><thead><tr><th>Foto</th><th>Item</th><th>Seção</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Estoque</th><th></th></tr></thead><tbody>${S.items.map(i=>`<tr><td><div class="thumb">${pic(i)}</div></td><td>${esc(i.nome)}</td><td>${SEC[i.sec]}</td><td class="n">${brl(i.preco)}</td><td class="n">${brl(i.custo)}</td><td class="n">${i.estoque??'sem limite'}</td><td><button class="mini b-royal" data-edit="${esc(i.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div>`;
+   <div class="panel scroll"><table class="stack"><thead><tr><th>Foto</th><th>Item</th><th>Seção</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Estoque</th><th></th></tr></thead><tbody>${S.items.map(i=>{const cat=prodCatOf(i);return `<tr><td><div class="thumb">${pic(i)}</div></td><td>${esc(i.nome)}</td><td>${SEC[i.sec]}${i.sec==='produto'?` · ${PCAT[cat]||cat}${cat==='vestimentas'&&i.genero?' · '+(GEN[i.genero]||i.genero):''}`:''}</td><td class="n">${brl(i.preco)}</td><td class="n">${brl(i.custo)}</td><td class="n">${i.estoque??'sem limite'}</td><td><button class="mini b-royal" data-edit="${esc(i.id)}">Editar</button></td></tr>`}).join('')}</tbody></table></div>`;
 }
 function editItem(id){
-  const i=id?item(id):{id:'',sec:'produto',art:'kit',nome:'',desc:'',preco:0,custo:0,estoque:0,img:null};
+  const i=id?item(id):{id:'',sec:'produto',categoria:'vestimentas',genero:'unissex',art:'kit',nome:'',desc:'',preco:0,custo:0,estoque:0,img:null};
+  const cat=prodCatOf(i);
   $('#mBox').innerHTML=`<form id="fItem"><h2 style="font-size:28px">${id?'Editar item':'Novo item'}</h2>
    <label for="iSec">Seção</label><select id="iSec">${Object.entries(SEC).map(([k,n])=>`<option value="${k}" ${k===i.sec?'selected':''}>${n}</option>`).join('')}</select>
+   <div id="wCat"><label for="iCat">Categoria</label><select id="iCat">${Object.entries(PCAT).map(([k,n])=>`<option value="${k}" ${k===cat?'selected':''}>${n}</option>`).join('')}</select></div>
+   <div id="wGen"><label for="iGen">Gênero</label><select id="iGen"><option value="unissex" ${(!i.genero||i.genero==='unissex')?'selected':''}>Unissex (Masculino e Feminino)</option><option value="masculino" ${i.genero==='masculino'?'selected':''}>Masculino</option><option value="feminino" ${i.genero==='feminino'?'selected':''}>Feminino</option></select></div>
    <label for="iNome">Nome</label><input id="iNome" value="${esc(i.nome)}" required>
    <label for="iDesc">Descrição</label><textarea id="iDesc" rows="2">${esc(i.desc)}</textarea>
    <div class="row"><div><label for="iPreco">Preço (R$)</label><input id="iPreco" type="number" min="0" step="0.01" value="${i.preco}"></div><div><label for="iCusto">Custo (R$)</label><input id="iCusto" type="number" min="0" step="0.01" value="${i.custo}"></div><div id="wEst">${i.tamanhos?`<label>Estoque por tamanho</label><div class="row">${Object.keys(i.tamanhos).map(t=>`<div style="flex:1 1 60px"><label for="iT_${esc(t)}" style="margin-top:0">${esc(t)}</label><input id="iT_${esc(t)}" data-t="${esc(t)}" class="iTam" type="number" min="0" step="1" value="${+i.tamanhos[t]||0}"></div>`).join('')}</div>`:`<label for="iEst">Estoque</label><input id="iEst" type="number" min="0" step="1" value="${i.estoque??0}">`}</div></div>
@@ -821,7 +850,7 @@ function editItem(id){
    <p class="err" id="iErr"></p>
    <div class="row" style="margin-top:12px"><button class="b-lime" type="submit">Salvar</button><button type="button" class="b-ghost" data-closem>Cancelar</button>${id?`<button type="button" class="b-ghost" style="color:#d62839" data-del="${esc(id)}">Remover</button>`:''}</div></form>`;
   $('#mBox').dataset.id=id;$('#mBox').dataset.img='';
-  const sync=()=>$('#wEst').hidden=$('#iSec').value==='socio';sync();$('#iSec').onchange=sync;
+  const sync=()=>{const p=$('#iSec').value==='produto';$('#wEst').hidden=$('#iSec').value==='socio';$('#wCat').hidden=!p;$('#wGen').hidden=!p||$('#iCat').value!=='vestimentas'};sync();$('#iSec').onchange=sync;$('#iCat').onchange=sync;
   $('#iImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.8);$('#mBox').dataset.img=d;$('#iPrev').innerHTML=`<img src="${d}" alt="">`};im.src=r.result};r.readAsDataURL(f)};
   $('#modal').classList.add('on');$('#scrim').classList.add('on');lenis?.stop();
 }
@@ -829,9 +858,10 @@ function saveItem(e){
   e.preventDefault();const id=$('#mBox').dataset.id;
   const nome=$('#iNome').value.trim();if(!nome){$('#iErr').textContent='Dê um nome ao item.';return}
   const sec=$('#iSec').value,v={sec,nome,desc:$('#iDesc').value.trim(),preco:+$('#iPreco').value||0,custo:+$('#iCusto').value||0,estoque:sec==='socio'?null:Math.max(0,Math.floor(+($('#iEst')?.value)||0))};
+  if(sec==='produto'){v.categoria=$('#iCat')?.value||'produtos';if(v.categoria==='vestimentas')v.genero=$('#iGen')?.value||'unissex'}
   const tam=[...document.querySelectorAll('.iTam')];if(tam.length){v.tamanhos=Object.fromEntries(tam.map(x=>[x.dataset.t,Math.max(0,Math.floor(+x.value||0))]));v.estoque=Object.values(v.tamanhos).reduce((a,b)=>a+b,0)}
   if($('#mBox').dataset.img)v.img=$('#mBox').dataset.img;
-  if(id)Object.assign(item(id),v);else S.items.push({id:'x-'+rid(6),art:sec==='ingresso'?'ticket':sec==='socio'?'card':'kit',img:null,...v});
+  if(id){const cur=item(id);Object.assign(cur,v);if(sec!=='produto'){delete cur.categoria;delete cur.genero}else if(v.categoria!=='vestimentas')delete cur.genero}else S.items.push({id:'x-'+rid(6),art:sec==='ingresso'?'ticket':sec==='socio'?'card':'kit',img:null,...v});
   save();closeModal();renderAdm();renderShop();toast('Item salvo. A loja já mostra a mudança.');
 }
 function closeModal(){$('#modal').classList.remove('on');if(!$('#drawer').classList.contains('on')){$('#scrim').classList.remove('on');lenis?.start()}}
@@ -946,6 +976,8 @@ document.addEventListener('click',e=>{
   else if(d.login){S.user=USERS.find(u=>u.email===d.login);save();renderNav();renderAdm();toast('Entrou como '+S.user.nome+'.')}
   else if(b.id==='logout'){S.user=null;if(staffOf(me()?.email))S.me=null;save();renderNav();renderAcctBtn();location.hash='loja';toast('Você saiu da conta.')}
   else if(b.id==='reset'){const u=S.user;S=seed();S.user=u;cart={};save();addTestTickets();renderAdm();renderShop();toast('Dados de exemplo restaurados.')}
+  else if(d.ctab){if(prodCat!==d.ctab){prodCat=d.ctab;$('#g-produto').classList.add('in');$('#prodSubtabs')?.classList.add('in');renderShop();lenis?.resize()}}
+  else if(d.gtab){if(prodGen!==d.gtab){prodGen=d.gtab;$('#g-produto').classList.add('in');renderShop();lenis?.resize()}}
   else if(d.tab){tab=d.tab;renderAdm()}
   else if(d.edit!==undefined)editItem(d.edit);
   else if(d.del){S.items=S.items.filter(i=>i.id!==d.del);delete cart[d.del];save();closeModal();renderAdm();renderShop();toast('Item removido da loja.')}
@@ -973,7 +1005,24 @@ document.addEventListener('input',e=>{if(['pWa','dWa'].includes(e.target.id))e.t
 document.addEventListener('change',e=>{if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}});
 $('#scrim').onclick=()=>{closeDrawer();closeModal()};
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal()}});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeDrawer();closeModal()}
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  const ct=e.target.closest?.('[data-ctab]');
+  if(ct){
+    e.preventDefault();
+    const list=[...document.querySelectorAll('[data-ctab]')],idx=list.indexOf(ct);
+    const next=list[(idx+(e.key==='ArrowRight'?1:-1)+list.length)%list.length];
+    prodCat=next.dataset.ctab;$('#g-produto').classList.add('in');$('#prodSubtabs')?.classList.add('in');renderShop();lenis?.resize();next.focus();
+    return;
+  }
+  const gt=e.target.closest?.('[data-gtab]');
+  if(gt){
+    e.preventDefault();
+    const next=gt.dataset.gtab==='masculino'?$('#gtab-feminino'):$('#gtab-masculino');
+    prodGen=next.dataset.gtab;$('#g-produto').classList.add('in');renderShop();lenis?.resize();next.focus();
+  }
+});
 addEventListener('hashchange',route);
 /* destaca no menu a seção da loja que está na tela */
 
