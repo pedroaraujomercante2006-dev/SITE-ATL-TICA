@@ -67,7 +67,7 @@ window.DADOS = {
     { id: "p-sueter",  nome: "Suéter quarter zip",        descricao: "Azul-marinho, bordado da atlética.",           preco: 160, custo: 88, estoque: 12, foto: null, desenho: "sweater" },
     { id: "p-calca",   nome: "Calça de moletom unissex",  descricao: "Moletom flanelado com bolsos.",                preco: 155, custo: 80, estoque: 0,  foto: null, desenho: "pants" },
     { id: "p-bermuda", nome: "Bermuda de moletom",        descricao: "Masculina, com bolso.",                        preco: 85,  custo: 44, estoque: 1,  foto: null, desenho: "shorts" },
-    { id: "p-caneca",  nome: "Caneca do Croco",           descricao: "Porcelana 325 ml.",                            preco: 45,  custo: 18, estoque: 5,  foto: null, desenho: "mug" },
+    { id: "p-caneca",  nome: "Caneca do Croco",           descricao: "Porcelana 325 ml.",                            preco: 45,  custo: 18, estoque: 5,  foto: "/assets/aistudio/DSC_1553_46876a77.jpg", desenho: "mug" },
     { id: "p-faixa",   nome: "Faixa de cabelo",           descricao: "\"Medicina Univaço\", azul-marinho ou branca.", preco: 55,  custo: 22, estoque: 8,  foto: null, desenho: "band" },
     { id: "p-pin",     nome: "Pin Crocs Univaço",         descricao: "Escudo ou cabeça do crocodilo.",               preco: 20,  custo: 6,  estoque: 30, foto: null, desenho: "pin" },
     { id: "p-kit",     nome: "Kit Calouro",               descricao: "Camisa, caneca e pin com desconto.",           preco: 140, custo: 66, estoque: 10, foto: null, desenho: "kit" },
