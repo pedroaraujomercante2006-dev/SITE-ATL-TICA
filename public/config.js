@@ -12,6 +12,6 @@
    (tudo simulado, dados só no navegador de quem usa).
    ===================================================================== */
 window.SUPABASE = {
-  url: "",    // Project URL, ex.: "https://abcdefgh.supabase.co"
-  chave: "",  // Publishable key (sb_publishable_...) ou anon public
+  url: "https://vgveqkbihhptdgwggrqu.supabase.co",  // Project URL, ex.: "https://abcdefgh.supabase.co"
+  chave: "sb_publishable_sf_9CiPZqpefAGTok3I19g_kEfCzszx",  // Publishable key (sb_publishable_...) ou anon public
 };
