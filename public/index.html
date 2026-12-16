@@ -344,8 +344,8 @@ section.sec{padding:56px 0;border-top:1px solid var(--line)}
 #g-ingresso .pass-stub .qty .note{margin-left:auto;padding-right:8px;font-size:13px;font-weight:700;color:var(--gold)}
 .szl{font-size:12px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
 #g-produto .card .desc{flex:0}#g-produto .card .price{margin-top:auto;padding-top:6px}
-.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr));gap:5px;margin-top:4px}
-.sz{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .16s var(--ease);min-height:42px;padding:0 2px;background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:13.5px}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;margin-top:4px}
+.sz{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .16s var(--ease);min-height:44px;padding:0 2px;background:transparent;border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:13.5px}
 .sz[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .sz:disabled,.sz.sz-out{text-decoration:line-through;opacity:.38;color:var(--mute);border-style:dashed;cursor:not-allowed}
 .sz.sz-out:active{transform:none}
@@ -448,7 +448,7 @@ footer .lgpd{grid-column:1/-1;font-size:13px;padding-top:16px;border-top:1px sol
 .wa-h{font-size:13px;color:var(--mute);margin-top:12px}
 .note{font-size:13px;color:var(--mute)}
 .err{color:var(--bad);font-weight:600;font-size:14px;min-height:1.2em;margin:6px 0 0}
-.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:9px;background:rgba(16,18,58,.86);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);color:var(--ink);border:1px solid rgba(242,194,48,.38);padding:11px 18px;border-radius:99px;z-index:95;font-size:14px;font-weight:700;max-width:calc(100vw - 28px);box-shadow:0 14px 36px rgba(3,4,20,.62);opacity:0;visibility:hidden;transform:translate(-50%,calc(100% + 28px));transition:transform .32s var(--ease),opacity .22s ease,visibility 0s .32s}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:9px;background:rgba(16,18,58,.86);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);color:var(--ink);border:1px solid rgba(242,194,48,.38);padding:11px 18px;border-radius:99px;z-index:95;font-size:14px;font-weight:700;width:max-content;max-width:calc(100vw - 28px);box-shadow:0 14px 36px rgba(3,4,20,.62);opacity:0;visibility:hidden;transform:translate(-50%,calc(100% + 28px));transition:transform .32s var(--ease),opacity .22s ease,visibility 0s .32s}
 .toast.on{opacity:1;visibility:visible;transform:translateX(-50%);transition:transform .38s var(--ease),opacity .25s ease,visibility 0s}
 .toast-ico{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(242,194,48,.7);flex:none}
 .toast.t-ok{border-color:rgba(60,207,110,.46)}.toast.t-ok .toast-ico{background:var(--ok);box-shadow:0 0 8px rgba(60,207,110,.75)}
@@ -627,7 +627,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .confetti-cv.on{display:block}
 
 /* zoom de alta definição nos produtos (lightbox + pinça) */
-.pic-zoom{position:absolute;right:8px;bottom:8px;z-index:2;min-height:32px;width:32px;height:32px;padding:0;border-radius:8px;display:grid;place-items:center;background:rgba(11,12,44,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(214,218,255,.28);color:var(--ink)}
+.pic-zoom{position:absolute;right:6px;bottom:6px;z-index:2;min-height:44px;width:44px;height:44px;padding:0;border-radius:8px;display:grid;place-items:center;background:rgba(11,12,44,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(214,218,255,.28);color:var(--ink)}
 .pic-zoom:hover{border-color:var(--gold);color:var(--gold)}
 .pdetail-pic{position:relative;cursor:zoom-in}
 .pdetail-ztag{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:rgba(11,12,44,.82);border:1px solid rgba(242,194,48,.42);color:var(--gold);pointer-events:none}
@@ -1077,6 +1077,8 @@ function liberarReservaDb(){
   if(!sb||!dbResCapable)return Promise.resolve();
   return sb.rpc('liberar_reserva_carrinho',{p_sessao:RES_SID}).then(({error})=>{if(isMissingRpc(error))dbResCapable=false}).catch(()=>{});
 }
+function isNetErr(e){const m=String(e?.message||e?.details||e||'');return !navigator.onLine||/Failed to fetch|NetworkError|Load failed|network|ERR_/i.test(m)}
+addEventListener('online',()=>{if(typeof sb!=='undefined'&&sb&&Object.keys(cart||{}).length)syncCartDb(true)});
 function syncCartDb(silent=false){
   if(!sb||!dbResCapable)return Promise.resolve();
   cartSyncQ=cartSyncQ.then(async()=>{
@@ -1095,6 +1097,11 @@ function syncCartDb(silent=false){
       }
       const {data,error}=await sb.rpc('reservar_carrinho',{p_sessao:RES_SID,p_itens:cartPayload(snap)});
       if(isMissingRpc(error)){dbResCapable=false;return}
+      if(error&&isNetErr(error)){
+        // Sem internet: mantém o item no carrinho e tenta reservar de novo depois.
+        if(!silent){haptic([14,35,14]);toast('Sem conexão. Seu item ficou no carrinho, tente de novo.','warn')}
+        return;
+      }
       if(error){
         cart={...lastSyncedCart};
         cartExp=Object.keys(cart).length?lastSyncedExp:0;
@@ -1840,7 +1847,7 @@ function add(id,d){
   if(justWon){haptic([14,40,22]);toast('Meta atingida! Brinde exclusivo liberado grátis.','ok')}
   else{
     haptic(10);
-    if(d>0&&wasEmpty&&hasItems)toast(`Adicionado ao carrinho · reserva de ${RES_MIN} min`,'ok');
+    if(d>0&&wasEmpty&&hasItems)toast(`Adicionado · reservado por ${RES_MIN} min`,'ok');
     else if(d>0)toast(sz(id)?`Adicionado ao carrinho (${sz(id)})`:'Adicionado ao carrinho','ok');
   }
   renderShop();
