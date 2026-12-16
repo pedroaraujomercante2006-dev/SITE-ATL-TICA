@@ -248,6 +248,8 @@ footer .lgpd{grid-column:1/-1;font-size:13px;padding-top:16px;border-top:1px sol
 
 /* páginas internas */
 .page{display:none}.page.on{display:block}
+@media(prefers-reduced-motion:no-preference){.page.in{animation:pageIn .35s var(--ease) both}@keyframes pageIn{from{opacity:0;transform:translateY(10px)}}}
+@media(prefers-reduced-motion:reduce){.page.in{animation:pageFade .2s ease both!important}@keyframes pageFade{from{opacity:0}}}
 .pghead{background:radial-gradient(100% 120% at 100% 0%,#1d2b8f 0%,rgba(29,43,143,0) 55%),var(--navy);padding:40px 0 32px;border-bottom:1px solid var(--line)}
 .pghead h1{font-size:clamp(38px,6vw,60px)}
 .pghead p{margin:8px 0 0;color:var(--mute);max-width:60ch}
@@ -882,25 +884,30 @@ function tUsuarios(){
 /* rotas */
 const ROUTES=['loja','minha-conta','portaria','diretoria'];
 const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto'};
-const goSec=id=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const BEH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const goSec=id=>document.getElementById(id)?.scrollIntoView({behavior:BEH()});
+let curPage='';
 function route(){
   renderNav();
   if(location.hash.slice(1)!=='portaria'&&camStream)stopScan();
   if($('#drawer').classList.contains('on')&&view!=='pix')closeDrawer();
   if(location.hash==='#meu-ingresso')return void(location.hash='minha-conta');
   const h=location.hash.slice(1),r=SECS[h]?'loja':ROUTES.includes(h)?h:'loja';
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+r));
+  const mudou=curPage!==r;curPage=r;
+  document.querySelectorAll('.page').forEach(p=>{p.classList.toggle('on',p.id==='p-'+r);if(mudou&&p.id==='p-'+r){p.classList.remove('in');void p.offsetWidth;p.classList.add('in')}});
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r&&(!a.dataset.s||a.dataset.s===SECS[h])));
   if(r==='loja')renderShop();if(r==='minha-conta')renderConta();if(r==='portaria')renderGate();if(r==='diretoria')renderAdm();
-  if(SECS[h])requestAnimationFrame(()=>document.getElementById(SECS[h]).scrollIntoView());
-  else if(!h||ROUTES.includes(h))scrollTo(0,0);
+  if(mudou)scrollTo({top:0,behavior:'instant'});
+  if(SECS[h])requestAnimationFrame(()=>goSec(SECS[h]));
+  else if(!mudou&&(!h||ROUTES.includes(h)))scrollTo({top:0,behavior:BEH()});
 }
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
 
 /* eventos */
 document.addEventListener('click',e=>{
   const sl=e.target.closest('a[data-s]');if(sl&&location.hash===sl.getAttribute('href')){e.preventDefault();goSec(sl.dataset.s);return}
-  const g2=e.target.closest('[data-go2]');if(g2){setTimeout(()=>document.getElementById(g2.dataset.go2)?.scrollIntoView(),50)}
+  const tl=e.target.closest('a[href^="#"]');if(tl&&!tl.dataset.s&&location.hash===tl.getAttribute('href')){e.preventDefault();scrollTo({top:0,behavior:BEH()});return}
+  const g2=e.target.closest('[data-go2]');if(g2){setTimeout(()=>goSec(g2.dataset.go2),50)}
   const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
   if(d.size){const [id,t]=d.size.split(':');pickSize[id]=pickSize[id]===t?'':t;renderShop();return}
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
