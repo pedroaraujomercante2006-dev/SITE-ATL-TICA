@@ -2,15 +2,18 @@
 
 Site da loja da atlética: plano de sócio, ingressos das calouradas e eventos, e produtos oficiais.
 
-> **Situação atual: protótipo.** O visual e as telas estão prontos, mas o pagamento Pix,
-> o login e o envio pelo WhatsApp ainda são **simulados**. Os dados ficam só no navegador
-> de quem está usando. Não use para vender de verdade até a parte de pagamento ser ligada.
+> **Situação atual: teste.** O login e o banco de dados são reais (Supabase, veja
+> [SUPABASE.md](SUPABASE.md)) quando `public/config.js` tem as chaves públicas; sem elas o site roda
+> no modo protótipo, com tudo simulado. O pagamento Pix e o WhatsApp ainda são **simulados**.
+> Não use para vender de verdade até o Pix real ser ligado.
 
 ## O que tem em cada arquivo
 
 | Arquivo | Para que serve | Precisa mexer? |
 |---|---|---|
-| `public/dados.js` | **Produtos, preços, estoques, ingressos e planos de sócio** | **Sim, é aqui que se edita** |
+| `public/dados.js` | **Produtos, preços, estoques, ingressos e planos de sócio** (modo protótipo e catálogo inicial) | Só no modo protótipo. Com o Supabase ligado, edite pelo site em Diretoria › Produtos |
+| `public/config.js` | Chaves **públicas** do Supabase | Só uma vez, ao ligar o banco |
+| `supabase/migrations/` | Tabelas, regras de segurança e funções do banco | Só para mudar o banco (veja SUPABASE.md) |
 | `public/fotos/` | Fotos dos produtos (opcional) | Só para pôr fotos |
 | `public/index.html` | O site inteiro: visual, carrinho, portaria, área da diretoria | Só para mudar textos ou o layout |
 | `public/logo.webp` | Logo da atlética | Só se o logo mudar |
