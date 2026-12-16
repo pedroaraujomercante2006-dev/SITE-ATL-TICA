@@ -57,7 +57,7 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
 .cartbtn{position:relative;min-height:42px;padding:0 14px}
 .cartbtn b{position:absolute;top:-7px;right:-7px;background:var(--lime);color:var(--navy);border-radius:99px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--bg)}
 @media(max-width:480px){.cl,.brand small{display:none}.brand span{font-size:17px}.acct,.cartbtn{padding:0 12px}}
-@media(max-width:720px){header .wrap{gap:8px;padding-top:6px}nav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 12px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line)}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:11px 10px}}
+@media(max-width:1020px){header .wrap{gap:8px;padding-top:6px}html{scroll-padding-top:124px}nav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 12px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line)}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:11px 10px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#1d2b8f 0%,rgba(29,43,143,0) 60%),var(--navy)}
@@ -289,7 +289,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="wrap">
     <a class="brand" href="#loja"><img src="logo.webp" alt="Logo da Atlética Medicina Univaço"><span>Atlética Medicina<small>Univaço · Crocs Store</small></span></a>
     <nav aria-label="Páginas">
-      <a href="#loja" data-r="loja">Loja</a>
+      <a href="#socios" data-r="loja" data-s="s-socio">Sócios</a>
+      <a href="#ingressos" data-r="loja" data-s="s-ingresso">Ingressos</a>
+      <a href="#produtos" data-r="loja" data-s="s-produto">Produtos</a>
       <a href="#minha-conta" data-r="minha-conta">Minha conta</a>
       <a href="#portaria" data-r="portaria">Portaria</a>
       <a href="#diretoria" data-r="diretoria">Diretoria</a>
@@ -804,20 +806,24 @@ function tUsuarios(){
 
 /* rotas */
 const ROUTES=['loja','minha-conta','portaria','diretoria'];
+const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto'};
+const goSec=id=>document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 function route(){
   if(location.hash.slice(1)!=='portaria'&&camStream)stopScan();
   if($('#drawer').classList.contains('on')&&view!=='pix')closeDrawer();
   if(location.hash==='#meu-ingresso')return void(location.hash='minha-conta');
-  const r=ROUTES.includes(location.hash.slice(1))?location.hash.slice(1):'loja';
+  const h=location.hash.slice(1),r=SECS[h]?'loja':ROUTES.includes(h)?h:'loja';
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+r));
-  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r&&(!a.dataset.s||a.dataset.s===SECS[h])));
   if(r==='loja')renderShop();if(r==='minha-conta')renderConta();if(r==='portaria')renderGate();if(r==='diretoria')renderAdm();
-  if(!location.hash.slice(1)||ROUTES.includes(location.hash.slice(1)))scrollTo(0,0);
+  if(SECS[h])requestAnimationFrame(()=>document.getElementById(SECS[h]).scrollIntoView());
+  else if(!h||ROUTES.includes(h))scrollTo(0,0);
 }
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
 
 /* eventos */
 document.addEventListener('click',e=>{
+  const sl=e.target.closest('a[data-s]');if(sl&&location.hash===sl.getAttribute('href')){e.preventDefault();goSec(sl.dataset.s);return}
   const g2=e.target.closest('[data-go2]');if(g2){setTimeout(()=>document.getElementById(g2.dataset.go2)?.scrollIntoView(),50)}
   const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
@@ -867,6 +873,9 @@ $('#scrim').onclick=()=>{closeDrawer();closeModal()};
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal()}});
 addEventListener('hashchange',route);
+/* destaca no menu a seção da loja que está na tela */
+const secIO=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting&&$('#p-loja').classList.contains('on'))document.querySelectorAll('nav a[data-s]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===en.target.id))},{rootMargin:'-35% 0px -60% 0px'});
+Object.values(SECS).forEach(id=>secIO.observe(document.getElementById(id)));
 setInterval(()=>{const before=S.orders.filter(o=>o.status==='aguardando').length;expire();if(S.orders.filter(o=>o.status==='aguardando').length!==before&&location.hash.slice(1)!=='diretoria')renderShop()},15000);
 renderAcctBtn();
 route();
