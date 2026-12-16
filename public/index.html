@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c2c">
 <title>Atlética Medicina Univaço</title>
 <link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +19,9 @@
 --bg:#0b0c2c;--card:#14164a;--card-2:#1a1d5a;--ink:#f3f4fc;--mute:#a7abd6;--line:rgba(214,218,255,.14);--field:#0f1038;
 --ok:#3ccf6e;--bad:#ff5d6c;--warn:#ffb648;--r:8px;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
+::selection{background:var(--gold);color:var(--navy)}
+html{scrollbar-color:var(--card-2) var(--bg);-webkit-tap-highlight-color:transparent}
+input,textarea{caret-color:var(--gold)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.poster{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.005em;margin:0}
 .scroll{overflow-x:auto}html{scroll-padding-top:76px}
@@ -88,7 +92,6 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 100% 0%,#1d2b8f 0%,rgba(29,43,143,0) 60%),var(--navy)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:center;padding-block:64px 72px}
-.hero .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
 .hero h1{font-size:clamp(46px,7.2vw,88px);color:#fff;line-height:.95}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p{font-size:18px;max-width:30em;color:#c9cdf2;margin:18px 0 0}
@@ -106,8 +109,8 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
   .hero .ctas{display:grid;grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:no-preference){
-  .hero .kicker,.hero h1,.hero p,.hero .ctas{animation:rise .6s var(--ease) both}
-  .hero h1{animation-delay:.05s}.hero p{animation-delay:.12s}.hero .ctas{animation-delay:.18s}
+  .hero h1,.hero p,.hero .ctas{animation:rise .6s var(--ease) both}
+  .hero p{animation-delay:.12s}.hero .ctas{animation-delay:.18s}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 
@@ -209,6 +212,7 @@ section.sec{padding:56px 0;border-top:1px solid var(--line)}
 footer{background:var(--navy-2);color:var(--mute);padding:36px 0 40px;font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:18px 28px;align-items:center}
 footer img{width:48px;height:48px;border-radius:50%}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}
 footer b{color:var(--ink);font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:20px;letter-spacing:.02em;display:block}
 footer .lgpd{grid-column:1/-1;font-size:13px;padding-top:16px;border-top:1px solid var(--line)}
 
@@ -227,7 +231,7 @@ footer .lgpd{grid-column:1/-1;font-size:13px;padding-top:16px;border-top:1px sol
 .line .th .ph,.thumb .ph{padding:6px}.line .th .ph b,.line .th .ph i,.thumb .ph b,.thumb .ph i{display:none}.line .th .ph img,.thumb .ph img{width:22px!important;height:22px!important}
 .line .nm{font-weight:700;font-size:15px}.line .sm{font-size:13px;color:var(--mute)}
 .tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:12px;font-variant-numeric:tabular-nums}
-.close{background:transparent;color:var(--ink);font-size:28px;padding:0 10px;min-height:44px}
+.close{background:transparent;color:var(--ink);padding:0;min-width:44px;min-height:44px;margin-right:-10px;display:grid;place-items:center}.close:hover{background:var(--card)}
 .timer{background:rgba(242,194,48,.12);color:var(--gold);border:1px solid rgba(242,194,48,.4);border-radius:var(--r);padding:10px 12px;font-weight:700;text-align:center;margin-bottom:14px}
 .pix{display:grid;place-items:center;gap:12px;text-align:center}
 .qrbox{background:#fff;padding:12px;border-radius:var(--r);display:inline-block}
@@ -346,7 +350,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="hero">
     <div class="wrap">
       <div>
-        <span class="kicker">Loja oficial da atlética</span>
         <h1>Vista o <em>Crocodilo</em>.</h1>
         <p>Seja sócio, garanta seu ingresso e compre os produtos oficiais da Atlética Medicina Univaço. Tudo no Pix.</p>
         <div class="ctas">
@@ -425,7 +428,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <!-- carrinho -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Carrinho">
-  <div class="dh"><h2 id="dTitle">Carrinho</h2><button class="close" id="closeCart" aria-label="Fechar">×</button></div>
+  <div class="dh"><h2 id="dTitle">Carrinho</h2><button class="close" id="closeCart" aria-label="Fechar carrinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="db" id="dBody"></div>
   <div class="df" id="dFoot"></div>
 </aside>
@@ -596,9 +599,10 @@ function renderShop(){
     $('#g-'+s).innerHTML=lista.length?lista.map(i=>{
       const a=avail(i),sold=a<=0;
       if(i.tamanhos){
-        const sel=pickSize[i.id]&&avail(i,pickSize[i.id])>0?pickSize[i.id]:'';
+        const livres=Object.keys(i.tamanhos).filter(t=>avail(i,t)>0);
+        const sel=pickSize[i.id]&&avail(i,pickSize[i.id])>0?pickSize[i.id]:(livres.length===1&&pickSize[i.id]!==''?livres[0]:'');
         const noCart=Object.keys(cart).filter(k=>item(k)===i).reduce((n,k)=>n+cart[k],0);
-        const chips=`<span class="szl">Tamanho</span><div class="sizes" role="group" aria-label="Tamanho de ${esc(i.nome)}">${Object.keys(i.tamanhos).map(t=>`<button class="sz" data-size="${esc(i.id)}:${esc(t)}" aria-pressed="${sel===t}" ${avail(i,t)<=0?'disabled aria-label="'+esc(t)+', esgotado"':''}>${esc(t)}</button>`).join('')}</div>`;
+        const chips=`<span class="szl">${sel?'Tamanho':'Escolha o tamanho'}</span><div class="sizes" role="group" aria-label="Tamanho de ${esc(i.nome)}">${Object.keys(i.tamanhos).map(t=>`<button class="sz" data-size="${esc(i.id)}:${esc(t)}" aria-pressed="${sel===t}" ${avail(i,t)<=0?'disabled aria-label="'+esc(t)+', esgotado"':''}>${esc(t)}</button>`).join('')}</div>`;
         return `<article class="card${sold?' sold':''}">
         <div class="pic">${pic(i)}${stockTag(i)}</div>
         <div class="body"><h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p>
@@ -638,7 +642,7 @@ function lines(list){return list.map(x=>{const i=item(x.id)||x;return `<div clas
 function renderCart(){
   view='cart';$('#dTitle').textContent='Carrinho';
   const ids=Object.keys(cart);
-  if(!ids.length){$('#dBody').innerHTML='<p>Seu carrinho está vazio.</p>';$('#dFoot').innerHTML='<button class="b-gold" style="width:100%" id="keep">Ver a loja</button>';return}
+  if(!ids.length){$('#dBody').innerHTML='<p style="margin:8px 0 4px;font-weight:700">Seu carrinho está vazio.</p><p class="note" style="margin:0">Escolha um plano de sócio, um ingresso ou um produto e ele aparece aqui.</p>';$('#dFoot').innerHTML='<button class="b-gold" style="width:100%" id="keep">Ver a loja</button>';return}
   const list=ids.map(id=>({id,qtd:cart[id]}));
   const total=list.reduce((a,x)=>a+x.qtd*item(x.id).preco,0);
   $('#dBody').innerHTML=list.map(x=>{const i=item(x.id);return `<div class="line"><div class="th">${pic(i)}</div><div><div class="nm">${esc(nomeVar(x.id))}</div><div class="qty"><button class="mini" data-dec="${esc(x.id)}" aria-label="Menos um">−</button><output>${x.qtd}</output><button class="mini" data-inc="${esc(x.id)}" aria-label="Mais um" ${x.qtd>=avail(i,sz(x.id))||i.sec==='socio'?'disabled':''}>+</button></div></div><b>${brl(x.qtd*i.preco)}</b></div>`}).join('')+
