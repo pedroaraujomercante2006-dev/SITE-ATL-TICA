@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlética Medicina Univaço</title>
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#10113d;--royal:#1f4fd8;--lime:#9fd22c;--gold:#f2c230;
+--bg:light-dark(#f4f6fb,#0b0c2a);--card:light-dark(#fff,#16184a);--ink:light-dark(#10113d,#eef0ff);--mute:light-dark(#555a7a,#a8acd6);--line:light-dark(#dde1ee,#2a2d66);--field:light-dark(#fff,#0f1036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.poster{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;margin:0}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:800}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.b-gold{background:var(--gold);color:var(--navy)}.b-lime{background:var(--lime);color:var(--navy)}
+.b-royal{background:var(--royal);color:#fff}.b-ghost{background:transparent;color:inherit;border:2px solid currentColor}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.proto{background:var(--gold);color:var(--navy);font-size:13px;text-align:center;padding:6px 16px;font-weight:600}
+
+/* topo */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;border-bottom:4px solid var(--lime)}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand span{font-family:Anton,Impact,sans-serif;font-size:20px;text-transform:uppercase;line-height:1}
+.brand small{display:block;font-family:Archivo,sans-serif;font-size:12px;color:var(--lime);text-transform:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a[aria-current]{background:var(--royal)}
+.cartbtn{position:relative}
+.cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--lime);color:var(--navy);border-radius:99px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center}
+@media(max-width:480px){.cl,.brand small{display:none}header .wrap{gap:8px}.brand span{font-size:17px}.acct,.cartbtn{padding:0 12px}}
+@media(max-width:700px){nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px}nav a{flex:none}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(31,79,216,.35) 60px 120px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:40px 56px}
+.hero h1{font-size:clamp(40px,7vw,76px);color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:18px;max-width:34em;color:#d9ddff}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hero img{width:min(100%,420px);border-radius:50%;justify-self:center;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.stripe{height:14px;background:linear-gradient(90deg,var(--lime) 0 33%,var(--gold) 33% 66%,var(--royal) 66%)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;text-align:center;padding-block:24px 36px}.hero img{width:200px;order:-1}.hero .ctas{justify-content:center}.hero p{margin-inline:auto}}
+
+/* seções da loja */
+section.sec{padding:40px 0}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-size:clamp(32px,5vw,48px)}
+.sec-h p{margin:4px 0 0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .pic{position:relative;aspect-ratio:4/3;background:var(--royal);display:grid;place-items:center}
+.card .pic img,.card .pic svg{width:100%;height:100%;object-fit:cover}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:22px}
+.card .desc{color:var(--mute);font-size:15px;margin:0;flex:1}
+.price{font-family:Anton,Impact,sans-serif;font-size:28px;color:var(--royal)}
+:root[data-theme=dark] .price{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:var(--gold)}}
+.tag{position:absolute;top:10px;left:10px;font-size:13px;font-weight:800;padding:5px 10px;border-radius:99px;background:var(--gold);color:var(--navy)}
+.tag.out{background:#d62839;color:#fff}
+.card.sold .pic{filter:grayscale(1);opacity:.6}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{min-width:44px;padding:0;background:var(--line);color:var(--ink)}
+.qty output{min-width:28px;text-align:center;font-weight:800}
+.socio{background:var(--royal);color:#fff}
+.socio .sec-h p{color:#dce4ff}
+.socio .card{background:var(--navy);border-color:transparent;color:#fff}
+.socio .card .desc{color:#cfd3ff}.socio .price{color:var(--gold)}
+.socio ul{margin:4px 0;padding-left:18px;font-size:15px;color:#e2e6ff}
+.faq{background:var(--card);border-top:1px solid var(--line)}
+.faq .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.faq h3{font-size:20px;color:var(--royal);margin-bottom:6px}
+.faq p{margin:0;color:var(--mute);font-size:15px}
+footer{background:var(--navy);color:#cfd3ff;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+
+/* gaveta e modal */
+.scrim{position:fixed;inset:0;background:rgba(5,6,30,.6);z-index:40;display:none}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:50;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer .dh{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid var(--lime)}
+.drawer .dh h2{font-size:28px}
+.drawer .db{padding:16px;overflow-y:auto;flex:1}
+.drawer .df{padding:16px;border-top:1px solid var(--line);background:var(--card)}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .th{width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--royal)}
+.line .th svg,.line .th img{width:100%;height:100%;object-fit:cover}
+.line .nm{font-weight:800;font-size:15px}.line .sm{font-size:13px;color:var(--mute)}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:10px}
+.close{background:transparent;color:#fff;font-size:26px;padding:0 10px}
+.timer{background:var(--gold);color:var(--navy);border-radius:10px;padding:10px 12px;font-weight:800;text-align:center;margin-bottom:12px}
+.pix{display:grid;place-items:center;gap:10px;text-align:center}
+.qrbox{background:#fff;padding:12px;border-radius:12px;display:inline-block}
+.copy{display:flex;gap:8px;width:100%;justify-self:stretch}.copy button{flex:none}.copy input{font-size:13px}
+.sim{border:2px dashed var(--royal);border-radius:12px;padding:12px;margin-top:14px;font-size:14px}
+.sim b{color:var(--royal)}
+.wa{background:#e7ffdb;color:#0b2a10;border-radius:12px 12px 12px 2px;padding:12px 14px;font-size:14px;white-space:pre-line;box-shadow:0 1px 2px rgba(0,0,0,.15);margin:10px 0}
+.wa-h{font-size:13px;color:var(--mute);margin-top:12px}
+.note{font-size:13px;color:var(--mute)}
+.err{color:#d62839;font-weight:600;font-size:14px;min-height:1.2em}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:112px;transform:translateX(-50%);background:var(--navy);color:#fff;border:2px solid var(--lime);padding:10px 16px;border-radius:12px;z-index:70;font-weight:600;display:none;max-width:90vw}
+.toast.on{display:block}
+
+/* páginas internas */
+.page{display:none}.page.on{display:block}
+.pghead{background:var(--navy);color:#fff;padding:28px 0;border-bottom:4px solid var(--gold)}
+.pghead h1{font-size:clamp(34px,5vw,52px)}
+.pghead p{margin:6px 0 0;color:#cfd3ff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px 0}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ticket{background:var(--navy);color:#fff;border-radius:16px;padding:16px;display:grid;gap:8px;justify-items:center;text-align:center;border:3px solid var(--lime)}
+.ticket.used{border-color:#d62839;opacity:.75}
+.ticket h3{font-size:22px;color:var(--gold)}
+.ticket code{font-size:12px;word-break:break-all;color:#cfd3ff}
+.result{border-radius:16px;padding:22px;text-align:center;color:#fff;margin-top:16px}
+.result h2{font-size:40px}
+.r-ok{background:#1c8a3a}.r-bad{background:#d62839}.r-warn{background:#c77700}
+.scan{text-align:center}
+.big{width:100%;min-height:72px;font-size:22px;font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}
+#cam{position:relative;margin-top:12px}#cam video{width:100%;max-height:60vh;border-radius:12px;background:#000;object-fit:cover}
+#cam .aim{position:absolute;inset:18% 22% auto;aspect-ratio:1;border:4px solid var(--lime);border-radius:16px;pointer-events:none}
+#cam button{margin-top:8px}
+.result .who-big{font-family:Anton,Impact,sans-serif;font-size:clamp(30px,8vw,46px);text-transform:uppercase;line-height:1.05;margin:8px 0}
+.result small{display:block;opacity:.9}
+.acct{color:#fff;border-color:rgba(255,255,255,.5);font-weight:600}
+.carteira{background:linear-gradient(135deg,var(--navy) 0 55%,var(--royal));color:#fff;border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;border:3px solid var(--gold);max-width:560px}
+.carteira img.lg{width:56px;height:56px;border-radius:50%}
+.carteira h3{font-size:26px;color:var(--gold)}
+.carteira .nm{font-family:Anton,Impact,sans-serif;font-size:28px;text-transform:uppercase;line-height:1.05;margin:8px 0 4px}
+.carteira small{color:#cfd3ff;display:block}
+@media(max-width:480px){.carteira{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.authbox h2{font-size:30px;margin-bottom:6px}
+.gbtn{width:100%;background:#fff;color:#1f1f1f;border:2px solid #dadce0;display:flex;align-items:center;justify-content:center;gap:10px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:14px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.codebox{font-family:Anton,Impact,sans-serif;font-size:30px;letter-spacing:.2em;text-align:center}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:12px 0 0}.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px}
+.h3{font-size:26px;margin:26px 0 10px}
+.ord{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 180px}
+.row>button{flex:0 0 auto}
+
+/* diretoria */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--royal);color:#fff;border-color:var(--royal)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px}
+.kpi.pos b{color:#1c8a3a}.kpi.neg b{color:#d62839}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.st{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:800}
+.st-ok{background:#d8f5d0;color:#14532d}.st-low{background:#ffefc2;color:#7a4b00}.st-out{background:#ffd6da;color:#8a0f1d}.st-wait{background:#dfe6ff;color:#1f3a99}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:22px;border-radius:6px;background:var(--royal)}
+.bar i.out{background:#d62839}
+.bar .v{text-align:right;font-weight:600}
+.alerts{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.alerts li{padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.mini{min-height:36px;padding:0 10px;font-size:14px;border-radius:8px}
+.login{max-width:440px;margin:30px auto}
+.acc{display:grid;gap:8px;margin-top:10px}
+.acc button{text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600;padding:8px 14px}
+.acc button small{display:block;color:var(--mute);font-weight:400}
+.who{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:14px}
+.modal{position:fixed;inset:0;display:none;place-items:center;z-index:60;padding:16px;background:rgba(5,6,30,.6)}
+.modal.on{display:grid}
+.modal .box{background:var(--bg);border-radius:16px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:18px;border-top:6px solid var(--lime)}
+.thumb{width:64px;height:48px;border-radius:8px;overflow:hidden;background:var(--royal)}
+.thumb svg,.thumb img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:80px minmax(0,1fr) 90px}}
+@media(prefers-reduced-motion:reduce){.drawer{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="proto">Protótipo para a diretoria aprovar: preços, estoques e eventos são de exemplo; Pix, WhatsApp e login são simulados.</div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#loja"><img src="logo.webp" alt="Logo da Atlética Medicina Univaço"><span>Atlética Medicina<small>Univaço · Crocs Store</small></span></a>
+    <nav aria-label="Páginas">
+      <a href="#loja" data-r="loja">Loja</a>
+      <a href="#minha-conta" data-r="minha-conta">Minha conta</a>
+      <a href="#portaria" data-r="portaria">Portaria</a>
+      <a href="#diretoria" data-r="diretoria">Diretoria</a>
+    </nav>
+    <button class="b-ghost acct" id="acctBtn">Entrar</button><button class="b-gold cartbtn" id="openCart" aria-label="Abrir carrinho"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="vertical-align:-4px"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cl"> Carrinho</span> <b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<main>
+<!-- LOJA -->
+<div class="page" id="p-loja">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Vista o <em>Crocodilo</em>. Entre no pântano.</h1>
+        <p>Plano sócio, ingressos dos eventos e produtos oficiais da Atlética Medicina Univaço. Crie sua conta, pague no Pix e seus ingressos e carteirinha ficam guardados no seu celular.</p>
+        <div class="ctas">
+          <button class="b-gold" data-go="s-socio">Quero ser sócio</button>
+          <button class="b-lime" data-go="s-ingresso">Ingressos</button>
+          <button class="b-ghost" data-go="s-produto">Produtos</button>
+        </div>
+      </div>
+      <img src="logo.webp" alt="">
+    </div>
+  </div>
+  <div class="stripe"></div>
+  <section class="sec socio" id="s-socio"><div class="wrap">
+    <div class="sec-h"><div><h2>Plano sócio</h2><p>Benefícios e valores de exemplo: a diretoria define os reais.</p></div></div>
+    <div class="grid" id="g-socio"></div>
+  </div></section>
+  <section class="sec" id="s-ingresso"><div class="wrap">
+    <div class="sec-h"><div><h2>Ingressos</h2><p>Cada ingresso vira um QR Code no seu nome, enviado no WhatsApp.</p></div></div>
+    <div class="grid" id="g-ingresso"></div>
+  </div></section>
+  <section class="sec" id="s-produto" style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><div><h2>Produtos oficiais</h2><p>Preços da coleção Comfy 2026 e itens de exemplo.</p></div></div>
+    <div class="grid" id="g-produto"></div>
+  </div></section>
+  <section class="sec faq"><div class="wrap">
+    <div class="sec-h"><h2>Como funciona</h2></div>
+    <div class="cols">
+      <div><h3>Pagamento no Pix</h3><p>Ao finalizar, o site gera o QR Code e o copia e cola. O pedido só vira "pago" quando o banco confirma.</p></div>
+      <div><h3>Reserva de 15 minutos</h3><p>Os itens do seu pedido ficam guardados por 15 minutos enquanto você paga. Depois disso voltam para a loja.</p></div>
+      <div><h3>Ingresso na sua conta</h3><p>Entre com Google ou com um código no e-mail. Cada ingresso tem um QR único no seu nome em Minha conta e vale uma entrada só.</p></div>
+      <div><h3>Retirada dos produtos</h3><p>Após a chegada, você tem 30 dias para retirar com a diretoria.</p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- MINHA CONTA -->
+<div class="page" id="p-minha-conta">
+  <div class="pghead"><div class="wrap"><h1 id="mcTitle">Minha conta</h1><p id="mcSub">Seus ingressos, sua carteirinha de sócio e seus pedidos ficam aqui.</p></div></div>
+  <div class="wrap" id="mc"></div>
+</div>
+
+<!-- PORTARIA -->
+<div class="page" id="p-portaria">
+  <div class="pghead"><div class="wrap"><h1>Portaria</h1><p>Aponte a câmera para o QR do ingresso. O sistema confere se é verdadeiro, se ainda não foi usado e mostra o nome para você conferir com o documento.</p></div></div>
+  <div class="wrap">
+    <div id="gateLock"></div>
+    <div id="gateOn" hidden>
+      <div class="panel scan">
+        <button class="b-lime big" id="scanBtn">Escanear ingresso</button>
+        <input type="file" id="scanFile" accept="image/*" capture="environment" hidden>
+        <div id="cam" hidden><video id="camV" playsinline muted></video><div class="aim"></div><button class="b-ghost" id="camStop">Parar câmera</button></div>
+        <p class="note" id="scanNote">Abre a câmera traseira do celular. Se a câmera ao vivo não estiver liberada, o celular tira uma foto do QR e o site lê na hora.</p>
+      </div>
+      <div id="gateRes"></div>
+      <details class="panel"><summary>Digitar o código à mão</summary>
+      <form class="row" id="fGate" style="margin-top:10px">
+        <div><label for="gCode">Código do ingresso</label><input id="gCode" autocomplete="off" placeholder="ING-..."></div>
+        <button class="b-royal" type="submit">Validar</button>
+      </form></details>
+      <div class="panel"><h3 style="font-size:22px;margin-bottom:8px">Ingressos vendidos</h3><p class="note">Para testar sem um segundo celular: "Simular leitura" faz o mesmo que escanear o QR. Os três ingressos de teste (Ana, Lucas e Rafael) têm imagens de QR prontas para escanear.</p><button class="mini b-ghost" id="resetTest" style="margin-bottom:10px">Restaurar ingressos de teste</button><div class="scroll" id="gateList"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DIRETORIA -->
+<div class="page" id="p-diretoria">
+  <div class="pghead"><div class="wrap"><h1>Área da diretoria</h1><p>Acesso restrito, com e-mail, senha e nível de permissão.</p></div></div>
+  <div class="wrap" id="adm"></div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div><b style="color:#fff">A.A.A.M.U.</b> · Atlética Medicina Univaço · #TerrorDoPântano</div>
+  <div>Seus dados (nome e WhatsApp) são usados só para o pedido e o ingresso, conforme a LGPD.</div>
+</div></footer>
+
+<!-- carrinho -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrinho">
+  <div class="dh"><h2 id="dTitle">Carrinho</h2><button class="close" id="closeCart" aria-label="Fechar">×</button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+</aside>
+<div class="modal" id="modal"><div class="box" id="mBox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="dados.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+{
+const D=window.DADOS||{planosSocio:[],ingressos:[],produtos:[]};
+const KEY='aamu-proto-v1', RES_MIN=D.reservaMinutos||15;
+const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const rid=n=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint32Array(n);crypto.getRandomValues(b);return [...b].map(x=>a[x%a.length]).join('')};
+const SEC={socio:'Plano sócio',ingresso:'Ingressos',produto:'Produtos'};
+const CATS=['Vendas','Eventos','Fornecedores','Marketing','Outros'];
+const FORMAS=['Pix','Dinheiro','Cartão','Transferência'];
+const ROLES={
+  presidente:{nome:'Presidência',pode:['produtos','estoque','venda','financeiro','pedidos','portaria','usuarios']},
+  financeiro:{nome:'Financeiro',pode:['estoque','venda','financeiro','pedidos']},
+  loja:{nome:'Loja e estoque',pode:['produtos','estoque','venda','pedidos']},
+  portaria:{nome:'Portaria',pode:['portaria']}
+};
+const USERS=[
+  {email:'presidencia@atletica.exemplo',nome:'Presidência',role:'presidente'},
+  {email:'financeiro@atletica.exemplo',nome:'Tesouraria',role:'financeiro'},
+  {email:'loja@atletica.exemplo',nome:'Comissária da loja',role:'loja'},
+  {email:'portaria@atletica.exemplo',nome:'Equipe da portaria',role:'portaria'}
+];
+
+function seed(){
+  const it=(id,sec,art,nome,desc,preco,custo,estoque,extra={})=>({id,sec,art,nome,desc,preco,custo,estoque,img:null,...extra});
+  const de=(sec,l)=>(l||[]).map(x=>({id:x.id,sec,art:x.desenho||(sec==='ingresso'?'ticket':sec==='socio'?'card':'kit'),nome:x.nome,desc:x.descricao||'',preco:Number(x.preco)||0,custo:Number(x.custo)||0,estoque:sec==='socio'?null:(x.estoque??null),img:x.foto||null,...(x.beneficios?{beneficios:x.beneficios}:{})}));
+  const items=[...de('socio',D.planosSocio),...de('ingresso',D.ingressos),...de('produto',D.produtos)];
+  const d=today(), m=d.slice(0,8);
+  const fin=[
+    {id:rid(6),tipo:'entrada',cat:'Eventos',forma:'Pix',valor:2400,data:m+'03',desc:'Croco Pass Copa Crocodilo (exemplo)'},
+    {id:rid(6),tipo:'entrada',cat:'Vendas',forma:'Cartão',valor:1280,data:m+'05',desc:'Venda presencial suéteres (exemplo)'},
+    {id:rid(6),tipo:'saida',cat:'Fornecedores',forma:'Transferência',valor:1850,data:m+'06',desc:'Forma e Cia, lote de moletons (exemplo)'},
+    {id:rid(6),tipo:'saida',cat:'Marketing',forma:'Pix',valor:220,data:m+'08',desc:'Impulsionamento Instagram (exemplo)'},
+    {id:rid(6),tipo:'saida',cat:'Outros',forma:'Dinheiro',valor:90,data:m+'09',desc:'Material da portaria (exemplo)'}
+  ];
+  return {items,orders:[],tickets:[],fin,user:null,customers:[],members:[],me:null};
+}
+const TEST_TICKETS=[
+  {code:'ING-MJUQU9V3DC4CC9U6',orderId:'P-TESTE',nome:'Ana Beatriz Lima',evento:'Calourada 2027/1 · 1º lote',usado:false,teste:true},
+  {code:'ING-LS3FLB7WUQVKNDRT',orderId:'P-TESTE',nome:'Lucas Ferreira',evento:'Croco Pass · Copa Crocodilo',usado:false,teste:true},
+  {code:'ING-HDXDH6WHL9R5D6M9',orderId:'P-TESTE',nome:'Rafael Costa',evento:'Calourada 2027/1 · 1º lote',usado:true,usadoEm:Date.now()-3600000,teste:true}
+];
+function addTestTickets(reset){S.tickets=S.tickets.filter(t=>!t.teste);S.tickets.unshift(...TEST_TICKETS.map(t=>({...t,usadoEm:t.usado?Date.now()-3600000:undefined})));save()}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const ASSIN=JSON.stringify([D.planosSocio,D.ingressos,D.produtos]);
+if(!S||!S.items)S=seed();
+// se o arquivo dados.js mudou, os itens da loja passam a seguir o arquivo
+if(S.dadosAssin!==ASSIN){S.items=seed().items;S.dadosAssin=ASSIN}
+S.customers??=[];S.members??=[];S.me??=null;
+let cart={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não deu para salvar neste navegador (memória cheia?).')}};
+if(!S.tickets.some(t=>t.teste))addTestTickets();
+
+/* ilustrações dos produtos */
+function art(kind,sold){
+  const N='#10113d',R='#1f4fd8',L='#9fd22c',G='#f2c230';
+  const bg=`<rect width="400" height="300" fill="${R}"/><path d="M0 230 L400 150 L400 300 L0 300Z" fill="${N}" opacity=".55"/>`;
+  const croc=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="26" ry="16" fill="${L}"/><path d="M-6 -4 L34 -2 L34 6 L-6 8Z" fill="${L}"/><circle cx="-6" cy="-10" r="5" fill="${G}"/><circle cx="-6" cy="-10" r="2" fill="${N}"/><path d="M4 6 l4 5 l4 -5 l4 5 l4 -5 l4 5" stroke="#fff" stroke-width="2" fill="none"/></g>`;
+  const k={
+    shirt:`<path d="M140 70 L175 55 Q200 72 225 55 L260 70 L300 105 L272 135 L255 122 L255 250 L145 250 L145 122 L128 135 L100 105Z" fill="${N}" stroke="${G}" stroke-width="4"/><path d="M175 55 Q200 80 225 55" stroke="${G}" stroke-width="6" fill="none"/>${croc(200,150,1.4)}<text x="200" y="215" text-anchor="middle" font-family="Anton,Impact" font-size="22" fill="${G}">UNIVAÇO</text>`,
+    sweater:`<path d="M135 75 L180 60 L220 60 L265 75 L305 200 L275 210 L255 130 L255 255 L145 255 L145 130 L125 210 L95 200Z" fill="${N}" stroke="${L}" stroke-width="4"/><path d="M200 60 L200 120" stroke="${G}" stroke-width="5"/><rect x="194" y="112" width="12" height="14" rx="2" fill="${G}"/><rect x="145" y="240" width="110" height="15" fill="${L}"/>${croc(225,170,.9)}`,
+    pants:`<path d="M150 50 L250 50 L262 255 L215 255 L200 110 L185 255 L138 255Z" fill="${N}" stroke="${G}" stroke-width="4"/><rect x="150" y="50" width="100" height="16" fill="${L}"/><path d="M196 66 l-4 24 M204 66 l4 24" stroke="#fff" stroke-width="3"/>`,
+    shorts:`<path d="M140 80 L260 80 L275 210 L212 215 L200 140 L188 215 L125 210Z" fill="${N}" stroke="${G}" stroke-width="4"/><rect x="140" y="80" width="120" height="18" fill="${L}"/><path d="M150 110 q10 30 30 30" stroke="${G}" stroke-width="3" fill="none"/>`,
+    mug:`<rect x="130" y="80" width="120" height="150" rx="14" fill="#fff" stroke="${N}" stroke-width="5"/><path d="M250 110 q55 0 55 45 q0 45 -55 45" stroke="${N}" stroke-width="14" fill="none"/><rect x="130" y="80" width="120" height="22" fill="${L}"/>${croc(188,160,1.3)}`,
+    band:`<ellipse cx="200" cy="155" rx="130" ry="62" fill="none" stroke="${N}" stroke-width="34"/><ellipse cx="200" cy="155" rx="130" ry="62" fill="none" stroke="${G}" stroke-width="3" stroke-dasharray="8 8"/><text x="200" y="230" text-anchor="middle" font-family="Anton,Impact" font-size="20" fill="#fff">MEDICINA UNIVAÇO</text>`,
+    pin:`<circle cx="200" cy="150" r="82" fill="${N}" stroke="${G}" stroke-width="10"/><circle cx="200" cy="150" r="58" fill="${G}" opacity=".25"/>${croc(195,150,1.8)}`,
+    kit:`<rect x="90" y="110" width="220" height="140" rx="10" fill="${N}" stroke="${G}" stroke-width="4"/><path d="M90 110 L200 60 L310 110" fill="${L}"/><text x="200" y="190" text-anchor="middle" font-family="Anton,Impact" font-size="38" fill="${G}">KIT</text><text x="200" y="225" text-anchor="middle" font-family="Anton,Impact" font-size="20" fill="#fff">CALOURO</text>`,
+    ticket:`<path d="M70 90 h260 a0 0 0 0 1 0 0 v35 a25 25 0 0 0 0 50 v35 h-260 v-35 a25 25 0 0 0 0 -50Z" fill="${G}"/><line x1="250" y1="95" x2="250" y2="205" stroke="${N}" stroke-width="3" stroke-dasharray="7 6"/><text x="160" y="145" text-anchor="middle" font-family="Anton,Impact" font-size="34" fill="${N}">INGRESSO</text><text x="160" y="180" text-anchor="middle" font-family="Anton,Impact" font-size="18" fill="${R}">TERROR DO PÂNTANO</text><rect x="268" y="130" width="40" height="40" fill="${N}"/><rect x="276" y="138" width="10" height="10" fill="${G}"/><rect x="292" y="152" width="10" height="10" fill="${G}"/>`,
+    card:`<rect x="80" y="70" width="240" height="155" rx="16" fill="${N}" stroke="${G}" stroke-width="4"/><rect x="80" y="100" width="240" height="18" fill="${L}"/><text x="105" y="165" font-family="Anton,Impact" font-size="30" fill="${G}">SÓCIO CROCO</text><text x="105" y="198" font-family="Archivo,Arial" font-size="15" fill="#cfd3ff">Atlética Medicina Univaço</text>`
+  };
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${k[kind]||k.kit}</svg>`;
+}
+const pic=i=>i.img?`<img src="${esc(i.img)}" alt="">`:art(i.art);
+
+/* estoque: disponível = estoque - reservas ativas de pedidos aguardando */
+function expire(){
+  const now=Date.now();let ch=false;
+  for(const o of S.orders)if(o.status==='aguardando'&&o.expira<now){o.status='expirado';ch=true}
+  if(ch)save();
+}
+function reserved(id,except){return S.orders.filter(o=>o.status==='aguardando'&&o.id!==except).reduce((a,o)=>a+o.itens.filter(x=>x.id===id).reduce((b,x)=>b+x.qtd,0),0)}
+const item=id=>S.items.find(i=>i.id===id);
+function avail(i){return i.estoque==null?Infinity:Math.max(0,i.estoque-reserved(i.id))}
+function unit(i,n){const ing=i.sec==='ingresso';return n===1?(ing?'ingresso':'peça'):(ing?'ingressos':'peças')}
+function stockTag(i){
+  if(i.estoque==null)return '';
+  const a=avail(i);
+  if(a<=0)return `<span class="tag out">Esgotado</span>`;
+  if(a<=5)return `<span class="tag">${a===1?'Resta':'Restam'} somente ${a} ${unit(i,a)}</span>`;
+  return '';
+}
+
+/* conta do cliente (simulada; no real: Supabase Auth com Google ou código por e-mail) */
+const me=()=>S.customers.find(c=>c.id===S.me);
+let auth={step:'start'},afterLogin=null;
+function renderAcctBtn(){const c=me();$('#acctBtn').textContent=c?c.nome.split(' ')[0]:'Entrar'}
+function openAuth(next){afterLogin=next||null;auth={step:'start'};renderAuth();$('#modal').classList.add('on');$('#scrim').classList.add('on')}
+function renderAuth(){
+  const st=auth.step;let h='';
+  if(st==='start')h=`<h2>Entre para comprar</h2><p class="note">Sua conta guarda seus ingressos, sua carteirinha de sócio e seus pedidos.</p>
+    <button class="gbtn" id="aGoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2 5.1-4.4 6.7v5.6h7.1C42.6 36.9 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.6c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>Continuar com Google</button>
+    <div class="or">ou</div>
+    <form id="fEmail"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Receber código por e-mail</button></form>
+    <p class="note">Sem senha para decorar: você recebe um código de 6 números no e-mail.</p>`;
+  if(st==='google')h=`<h2>Simulação do Google</h2><p class="note">No site real abre a tela do Google para escolher a conta. Aqui, digite o e-mail que o Google devolveria.</p>
+    <form id="fGoogle"><label for="gEmail">E-mail do Google</label><input id="gEmail" type="email" value="maria.souza@gmail.com"><label for="gNome">Nome no Google</label><input id="gNome" value="Maria Souza"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Continuar</button></form>`;
+  if(st==='code')h=`<h2>Digite o código</h2><p>Enviamos um código para <b>${esc(auth.email)}</b>.</p><div class="sim"><b>Só no protótipo:</b> o código é <b>${auth.code}</b>. No real ele chega no e-mail, de graça pelo Supabase.</div>
+    <form id="fCode"><label for="aCode">Código de 6 números</label><input id="aCode" class="codebox" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Entrar</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBack">Usar outro e-mail</button>`;
+  if(st==='profile')h=`<h2>Complete seu cadastro</h2><p class="note">É rapidinho e só na primeira vez.</p>
+    <form id="fProfile"><label for="pNome">Nome completo (vai no ingresso)</label><input id="pNome" autocomplete="name" value="${esc(auth.nome||'')}">
+    <label for="pWa">WhatsApp com DDD (opcional)</label><input id="pWa" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999">
+    <label class="chk"><input type="checkbox" id="pWaOk">Quero receber o aviso de compra no WhatsApp</label>
+    <label class="chk"><input type="checkbox" id="pLgpd">Li e aceito que a Atlética use meu nome, e-mail e WhatsApp só para meus pedidos, ingressos e plano sócio (LGPD).</label>
+    <p class="err" id="aErr"></p><button class="b-lime" style="width:100%;margin-top:12px">Criar minha conta</button></form>`;
+  $('#mBox').innerHTML=`<div class="authbox">${h}<button class="b-ghost" style="width:100%;margin-top:8px" data-closem>Cancelar</button></div>`;
+}
+function finishLogin(email,nome){
+  email=email.trim().toLowerCase();let c=S.customers.find(x=>x.email===email);
+  if(!c){auth={step:'profile',email,nome};return renderAuth()}
+  S.me=c.id;save();loggedIn();
+}
+function loggedIn(){closeModal();renderAcctBtn();toast('Olá, '+me().nome.split(' ')[0]+'!');const n=afterLogin;afterLogin=null;if(n==='cart'){renderCart();openDrawer()}else if(location.hash.slice(1)==='minha-conta')renderConta()}
+function authSubmit(id){
+  const err=m=>$('#aErr').textContent=m;
+  if(id==='fEmail'){const e=$('#aEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return err('Digite um e-mail válido.');auth={step:'code',email:e,code:String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)};renderAuth();$('#aCode').focus()}
+  if(id==='fCode'){if($('#aCode').value.replace(/\D/g,'')!==auth.code)return err('Código errado. Confira no e-mail.');finishLogin(auth.email)}
+  if(id==='fGoogle'){const e=$('#gEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return err('Digite um e-mail válido.');finishLogin(e,$('#gNome').value.trim())}
+  if(id==='fProfile'){const nome=$('#pNome').value.trim(),wa=$('#pWa').value.replace(/\D/g,'');
+    if(nome.split(/\s+/).length<2)return err('Escreva nome e sobrenome.');
+    if(wa&&(wa.length<10||wa.length>11))return err('WhatsApp precisa ter DDD + número, ou deixe em branco.');
+    if(!$('#pLgpd').checked)return err('Para criar a conta, aceite o uso dos dados.');
+    const c={id:'C-'+rid(8),email:auth.email,nome,whats:wa,waOk:!!wa&&$('#pWaOk').checked,criado:Date.now()};S.customers.push(c);S.me=c.id;save();loggedIn()}
+}
+
+/* minha conta */
+function renderConta(){
+  const c=me(),el=$('#mc');
+  if(!c){$('#mcTitle').textContent='Minha conta';$('#mcSub').textContent='Seus ingressos, sua carteirinha de sócio e seus pedidos ficam aqui.';el.innerHTML=`<div class="panel login" style="text-align:center"><h2 style="font-size:28px">Entre na sua conta</h2><p>Para comprar e ver seus ingressos, entre com Google ou com um código no e-mail.</p><button class="b-royal" style="width:100%" id="loginBtn">Entrar ou criar conta</button></div>`;return}
+  $('#mcTitle').textContent='Olá, '+c.nome.split(' ')[0];$('#mcSub').textContent=c.email;
+  const mem=S.members.filter(m=>m.customerId===c.id);
+  const ords=S.orders.filter(o=>o.customerId===c.id);
+  const tk=S.tickets.filter(t=>ords.some(o=>o.id===t.orderId)).sort((a,b)=>a.usado-b.usado);
+  const badge={pago:'st-ok',aguardando:'st-wait',expirado:'st-out'};
+  el.innerHTML=`<h2 class="h3">Carteirinha de sócio</h2>${mem.length?mem.map((m,k)=>`<div class="carteira"><div><img class="lg" src="logo.webp" alt=""><h3>Sócio Croco</h3><div class="nm">${esc(m.nome)}</div><small>${esc(m.plano)}</small><small>Válida até ${esc(m.validade)}</small></div><div class="qrbox" id="mq${k}"></div></div>`).join(''):`<div class="panel"><p style="margin:0">Você ainda não é sócio. <a href="#loja" data-go2="s-socio">Ver planos</a></p></div>`}
+   <h2 class="h3">Meus ingressos</h2>${tk.length?`<div class="tickets">${tk.map((t,k)=>`<div class="ticket${t.usado?' used':''}"><h3>${esc(t.evento)}</h3><div>${esc(t.nome)}</div><div class="qrbox" id="tq${k}"></div><code>${esc(t.code)}</code><b>${t.usado?'Já usado na portaria':'Válido para 1 entrada'}</b></div>`).join('')}</div><p class="note">Mostre o QR na portaria. Cada um vale uma entrada só: não mande print para ninguém.</p>`:'<div class="panel"><p style="margin:0">Nenhum ingresso ainda.</p></div>'}
+   <h2 class="h3">Meus pedidos</h2><div class="panel">${ords.length?ords.map(o=>`<div class="ord"><div><b>${esc(o.id)}</b> · ${new Date(o.criado).toLocaleDateString('pt-BR')}<br><span class="note">${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join(', ')}</span></div><div><b>${brl(o.total)}</b> <span class="st ${badge[o.status]}">${o.status}</span> ${o.status==='aguardando'?`<button class="mini b-lime" data-pay="${esc(o.id)}">Pagar</button>`:''}</div></div>`).join(''):'<p style="margin:0">Nenhum pedido ainda.</p>'}</div>
+   <h2 class="h3">Meus dados</h2><form class="panel" id="fDados"><label for="dNome">Nome completo</label><input id="dNome" value="${esc(c.nome)}">
+   <label for="dWa">WhatsApp com DDD (opcional)</label><input id="dWa" inputmode="tel" value="${esc(maskWa(c.whats||''))}">
+   <label class="chk"><input type="checkbox" id="dWaOk" ${c.waOk?'checked':''}>Quero receber o aviso de compra no WhatsApp</label><p class="err" id="dErr"></p>
+   <div class="row" style="margin-top:12px"><button class="b-royal">Salvar</button><button type="button" class="b-ghost" id="custOut">Sair</button><button type="button" class="b-ghost" style="color:#d62839" id="custDel">Excluir minha conta</button></div>
+   <p class="note">Excluir apaga seus dados pessoais. Os registros de venda ficam sem nome, como pede a LGPD para a contabilidade.</p></form>`;
+  mem.forEach((m,k)=>qr($('#mq'+k),m.code,130));
+  tk.forEach((t,k)=>qr($('#tq'+k),t.code,170));
+}
+
+/* loja */
+function renderShop(){
+  expire();
+  for(const s of ['socio','ingresso','produto']){
+    $('#g-'+s).innerHTML=S.items.filter(i=>i.sec===s).map(i=>{
+      const a=avail(i),inCart=cart[i.id]||0,sold=a<=0;
+      return `<article class="card${sold?' sold':''}">
+        <div class="pic">${pic(i)}${stockTag(i)}</div>
+        <div class="body"><h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p>
+        ${i.beneficios?`<ul>${i.beneficios.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}
+        <div class="price">${brl(i.preco)}</div>
+        ${sold?`<button disabled>Esgotado</button>`:inCart?`<div class="qty"><button data-dec="${esc(i.id)}" aria-label="Menos um">−</button><output>${inCart}</output><button data-inc="${esc(i.id)}" aria-label="Mais um" ${inCart>=a||i.sec==='socio'?'disabled':''}>+</button><span class="note">no carrinho</span></div>`:`<button class="${s==='socio'?'b-gold':'b-royal'}" data-inc="${esc(i.id)}">${s==='socio'?'Quero este plano':'Adicionar'}</button>`}
+        </div></article>`}).join('');
+  }
+  $('#cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+}
+function add(id,d){
+  const i=item(id);if(!i)return;
+  const n=(cart[id]||0)+d;
+  if(n<=0){delete cart[id]}
+  else if(i.sec==='socio'&&n>1){toast('Um plano sócio por pedido.');return}
+  else if(n>avail(i)){toast(`Só ${avail(i)} ${unit(i,avail(i))} disponíve${avail(i)===1?'l':'is'}.`);return}
+  else cart[id]=n;
+  renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
+}
+
+/* carrinho e checkout */
+let view='cart',curOrder=null,tick=null;
+function openDrawer(){$('#drawer').classList.add('on');$('#scrim').classList.add('on')}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');clearInterval(tick)}
+function lines(list){return list.map(x=>{const i=item(x.id)||x;return `<div class="line"><div class="th">${pic(i)}</div><div><div class="nm">${esc(x.nome||i.nome)}</div><div class="sm">${x.qtd} × ${brl(x.preco??i.preco)}</div></div><b>${brl(x.qtd*(x.preco??i.preco))}</b></div>`}).join('')}
+function renderCart(){
+  view='cart';$('#dTitle').textContent='Carrinho';
+  const ids=Object.keys(cart);
+  if(!ids.length){$('#dBody').innerHTML='<p>Seu carrinho está vazio.</p>';$('#dFoot').innerHTML='<button class="b-gold" style="width:100%" id="keep">Ver a loja</button>';return}
+  const list=ids.map(id=>({id,qtd:cart[id]}));
+  const total=list.reduce((a,x)=>a+x.qtd*item(x.id).preco,0);
+  $('#dBody').innerHTML=list.map(x=>{const i=item(x.id);return `<div class="line"><div class="th">${pic(i)}</div><div><div class="nm">${esc(i.nome)}</div><div class="qty"><button class="mini" data-dec="${esc(i.id)}" aria-label="Menos um">−</button><output>${x.qtd}</output><button class="mini" data-inc="${esc(i.id)}" aria-label="Mais um" ${x.qtd>=avail(i)||i.sec==='socio'?'disabled':''}>+</button></div></div><b>${brl(x.qtd*i.preco)}</b></div>`}).join('')+
+  (me()?`<form id="fCheck" novalidate><div class="panel" style="margin:14px 0 0;padding:12px">Comprando como <b>${esc(me().nome)}</b><br><span class="note">${esc(me().email)}</span></div>
+   <label class="chk"><input type="checkbox" id="cWaOk" ${me().whats&&me().waOk?'checked':''} ${me().whats?'':'disabled'}>${me().whats?`Avisar também no WhatsApp ${esc(maskWa(me().whats))}`:'Sem WhatsApp cadastrado: o aviso fica só na sua conta'}</label>
+   <p class="note">Seus ingressos e a carteirinha ficam em Minha conta assim que o Pix for confirmado.</p><p class="err" id="cErr"></p></form>`:`<div class="panel" style="margin-top:14px;padding:12px"><b>Entre para finalizar.</b><p class="note" style="margin:4px 0 0">A compra fica ligada à sua conta, e é lá que aparecem seus ingressos e a carteirinha de sócio.</p></div>`);
+  $('#dFoot').innerHTML=`<div class="tot"><span>Total</span><span>${brl(total)}</span></div>`+(me()?`<button class="b-lime" style="width:100%" form="fCheck" type="submit">Gerar Pix</button>`:`<button class="b-royal" style="width:100%" id="loginCart">Entrar ou criar conta</button>`);
+}
+function maskWa(v){const d=v.replace(/\D/g,'').slice(0,11);if(d.length<3)return d;if(d.length<8)return `(${d.slice(0,2)}) ${d.slice(2)}`;return `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`}
+function checkout(e){
+  e.preventDefault();
+  const c=me();if(!c)return openAuth('cart');
+  const nome=c.nome,wa=$('#cWaOk')?.checked?c.whats:'';
+  expire();
+  // reserva "atômica": confere tudo antes de gravar
+  for(const id in cart){const i=item(id);if(cart[id]>avail(i)){$('#cErr').textContent=`${i.nome}: só restam ${avail(i)}. Ajuste o carrinho.`;renderShop();return}}
+  const o={id:'P-'+rid(5),customerId:c.id,email:c.email,nome,whats:wa,itens:Object.keys(cart).map(id=>({id,qtd:cart[id],preco:item(id).preco,nome:item(id).nome})),criado:Date.now(),expira:Date.now()+RES_MIN*60000,status:'aguardando',origem:'site',forma:'Pix'};
+  o.total=o.itens.reduce((a,x)=>a+x.qtd*x.preco,0);
+  o.pix='00020126580014BR.GOV.BCB.PIX0136exemplo-atletica-univaco5204000053039865405'+o.total.toFixed(2)+'5802BR5925ATLETICA MEDICINA UNIVACO6008IPATINGA62090505'+o.id.replace('-','')+'6304'+rid(4);
+  S.orders.unshift(o);save();
+  cart={};curOrder=o.id;renderShop();renderPix();
+}
+function renderPix(){
+  view='pix';const o=S.orders.find(x=>x.id===curOrder);if(!o)return;
+  $('#dTitle').textContent='Pagamento';
+  if(o.status==='pago')return renderDone(o);
+  if(o.status==='expirado'){$('#dBody').innerHTML=`<div class="result r-warn"><h2>Reserva expirou</h2><p>Os itens voltaram para a loja. Monte o carrinho de novo.</p></div>`;$('#dFoot').innerHTML='<button class="b-gold" style="width:100%" id="keep">Voltar à loja</button>';return}
+  $('#dBody').innerHTML=`<div class="timer" id="timer"></div>
+   <div class="pix"><div>Pedido <b>${esc(o.id)}</b> · <b>${brl(o.total)}</b></div><div class="qrbox" id="pixQr"></div>
+   <div class="copy"><input readonly value="${esc(o.pix)}" id="pixCode" aria-label="Pix copia e cola"><button class="b-royal" id="copyPix">Copiar</button></div>
+   <p class="note">Abra o app do banco, escolha Pix e leia o QR ou cole o código.</p></div>
+   ${lines(o.itens)}
+   <div class="sim"><b>Só no protótipo:</b> no site real o Mercado Pago ou Asaas avisa o site sozinho (webhook) quando o Pix cai. Aqui você simula esse aviso.</div>`;
+  $('#dFoot').innerHTML=`<button class="b-lime" style="width:100%" id="simPay">Simular Pix pago (webhook)</button>`;
+  qr($('#pixQr'),o.pix,190);
+  const t=()=>{const s=Math.max(0,Math.round((o.expira-Date.now())/1000));const el=$('#timer');if(!el)return clearInterval(tick);el.textContent=`Itens reservados por ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(s<=0){clearInterval(tick);expire();renderPix();renderShop()}};
+  clearInterval(tick);t();tick=setInterval(t,1000);
+}
+function qr(el,text,size){el.innerHTML='';try{new QRCode(el,{text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR indisponível: '+text.slice(0,24)+'…'}}
+
+/* pagamento confirmado: desconta estoque, gera ingressos, lança financeiro */
+function confirmPay(o,forma){
+  if(o.status==='pago')return;
+  for(const x of o.itens){const i=item(x.id);if(i&&i.estoque!=null)i.estoque=Math.max(0,i.estoque-x.qtd)}
+  o.status='pago';o.pagoEm=Date.now();
+  for(const x of o.itens){const i=item(x.id);if(i&&i.sec==='ingresso')for(let k=0;k<x.qtd;k++)S.tickets.push({code:'ING-'+rid(16),orderId:o.id,nome:o.nome,evento:x.nome,usado:false})}
+  for(const x of o.itens){const i=item(x.id);if(i&&i.sec==='socio'){const y=new Date().getFullYear()+(new Date().getMonth()>=10?1:0);S.members.push({code:'SOC-'+rid(16),customerId:o.customerId||null,orderId:o.id,nome:o.nome,plano:x.nome,validade:/anual/i.test(x.nome)?'31/12/'+y:'30/06/'+y})}}
+  S.fin.unshift({id:rid(6),tipo:'entrada',cat:o.itens.some(x=>item(x.id)?.sec==='ingresso')?'Eventos':'Vendas',forma:forma||'Pix',valor:o.total,data:today(),desc:(o.origem==='site'?'Pedido do site ':'Venda manual ')+o.id,auto:true});
+  save();
+}
+function waMsg(o){
+  const tk=S.tickets.filter(t=>t.orderId===o.id);
+  return `Oi, ${o.nome.split(' ')[0]}! Compra confirmada na Atlética Medicina Univaço 🐊\nPedido ${o.id} · ${brl(o.total)} · Pix\n`+o.itens.map(x=>`• ${x.qtd}× ${x.nome}`).join('\n')+(tk.length?`\n\nSeus ${tk.length>1?tk.length+' ingressos estão':'ingresso está'} em Minha conta: atletica.exemplo/minha-conta`:'')+`\n\nComprovante: atletica.exemplo/comprovante/${o.id}`;
+}
+function renderDone(o){
+  const tk=S.tickets.filter(t=>t.orderId===o.id);
+  $('#dTitle').textContent='Pago!';
+  $('#dBody').innerHTML=`<div class="result r-ok"><h2>Pagamento confirmado</h2><p>Pedido ${esc(o.id)} · ${brl(o.total)}</p></div>
+   <p>${tk.length?`Seu${tk.length>1?'s':''} ${tk.length} ingresso${tk.length>1?'s já estão':' já está'} em Minha conta, cada um com o seu QR.`:S.members.some(m=>m.orderId===o.id)?'Sua carteirinha de sócio já está em Minha conta.':'O pedido aparece em Minha conta. Avisamos quando os produtos chegarem.'}</p>
+   ${o.whats?`<p class="wa-h">Aviso opcional enviado para o WhatsApp ${esc(maskWa(o.whats))} (simulado; no real sai pela Z-API ou WhatsApp Cloud API, que têm custo):</p><div class="wa">${esc(waMsg(o))}</div>`:''}`;
+  $('#dFoot').innerHTML=`<button class="b-gold" style="width:100%" id="seeTk">Ver na minha conta</button>`;
+}
+
+/* portaria */
+function validate(code){
+  code=String(code).trim().toUpperCase();
+  const t=S.tickets.find(x=>x.code===code);
+  let h;
+  if(navigator.vibrate)try{navigator.vibrate(t&&!t.usado?80:[200,100,200])}catch(e){}
+  const mb=!t&&S.members.find(m=>m.code===code);
+  if(mb)h=`<div class="result r-ok"><h2>Sócio ativo</h2><div class="who-big">${esc(mb.nome)}</div><p>${esc(mb.plano)} · válida até ${esc(mb.validade)}</p><small>Carteirinha de sócio: pode ler quantas vezes precisar (desconto, prioridade). Confira o documento.</small></div>`;
+  else if(!t)h=`<div class="result r-bad"><h2>Ingresso falso</h2><p>Este QR não existe no sistema. Não deixe entrar.</p></div>`;
+  else{
+    const all=S.tickets.filter(x=>x.orderId===t.orderId),k=all.indexOf(t)+1;
+    if(t.usado)h=`<div class="result r-warn"><h2>Já usado</h2><div class="who-big">${esc(t.nome)}</div><p>${esc(t.evento)}<br>Entrou em ${new Date(t.usadoEm).toLocaleString('pt-BR')}</p><small>Alguém pode ter copiado este QR. Não deixe entrar de novo.</small></div>`;
+    else{t.usado=true;t.usadoEm=Date.now();t.validadoPor=S.user?.email;save();h=`<div class="result r-ok"><h2>Liberado</h2><div class="who-big">${esc(t.nome)}</div><p>${esc(t.evento)} · ingresso ${k} de ${all.length} do pedido ${esc(t.orderId)}</p><small>Confira o nome com o documento com foto.</small></div>`}
+  }
+  $('#gateRes').innerHTML=h;$('#gCode').value='';renderGateList();
+  $('#gateRes').scrollIntoView({block:'nearest'});
+}
+/* leitura do QR: câmera ao vivo; se o navegador bloquear, foto pelo celular */
+let camStream=null,camLoop=0,lastCode='',lastAt=0;
+function decodeCanvas(c){const g=c.getContext('2d',{willReadFrequently:true}),d=g.getImageData(0,0,c.width,c.height);const r=window.jsQR&&jsQR(d.data,c.width,c.height,{inversionAttempts:'dontInvert'});return r&&r.data}
+async function startScan(){
+  if(!window.jsQR){toast('Leitor de QR ainda carregando. Tente de novo.');return}
+  try{
+    if(!navigator.mediaDevices?.getUserMedia)throw 0;
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const v=$('#camV');v.srcObject=camStream;await v.play();$('#cam').hidden=false;$('#scanBtn').hidden=true;
+    const c=document.createElement('canvas');
+    const step=()=>{if(!camStream)return;if(v.videoWidth){const s=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*s;c.height=v.videoHeight*s;c.getContext('2d',{willReadFrequently:true}).drawImage(v,0,0,c.width,c.height);const code=decodeCanvas(c);if(code&&(code!==lastCode||Date.now()-lastAt>4000)){lastCode=code;lastAt=Date.now();validate(code)}}camLoop=requestAnimationFrame(step)};
+    step();
+  }catch(e){stopScan();$('#scanFile').click()}
+}
+function stopScan(){if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;cancelAnimationFrame(camLoop);$('#cam').hidden=true;$('#scanBtn').hidden=false}
+function scanPhoto(f){
+  const url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const c=document.createElement('canvas');let code=null;for(const max of [1000,1600,600]){const s=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d',{willReadFrequently:true}).drawImage(im,0,0,c.width,c.height);code=decodeCanvas(c);if(code)break}
+    URL.revokeObjectURL(url);if(code)validate(code);else $('#gateRes').innerHTML=`<div class="result r-warn"><h2>Não li o QR</h2><p>Tire a foto mais perto, com o QR inteiro e sem reflexo.</p></div>`};
+  im.src=url;
+}
+function renderGateList(){
+  $('#gateList').innerHTML=S.tickets.length?`<table class="stack"><thead><tr><th>Nome</th><th>Evento</th><th>Status</th><th></th></tr></thead><tbody>`+S.tickets.map(t=>`<tr><td>${esc(t.nome)}</td><td>${esc(t.evento)}</td><td>${t.usado?'<span class="st st-out">Usado</span>':'<span class="st st-ok">Válido</span>'}</td><td><button class="mini b-royal" data-val="${esc(t.code)}">Simular leitura</button></td></tr>`).join('')+'</tbody></table>':'<p class="note">Nenhum ingresso vendido ainda. Compre um na loja para testar.</p>';
+}
+function renderGate(){
+  const ok=S.user&&ROLES[S.user.role].pode.includes('portaria');
+  $('#gateOn').hidden=!ok;
+  $('#gateLock').innerHTML=ok?`<div class="who"><span>Validando como <b>${esc(S.user.nome)}</b></span></div>`:`<div class="panel"><p>A portaria precisa de login da equipe (Presidência ou Portaria).</p><a href="#diretoria"><button class="b-royal">Entrar</button></a></div>`;
+  if(ok)renderGateList();
+}
+
+/* diretoria */
+let tab='estoque',finMonth=today().slice(0,7);
+function can(p){return S.user&&ROLES[S.user.role].pode.includes(p)}
+function renderAdm(){
+  const el=$('#adm');
+  if(!S.user){
+    el.innerHTML=`<form class="panel login" id="fLogin"><h2 style="font-size:28px">Entrar</h2>
+      <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username">
+      <label for="lPass">Senha</label><input id="lPass" type="password" autocomplete="current-password">
+      <p class="err" id="lErr"></p><button class="b-royal" style="width:100%">Entrar</button>
+      <p class="note">Protótipo: use uma conta de teste abaixo (qualquer senha). No site real, cada diretor tem e-mail e senha próprios no Supabase.</p>
+      <div class="acc">${USERS.map(u=>`<button type="button" data-login="${u.email}">${esc(u.nome)}<small>${esc(u.email)} · pode: ${ROLES[u.role].pode.map(p=>({produtos:'produtos',estoque:'estoque',venda:'venda manual',financeiro:'financeiro',pedidos:'pedidos',portaria:'portaria',usuarios:'usuários'}[p])).join(', ')}</small></button>`).join('')}</div></form>`;
+    return;
+  }
+  const tabs=[['estoque','Estoque'],['produtos','Produtos'],['venda','Venda manual'],['financeiro','Financeiro'],['pedidos','Pedidos e sócios'],['ingressos','Ingressos'],['usuarios','Equipe']].filter(([k])=>k==='ingressos'?can('pedidos')||can('portaria'):can(k));
+  if(!tabs.some(t=>t[0]===tab))tab=tabs[0]?.[0];
+  el.innerHTML=`<div class="who"><span>Logado como <b>${esc(S.user.nome)}</b> (${esc(ROLES[S.user.role].nome)})</span><span><button class="mini b-ghost" id="reset">Zerar dados de exemplo</button> <button class="mini b-ghost" id="logout">Sair</button></span></div>
+   <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join('')}</div><div id="tabBody"></div>`;
+  ({estoque:tEstoque,produtos:tProdutos,venda:tVenda,financeiro:tFin,pedidos:tPedidos,ingressos:tIngressos,usuarios:tUsuarios}[tab]||(()=>{}))();
+}
+function status(i){if(i.estoque==null)return['—',''];if(i.estoque<=0)return['Esgotado','st-out'];if(i.estoque<=5)return['Baixo','st-low'];return['OK','st-ok']}
+function tEstoque(){
+  const st=S.items.filter(i=>i.estoque!=null);
+  const pecas=st.reduce((a,i)=>a+i.estoque,0),venda=st.reduce((a,i)=>a+i.estoque*i.preco,0),custo=st.reduce((a,i)=>a+i.estoque*i.custo,0);
+  const al=st.filter(i=>i.estoque<=5);
+  $('#tabBody').innerHTML=`<div class="kpis"><div class="kpi"><span>Peças e ingressos em estoque</span><b>${pecas}</b></div><div class="kpi"><span>Valor de venda</span><b>${brl(venda)}</b></div><div class="kpi pos"><span>Lucro potencial</span><b>${brl(venda-custo)}</b></div><div class="kpi"><span>Margem média</span><b>${venda?Math.round((venda-custo)/venda*100):0}%</b></div></div>
+   <h3 style="font-size:24px;margin:8px 0">Alertas</h3><ul class="alerts">${al.length?al.map(i=>`<li><span class="st ${status(i)[1]}">${status(i)[0]}</span> ${esc(i.nome)}: ${i.estoque<=0?'zerado, aparece como Esgotado na loja':`${i.estoque} ${unit(i,i.estoque)} restantes`}</li>`).join(''):'<li>Nenhum item acabando.</li>'}</ul>
+   <div class="panel scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">Estoque</th><th class="n">Reservado</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Margem</th><th class="n">Lucro potencial</th><th>Status</th></tr></thead><tbody>${st.map(i=>{const m=i.preco?Math.round((i.preco-i.custo)/i.preco*100):0;return `<tr><td>${esc(i.nome)}</td><td class="n">${i.estoque}</td><td class="n">${reserved(i.id)}</td><td class="n">${brl(i.preco)}</td><td class="n">${brl(i.custo)}</td><td class="n">${m}%</td><td class="n">${brl(i.estoque*(i.preco-i.custo))}</td><td><span class="st ${status(i)[1]}">${status(i)[0]}</span></td></tr>`}).join('')}</tbody></table></div>`;
+}
+function tProdutos(){
+  $('#tabBody').innerHTML=`<div class="row" style="margin:16px 0"><button class="b-lime" data-edit="">+ Novo item</button></div>
+   <div class="panel scroll"><table class="stack"><thead><tr><th>Foto</th><th>Item</th><th>Seção</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Estoque</th><th></th></tr></thead><tbody>${S.items.map(i=>`<tr><td><div class="thumb">${pic(i)}</div></td><td>${esc(i.nome)}</td><td>${SEC[i.sec]}</td><td class="n">${brl(i.preco)}</td><td class="n">${brl(i.custo)}</td><td class="n">${i.estoque??'sem limite'}</td><td><button class="mini b-royal" data-edit="${esc(i.id)}">Editar</button></td></tr>`).join('')}</tbody></table></div>`;
+}
+function editItem(id){
+  const i=id?item(id):{id:'',sec:'produto',art:'kit',nome:'',desc:'',preco:0,custo:0,estoque:0,img:null};
+  $('#mBox').innerHTML=`<form id="fItem"><h2 style="font-size:28px">${id?'Editar item':'Novo item'}</h2>
+   <label for="iSec">Seção</label><select id="iSec">${Object.entries(SEC).map(([k,n])=>`<option value="${k}" ${k===i.sec?'selected':''}>${n}</option>`).join('')}</select>
+   <label for="iNome">Nome</label><input id="iNome" value="${esc(i.nome)}" required>
+   <label for="iDesc">Descrição</label><textarea id="iDesc" rows="2">${esc(i.desc)}</textarea>
+   <div class="row"><div><label for="iPreco">Preço (R$)</label><input id="iPreco" type="number" min="0" step="0.01" value="${i.preco}"></div><div><label for="iCusto">Custo (R$)</label><input id="iCusto" type="number" min="0" step="0.01" value="${i.custo}"></div><div id="wEst"><label for="iEst">Estoque</label><input id="iEst" type="number" min="0" step="1" value="${i.estoque??0}"></div></div>
+   <label for="iImg">Foto</label><input id="iImg" type="file" accept="image/*"><p class="note">A foto é reduzida para 600 px antes de salvar.</p>
+   <div class="thumb" id="iPrev" style="width:120px;height:90px">${pic(i)}</div>
+   <p class="err" id="iErr"></p>
+   <div class="row" style="margin-top:12px"><button class="b-lime" type="submit">Salvar</button><button type="button" class="b-ghost" data-closem>Cancelar</button>${id?`<button type="button" class="b-ghost" style="color:#d62839" data-del="${esc(id)}">Remover</button>`:''}</div></form>`;
+  $('#mBox').dataset.id=id;$('#mBox').dataset.img='';
+  const sync=()=>$('#wEst').hidden=$('#iSec').value==='socio';sync();$('#iSec').onchange=sync;
+  $('#iImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.8);$('#mBox').dataset.img=d;$('#iPrev').innerHTML=`<img src="${d}" alt="">`};im.src=r.result};r.readAsDataURL(f)};
+  $('#modal').classList.add('on');$('#scrim').classList.add('on');
+}
+function saveItem(e){
+  e.preventDefault();const id=$('#mBox').dataset.id;
+  const nome=$('#iNome').value.trim();if(!nome){$('#iErr').textContent='Dê um nome ao item.';return}
+  const sec=$('#iSec').value,v={sec,nome,desc:$('#iDesc').value.trim(),preco:+$('#iPreco').value||0,custo:+$('#iCusto').value||0,estoque:sec==='socio'?null:Math.max(0,Math.floor(+$('#iEst').value||0))};
+  if($('#mBox').dataset.img)v.img=$('#mBox').dataset.img;
+  if(id)Object.assign(item(id),v);else S.items.push({id:'x-'+rid(6),art:sec==='ingresso'?'ticket':sec==='socio'?'card':'kit',img:null,...v});
+  save();closeModal();renderAdm();renderShop();toast('Item salvo. A loja já mostra a mudança.');
+}
+function closeModal(){$('#modal').classList.remove('on');if(!$('#drawer').classList.contains('on'))$('#scrim').classList.remove('on')}
+function tVenda(){
+  const opts=S.items.filter(i=>avail(i)>0).map(i=>`<option value="${esc(i.id)}">${esc(i.nome)} · ${brl(i.preco)}${i.estoque!=null?` · ${avail(i)} disp.`:''}</option>`).join('');
+  $('#tabBody').innerHTML=`<form class="panel" id="fVenda"><h3 style="font-size:24px">Registrar venda presencial ou por WhatsApp</h3>
+   <div class="row"><div><label for="vItem">Item</label><select id="vItem">${opts}</select></div><div style="flex:0 1 110px"><label for="vQtd">Qtd.</label><input id="vQtd" type="number" min="1" value="1"></div><div><label for="vForma">Forma de pagamento</label><select id="vForma">${FORMAS.map(f=>`<option>${f}</option>`).join('')}</select></div></div>
+   <div class="row"><div><label for="vNome">Nome do comprador</label><input id="vNome"></div><div><label for="vWa">WhatsApp (opcional)</label><input id="vWa" inputmode="tel"></div></div>
+   <p class="err" id="vErr"></p><button class="b-lime">Registrar venda</button>
+   <p class="note">Desconta o estoque na hora, lança a entrada no financeiro e, se for ingresso, gera o QR.</p></form><div id="vRes"></div>`;
+}
+function doVenda(e){
+  e.preventDefault();const i=item($('#vItem').value),q=Math.floor(+$('#vQtd').value||0),nome=$('#vNome').value.trim();
+  if(!i)return;if(q<1){$('#vErr').textContent='Quantidade inválida.';return}
+  if(q>avail(i)){$('#vErr').textContent=`Só ${avail(i)} disponíve${avail(i)===1?'l':'is'}.`;return}
+  if(!nome){$('#vErr').textContent='Informe o nome do comprador.';return}
+  const o={id:'M-'+rid(5),nome,whats:$('#vWa').value.replace(/\D/g,''),itens:[{id:i.id,qtd:q,preco:i.preco,nome:i.nome}],total:q*i.preco,criado:Date.now(),status:'aguardando',origem:'manual',forma:$('#vForma').value,por:S.user.email};
+  S.orders.unshift(o);confirmPay(o,o.forma);renderAdm();
+  $('#vRes').innerHTML=`<div class="result r-ok"><h2>Venda registrada</h2><p>${esc(o.id)} · ${q}× ${esc(i.nome)} · ${brl(o.total)} (${esc(o.forma)})</p></div>`;renderShop();
+}
+function tFin(){
+  const months=[...new Set(S.fin.map(f=>f.data.slice(0,7)).concat(today().slice(0,7)))].sort().reverse();
+  const L=S.fin.filter(f=>finMonth==='todos'||f.data.startsWith(finMonth)).sort((a,b)=>b.data.localeCompare(a.data));
+  const ent=L.filter(f=>f.tipo==='entrada'),sai=L.filter(f=>f.tipo==='saida');
+  const E=ent.reduce((a,f)=>a+f.valor,0),Sd=sai.reduce((a,f)=>a+f.valor,0);
+  const vendas=ent.filter(f=>f.cat==='Vendas'||f.cat==='Eventos');
+  const byCat=CATS.map(c=>({c,e:ent.filter(f=>f.cat===c).reduce((a,f)=>a+f.valor,0),s:sai.filter(f=>f.cat===c).reduce((a,f)=>a+f.valor,0)}));
+  const max=Math.max(1,...byCat.map(x=>Math.max(x.e,x.s)));
+  const mname=m=>m==='todos'?'Todos os meses':new Date(m+'-02').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  $('#tabBody').innerHTML=`<div class="row" style="margin-top:16px"><div style="flex:0 1 240px"><label for="fMes">Mês</label><select id="fMes">${['todos',...months].map(m=>`<option value="${m}" ${m===finMonth?'selected':''}>${mname(m)}</option>`).join('')}</select></div><button class="b-lime" data-newfin>+ Lançamento</button><button class="b-ghost" data-csv>Exportar CSV</button></div>
+   <div class="kpis"><div class="kpi pos"><span>Entradas</span><b>${brl(E)}</b></div><div class="kpi neg"><span>Saídas</span><b>${brl(Sd)}</b></div><div class="kpi ${E-Sd>=0?'pos':'neg'}"><span>Saldo</span><b>${brl(E-Sd)}</b></div><div class="kpi"><span>Ticket médio das vendas</span><b>${brl(vendas.length?vendas.reduce((a,f)=>a+f.valor,0)/vendas.length:0)}</b></div></div>
+   <div class="panel"><h3 style="font-size:22px;margin-bottom:10px">Por categoria</h3><div class="bars">${byCat.filter(x=>x.e||x.s).map(x=>`${x.e?`<div class="bar"><span>${x.c}</span><i style="width:${x.e/max*100}%"></i><span class="v">+ ${brl(x.e)}</span></div>`:''}${x.s?`<div class="bar"><span>${x.e?'':x.c}</span><i class="out" style="width:${x.s/max*100}%"></i><span class="v">− ${brl(x.s)}</span></div>`:''}`).join('')||'<p class="note">Sem lançamentos neste mês.</p>'}</div><p class="note">Azul: entradas. Vermelho: saídas.</p></div>
+   <div id="newFin"></div><div id="csvOut"></div>
+   <div class="panel scroll"><table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th class="n">Valor</th></tr></thead><tbody>${L.map(f=>`<tr><td>${f.data.split('-').reverse().join('/')}</td><td>${esc(f.desc)}${f.auto?' <span class="st st-wait">automático</span>':''}</td><td>${esc(f.cat)}</td><td>${esc(f.forma)}</td><td class="n" style="color:${f.tipo==='entrada'?'#1c8a3a':'#d62839'}">${f.tipo==='entrada'?'+':'−'} ${brl(f.valor)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function newFinForm(){
+  $('#newFin').innerHTML=`<form class="panel" id="fFin"><div class="row"><div><label for="nTipo">Tipo</label><select id="nTipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div><div><label for="nCat">Categoria</label><select id="nCat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label for="nForma">Forma</label><select id="nForma">${FORMAS.map(c=>`<option>${c}</option>`).join('')}</select></div></div>
+  <div class="row"><div><label for="nDesc">Descrição</label><input id="nDesc"></div><div><label for="nVal">Valor (R$)</label><input id="nVal" type="number" min="0.01" step="0.01"></div><div><label for="nData">Data</label><input id="nData" type="date" value="${today()}"></div></div><p class="err" id="nErr"></p><button class="b-lime">Salvar lançamento</button></form>`;
+}
+function saveFin(e){e.preventDefault();const v=+$('#nVal').value;if(!(v>0)||!$('#nDesc').value.trim()||!$('#nData').value){$('#nErr').textContent='Preencha descrição, valor e data.';return}
+  S.fin.unshift({id:rid(6),tipo:$('#nTipo').value,cat:$('#nCat').value,forma:$('#nForma').value,valor:v,data:$('#nData').value,desc:$('#nDesc').value.trim()});finMonth=$('#nData').value.slice(0,7);save();renderAdm();toast('Lançamento salvo.')}
+function csv(){
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const L=S.fin.filter(f=>finMonth==='todos'||f.data.startsWith(finMonth));
+  const txt=['data;tipo;categoria;forma;descricao;valor',...L.map(f=>[f.data,f.tipo,f.cat,f.forma,q(f.desc),f.valor.toFixed(2).replace('.',',')].join(';'))].join('\n');
+  $('#csvOut').innerHTML=`<div class="panel"><p class="note">Copie e cole no Excel ou Google Planilhas. No site real, este botão baixa o arquivo .csv direto.</p><textarea id="csvTxt" rows="6" readonly>${esc(txt)}</textarea><button class="b-royal" style="margin-top:8px" id="copyCsv">Copiar CSV</button></div>`;
+}
+function tPedidos(){
+  expire();
+  const socios=S.orders.filter(o=>o.status==='pago').flatMap(o=>o.itens.filter(x=>item(x.id)?.sec==='socio').map(x=>({nome:o.nome,whats:o.whats,plano:x.nome,desde:o.pagoEm})));
+  const badge={pago:'st-ok',aguardando:'st-wait',expirado:'st-out'};
+  $('#tabBody').innerHTML=`<div class="kpis"><div class="kpi"><span>Pedidos pagos</span><b>${S.orders.filter(o=>o.status==='pago').length}</b></div><div class="kpi"><span>Aguardando Pix</span><b>${S.orders.filter(o=>o.status==='aguardando').length}</b></div><div class="kpi"><span>Sócios ativos</span><b>${socios.length}</b></div></div>
+   <div class="panel scroll"><h3 style="font-size:22px">Pedidos</h3>${S.orders.length?`<table class="stack"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th class="n">Total</th><th>Origem</th><th>Status</th></tr></thead><tbody>${S.orders.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.nome)}<br><span class="note">${esc(o.email||'')} ${esc(maskWa(o.whats||''))}</span></td><td>${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join('<br>')}</td><td class="n">${brl(o.total)}</td><td>${o.origem==='site'?'Site':'Manual · '+esc(o.forma)}</td><td><span class="st ${badge[o.status]}">${o.status}</span></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum pedido ainda. Faça uma compra na loja para ver aparecer aqui.</p>'}</div>
+   <div class="panel scroll"><h3 style="font-size:22px">Sócios ativos</h3>${socios.length?`<table class="stack"><thead><tr><th>Nome</th><th>WhatsApp</th><th>Plano</th><th>Desde</th></tr></thead><tbody>${socios.map(s=>`<tr><td>${esc(s.nome)}</td><td>${esc(maskWa(s.whats||''))}</td><td>${esc(s.plano)}</td><td>${new Date(s.desde).toLocaleDateString('pt-BR')}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum sócio ainda.</p>'}</div>`;
+}
+function tIngressos(){
+  const ev={};for(const t of S.tickets){ev[t.evento]??={v:0,u:0};ev[t.evento].v++;if(t.usado)ev[t.evento].u++}
+  $('#tabBody').innerHTML=`<div class="kpis"><div class="kpi"><span>Ingressos vendidos</span><b>${S.tickets.length}</b></div><div class="kpi"><span>Já usados na portaria</span><b>${S.tickets.filter(t=>t.usado).length}</b></div></div>
+   <div class="panel scroll">${Object.keys(ev).length?`<table class="stack"><thead><tr><th>Evento</th><th class="n">Vendidos</th><th class="n">Usados</th><th class="n">Faltam entrar</th></tr></thead><tbody>${Object.entries(ev).map(([k,x])=>`<tr><td>${esc(k)}</td><td class="n">${x.v}</td><td class="n">${x.u}</td><td class="n">${x.v-x.u}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum ingresso vendido ainda.</p>'}</div>`;
+}
+function tUsuarios(){
+  $('#tabBody').innerHTML=`<div class="panel scroll"><p>Cada diretor entra com o próprio e-mail. A Presidência define o nível de cada um.</p><table class="stack"><thead><tr><th>Pessoa</th><th>E-mail</th><th>Nível</th><th>Pode</th></tr></thead><tbody>${USERS.map(u=>`<tr><td>${esc(u.nome)}</td><td>${esc(u.email)}</td><td>${ROLES[u.role].nome}</td><td>${ROLES[u.role].pode.join(', ')}</td></tr>`).join('')}</tbody></table><p class="note">No protótipo a lista é fixa; no site real a Presidência convida e muda níveis aqui.</p></div>`;
+}
+
+/* rotas */
+const ROUTES=['loja','minha-conta','portaria','diretoria'];
+function route(){
+  if(location.hash.slice(1)!=='portaria'&&camStream)stopScan();
+  if($('#drawer').classList.contains('on')&&view!=='pix')closeDrawer();
+  if(location.hash==='#meu-ingresso')return void(location.hash='minha-conta');
+  const r=ROUTES.includes(location.hash.slice(1))?location.hash.slice(1):'loja';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+r));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===r));
+  if(r==='loja')renderShop();if(r==='minha-conta')renderConta();if(r==='portaria')renderGate();if(r==='diretoria')renderAdm();
+  if(!location.hash.slice(1)||ROUTES.includes(location.hash.slice(1)))scrollTo(0,0);
+}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+
+/* eventos */
+document.addEventListener('click',e=>{
+  const g2=e.target.closest('[data-go2]');if(g2){setTimeout(()=>document.getElementById(g2.dataset.go2)?.scrollIntoView(),50)}
+  const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
+  if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
+  else if(d.go)document.getElementById(d.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  else if(b.id==='openCart'){renderCart();openDrawer()}
+  else if(b.id==='closeCart'||b.id==='keep'){closeDrawer();location.hash='loja'}
+  else if(b.id==='copyPix'){navigator.clipboard?.writeText($('#pixCode').value).then(()=>toast('Código Pix copiado.'),()=>{$('#pixCode').select();toast('Selecione e copie o código.')})}
+  else if(b.id==='simPay'){const o=S.orders.find(x=>x.id===curOrder);expire();if(o.status!=='aguardando')return renderPix();confirmPay(o,'Pix');clearInterval(tick);renderDone(o);renderShop()}
+  else if(b.id==='seeTk'){closeDrawer();if(location.hash==='#minha-conta')renderConta();else location.hash='minha-conta';scrollTo(0,0)}
+  else if(b.id==='acctBtn'){if(me())location.hash='minha-conta';else openAuth()}
+  else if(b.id==='loginBtn')openAuth();
+  else if(b.id==='loginCart')openAuth('cart');
+  else if(b.id==='aGoogle'){auth={step:'google'};renderAuth()}
+  else if(b.id==='aBack'){auth={step:'start'};renderAuth()}
+  else if(b.id==='custOut'){S.me=null;save();renderAcctBtn();renderConta();toast('Você saiu da conta.')}
+  else if(b.id==='custDel'){if(b.dataset.sure){const c=me();S.orders.forEach(o=>{if(o.customerId===c.id){o.nome='(conta excluída)';o.whats='';o.email=''}});S.members=S.members.filter(m=>m.customerId!==c.id);S.customers=S.customers.filter(x=>x.id!==c.id);S.me=null;save();renderAcctBtn();renderConta();toast('Conta excluída.')}else{b.dataset.sure=1;b.textContent='Toque de novo para confirmar'}}
+  else if(d.pay){curOrder=d.pay;renderPix();openDrawer()}
+  else if(d.login){S.user=USERS.find(u=>u.email===d.login);save();renderAdm();toast('Entrou como '+S.user.nome+'.')}
+  else if(b.id==='logout'){S.user=null;save();renderAdm()}
+  else if(b.id==='reset'){const u=S.user;S=seed();S.user=u;cart={};save();addTestTickets();renderAdm();renderShop();toast('Dados de exemplo restaurados.')}
+  else if(d.tab){tab=d.tab;renderAdm()}
+  else if(d.edit!==undefined)editItem(d.edit);
+  else if(d.del){S.items=S.items.filter(i=>i.id!==d.del);delete cart[d.del];save();closeModal();renderAdm();renderShop();toast('Item removido da loja.')}
+  else if(d.closem!==undefined)closeModal();
+  else if(d.newfin!==undefined)newFinForm();
+  else if(d.csv!==undefined)csv();
+  else if(b.id==='copyCsv'){navigator.clipboard?.writeText($('#csvTxt').value).then(()=>toast('CSV copiado.'),()=>{$('#csvTxt').select();toast('Selecione e copie o texto.')})}
+  else if(d.val)validate(d.val);
+  else if(b.id==='scanBtn')startScan();
+  else if(b.id==='camStop')stopScan();
+  else if(b.id==='resetTest'){addTestTickets();renderGateList();$('#gateRes').innerHTML='';toast('Ingressos de teste voltaram ao início: Ana e Lucas válidos, Rafael já usado.')}
+});
+document.addEventListener('submit',e=>{
+  const id=e.target.id;
+  if(id==='fCheck')checkout(e);
+  else if(['fEmail','fCode','fGoogle','fProfile'].includes(id)){e.preventDefault();authSubmit(id)}
+  else if(id==='fDados'){e.preventDefault();const c=me(),nome=$('#dNome').value.trim(),wa=$('#dWa').value.replace(/\D/g,'');if(nome.split(/\s+/).length<2)return void($('#dErr').textContent='Escreva nome e sobrenome.');if(wa&&(wa.length<10||wa.length>11))return void($('#dErr').textContent='WhatsApp precisa ter DDD + número, ou deixe em branco.');Object.assign(c,{nome,whats:wa,waOk:!!wa&&$('#dWaOk').checked});save();renderAcctBtn();renderConta();toast('Dados salvos.')}
+  else if(id==='fGate'){e.preventDefault();if($('#gCode').value.trim())validate($('#gCode').value)}
+  else if(id==='fLogin'){e.preventDefault();const u=USERS.find(x=>x.email===$('#lEmail').value.trim().toLowerCase());if(!u||!$('#lPass').value){$('#lErr').textContent='E-mail ou senha incorretos.';return}S.user=u;save();renderAdm()}
+  else if(id==='fItem')saveItem(e);
+  else if(id==='fVenda')doVenda(e);
+  else if(id==='fFin')saveFin(e);
+});
+document.addEventListener('input',e=>{if(['pWa','dWa'].includes(e.target.id))e.target.value=maskWa(e.target.value)});
+document.addEventListener('change',e=>{if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}});
+$('#scrim').onclick=()=>{closeDrawer();closeModal()};
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal()}});
+addEventListener('hashchange',route);
+setInterval(()=>{const before=S.orders.filter(o=>o.status==='aguardando').length;expire();if(S.orders.filter(o=>o.status==='aguardando').length!==before&&location.hash.slice(1)!=='diretoria')renderShop()},15000);
+renderAcctBtn();
+route();
+}
+</script>
+</body>
+</html>
