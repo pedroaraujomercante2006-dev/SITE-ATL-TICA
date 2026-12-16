@@ -497,7 +497,7 @@ if(!S.tickets.some(t=>t.teste))addTestTickets();
 /* arte padrão quando o item não tem foto: etiqueta com o tipo de item */
 const KIND={shirt:'Camisa',sweater:'Suéter',pants:'Calça',shorts:'Bermuda',mug:'Caneca',band:'Faixa',pin:'Pin',kit:'Kit',ticket:'Ingresso',card:'Sócio'};
 function art(kind){return `<div class="ph k-${esc(kind)}" aria-hidden="true"><img src="logo.webp" alt=""><div><i>Crocs Store</i><b>${KIND[kind]||'Croco'}</b></div></div>`}
-const pic=i=>i.img?`<img src="${esc(i.img)}" alt="${esc(i.nome)}" loading="lazy">`:art(i.art);
+const pic=i=>i.img?`<img src="${esc(String(i.img).replace(/^\/+/,''))}" alt="${esc(i.nome)}" loading="lazy">`:art(i.art);
 
 /* estoque: disponível = estoque - reservas ativas de pedidos aguardando */
 function expire(){
@@ -955,8 +955,12 @@ ddT.addEventListener('click',e=>{if(hoverMenu())return;e.preventDefault();ddSet(
 document.addEventListener('click',e=>{if(e.target.closest('.dd-m a')){ddSet(false);if(hoverMenu())e.target.closest('a').blur()}else if(!e.target.closest('#dd'))ddSet(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){ddSet(false);ddT.focus()}});
 dd.addEventListener('mouseleave',()=>{if(hoverMenu())ddSet(false)});
-const secIO=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting&&$('#p-loja').classList.contains('on'))document.querySelectorAll('nav a[data-s]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===en.target.id))},{rootMargin:'-35% 0px -60% 0px'});
-Object.values(SECS).forEach(id=>secIO.observe(document.getElementById(id)));
+/* destaca no menu a seção que está no topo da tela (a última cujo início já passou do cabeçalho) */
+let secRaf=0;function markSec(){secRaf=0;if(!$('#p-loja').classList.contains('on'))return;
+  const lim=(parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||80)+60;let cur='';
+  for(const id of Object.values(SECS)){const el=document.getElementById(id);if(el.getBoundingClientRect().top<=lim)cur=id}
+  document.querySelectorAll('nav a[data-s]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===cur))}
+addEventListener('scroll',()=>{if(!secRaf)secRaf=requestAnimationFrame(markSec)},{passive:true});
 setInterval(()=>{const before=S.orders.filter(o=>o.status==='aguardando').length;expire();if(S.orders.filter(o=>o.status==='aguardando').length!==before&&location.hash.slice(1)!=='diretoria')renderShop()},15000);
 renderAcctBtn();
 route();
