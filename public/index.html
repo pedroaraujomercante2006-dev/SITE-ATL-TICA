@@ -56,6 +56,23 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
 .acct{color:var(--ink);font-weight:600;min-height:42px}
 .cartbtn{position:relative;min-height:42px;padding:0 14px}
 .cartbtn b{position:absolute;top:-7px;right:-7px;background:var(--lime);color:var(--navy);border-radius:99px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--bg)}
+
+/* menu suspenso da Loja: mouse no computador, toque no celular */
+.dd{position:relative;display:flex}
+.dd-t{display:inline-flex;align-items:center;gap:7px}
+.dd-t i{width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--ease)}
+.dd-m{position:absolute;top:100%;left:-8px;min-width:190px;padding:6px;background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px rgba(3,4,20,.55);display:grid;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s var(--ease),visibility .15s;z-index:1}
+.dd-m a{padding:10px 12px;border-bottom:0;border-radius:6px;color:var(--ink);font-weight:600}
+.dd-m a:hover,.dd-m a:focus-visible{background:var(--card-2)}
+.dd-m a[aria-current]{color:var(--gold)}
+.dd.open .dd-m{opacity:1;visibility:visible;transform:none}
+.dd.open .dd-t i{transform:translateY(1px) rotate(225deg)}
+@media(hover:hover) and (min-width:1021px){.dd:hover .dd-m,.dd:focus-within .dd-m{opacity:1;visibility:visible;transform:none}.dd:hover .dd-t i{transform:translateY(1px) rotate(225deg)}}
+@media(max-width:1020px){
+  .dd{position:static}
+  .dd-m{left:0;right:0;top:100%;min-width:0;border-radius:0;border-width:1px 0;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 14px;box-shadow:0 14px 30px rgba(3,4,20,.5)}
+  .dd-m a{text-align:center;background:var(--card);padding:12px 6px}
+}
 @media(max-width:480px){.cl,.brand small{display:none}.brand span{font-size:17px}.acct,.cartbtn{padding:0 12px}}
 @media(max-width:1020px){header .wrap{gap:8px;padding-top:6px}html{scroll-padding-top:124px}nav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 12px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line)}nav::-webkit-scrollbar{display:none}nav a{flex:none;padding:11px 10px}}
 
@@ -289,9 +306,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="wrap">
     <a class="brand" href="#loja"><img src="logo.webp" alt="Logo da Atlética Medicina Univaço"><span>Atlética Medicina<small>Univaço · Crocs Store</small></span></a>
     <nav aria-label="Páginas">
-      <a href="#socios" data-r="loja" data-s="s-socio">Sócios</a>
-      <a href="#ingressos" data-r="loja" data-s="s-ingresso">Ingressos</a>
-      <a href="#produtos" data-r="loja" data-s="s-produto">Produtos</a>
+      <div class="dd" id="dd">
+        <a href="#loja" data-r="loja" class="dd-t" id="ddT" aria-haspopup="true" aria-expanded="false" aria-controls="ddM">Loja<i aria-hidden="true"></i></a>
+        <div class="dd-m" id="ddM">
+          <a href="#socios" data-r="loja" data-s="s-socio">Sócios</a>
+          <a href="#ingressos" data-r="loja" data-s="s-ingresso">Ingressos</a>
+          <a href="#produtos" data-r="loja" data-s="s-produto">Produtos</a>
+        </div>
+      </div>
       <a href="#minha-conta" data-r="minha-conta">Minha conta</a>
       <a href="#portaria" data-r="portaria">Portaria</a>
       <a href="#diretoria" data-r="diretoria">Diretoria</a>
@@ -874,6 +896,15 @@ $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal()}});
 addEventListener('hashchange',route);
 /* destaca no menu a seção da loja que está na tela */
+
+/* menu suspenso da Loja */
+const dd=$('#dd'),ddT=$('#ddT');
+const ddSet=o=>{dd.classList.toggle('open',o);ddT.setAttribute('aria-expanded',o)};
+const hoverMenu=()=>matchMedia('(hover:hover) and (min-width:1021px)').matches;
+ddT.addEventListener('click',e=>{if(hoverMenu())return;e.preventDefault();ddSet(!dd.classList.contains('open'))});
+document.addEventListener('click',e=>{if(e.target.closest('.dd-m a')){ddSet(false);if(hoverMenu())e.target.closest('a').blur()}else if(!e.target.closest('#dd'))ddSet(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){ddSet(false);ddT.focus()}});
+dd.addEventListener('mouseleave',()=>{if(hoverMenu())ddSet(false)});
 const secIO=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting&&$('#p-loja').classList.contains('on'))document.querySelectorAll('nav a[data-s]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.s===en.target.id))},{rootMargin:'-35% 0px -60% 0px'});
 Object.values(SECS).forEach(id=>secIO.observe(document.getElementById(id)));
 setInterval(()=>{const before=S.orders.filter(o=>o.status==='aguardando').length;expire();if(S.orders.filter(o=>o.status==='aguardando').length!==before&&location.hash.slice(1)!=='diretoria')renderShop()},15000);
