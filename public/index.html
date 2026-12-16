@@ -448,9 +448,12 @@ footer .lgpd{grid-column:1/-1;font-size:13px;padding-top:16px;border-top:1px sol
 .wa-h{font-size:13px;color:var(--mute);margin-top:12px}
 .note{font-size:13px;color:var(--mute)}
 .err{color:var(--bad);font-weight:600;font-size:14px;min-height:1.2em;margin:6px 0 0}
-.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:9px;background:rgba(16,18,58,.86);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);color:var(--ink);border:1px solid rgba(242,194,48,.38);padding:11px 18px;border-radius:99px;z-index:95;font-size:14px;font-weight:700;width:max-content;max-width:calc(100vw - 28px);box-shadow:0 14px 36px rgba(3,4,20,.62);opacity:0;visibility:hidden;transform:translate(-50%,calc(100% + 28px));transition:transform .32s var(--ease),opacity .22s ease,visibility 0s .32s}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:9px;background:rgba(16,18,58,.92);-webkit-backdrop-filter:saturate(1.5) blur(14px);backdrop-filter:saturate(1.5) blur(14px);color:var(--ink);border:1px solid rgba(242,194,48,.38);padding:11px 18px;border-radius:99px;z-index:95;font-size:14px;font-weight:700;width:max-content;max-width:calc(100vw - 28px);box-shadow:0 14px 36px rgba(3,4,20,.62);opacity:0;visibility:hidden;transform:translate(-50%,calc(100% + 28px));transition:transform .32s var(--ease),opacity .22s ease,visibility 0s .32s}
 .toast.on{opacity:1;visibility:visible;transform:translateX(-50%);transition:transform .38s var(--ease),opacity .25s ease,visibility 0s}
+.toast.on.has-act{pointer-events:auto;padding-right:10px}
 .toast-ico{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(242,194,48,.7);flex:none}
+.toast-act{min-height:32px;padding:0 12px;margin-left:4px;border-radius:99px;background:var(--gold);color:var(--navy);font-size:12.5px;font-weight:800;letter-spacing:.02em;flex:none}
+.toast-act[hidden]{display:none}
 .toast.t-ok{border-color:rgba(60,207,110,.46)}.toast.t-ok .toast-ico{background:var(--ok);box-shadow:0 0 8px rgba(60,207,110,.75)}
 .toast.t-warn{border-color:rgba(255,182,72,.5)}.toast.t-warn .toast-ico{background:var(--warn);box-shadow:0 0 8px rgba(255,182,72,.75)}
 .gflash{pointer-events:none;position:fixed;inset:0;z-index:90;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .18s ease}
@@ -618,6 +621,54 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .rep-demo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;margin:14px 0 0;border-radius:var(--r);background:rgba(242,194,48,.11);border:1px dashed rgba(242,194,48,.46);font-size:13.5px;color:var(--ink)}
 .rep-demo-bar b{color:var(--gold-2)}
 .rep-print-hd{display:none}
+
+/* fila de entregas do plantão + configuração do próximo plantão */
+.ent-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ent-head h3{font-size:24px;margin:0}
+.ent-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ent-search{flex:1 1 240px;position:relative}
+.ent-search input{width:100%;padding-left:38px;min-height:44px}
+.ent-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.ent-pick{padding:14px 16px;border-radius:var(--r);background:rgba(242,194,48,.08);border:1px solid rgba(242,194,48,.32);margin-bottom:16px}
+.ent-pick-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ent-pick-hd b{font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-2)}
+.ent-pick-hd span{font-size:12.5px;color:var(--mute);font-weight:600}
+.ent-chips{display:flex;flex-wrap:wrap;gap:7px}
+.ent-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:rgba(11,12,44,.75);border:1px solid rgba(242,194,48,.28);font-size:13.5px;font-weight:700;color:var(--ink)}
+.ent-chip em{font-style:normal;color:var(--gold-2);font-weight:800;font-variant-numeric:tabular-nums}
+.ent-chip.gift{border-color:rgba(60,207,110,.4);color:#a7f3c0}
+.ent-list{display:grid;gap:12px}
+.ent-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;padding:15px 16px;border-radius:var(--r);background:var(--navy-2);border:1px solid var(--line);border-left:4px solid var(--gold);transition:opacity .22s ease,transform .24s var(--ease),max-height .24s var(--ease)}
+.ent-card.done{border-left-color:var(--ok);opacity:.92}
+.ent-card.leaving{opacity:0;transform:translateX(26px) scale(.98);pointer-events:none}
+.ent-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ent-name{font-size:16.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.ent-turma{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:rgba(242,194,48,.14);border:1px solid rgba(242,194,48,.36);color:var(--gold-2);font-size:12px;font-weight:700}
+.ent-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--mute);background:rgba(214,218,255,.08);padding:2px 7px;border-radius:5px}
+.ent-items{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px;color:#dfe3ff}
+.ent-items li{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ent-items b{color:var(--gold-2);font-variant-numeric:tabular-nums}
+.ent-act{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ent-btn{min-height:46px;padding:0 18px;font-size:14.5px;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ent-done-time{font-size:12.5px;color:var(--mute);text-align:right}
+@media(max-width:680px){
+  .ent-card{grid-template-columns:1fr;gap:12px}
+  .ent-act{align-items:stretch;width:100%}
+  .ent-btn{width:100%}
+  .ent-done-time{text-align:left}
+}
+.pl-cfg{border-color:rgba(242,194,48,.34);background:linear-gradient(155deg,rgba(242,194,48,.07),rgba(19,21,69,.92) 55%)}
+.pl-cfg-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.pl-cfg-hd h3{font-size:22px;margin:0;color:var(--gold-2)}
+.pl-preview{margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(11,12,44,.6);border:1px solid var(--line);font-size:13.5px;color:var(--ink)}
+.pl-preview small{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:2px}
+.pl-notice{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:12px 13px;border-radius:var(--r);background:rgba(242,194,48,.11);border:1px solid rgba(242,194,48,.42);color:var(--ink);font-size:13.5px;line-height:1.45}
+.pl-notice svg{flex:none;color:var(--gold);margin-top:2px}
+.pl-notice b{color:var(--gold-2)}
+.pl-notice.muted{background:rgba(214,218,255,.06);border-color:var(--line);color:var(--mute)}
+.pl-notice.muted svg{color:var(--mute)}
+.pl-inline{margin:8px 0 4px;padding:8px 10px;border-radius:8px;background:rgba(242,194,48,.09);border:1px solid rgba(242,194,48,.28);font-size:12.5px;color:var(--ink);line-height:1.4}
+.pl-inline.muted{background:rgba(214,218,255,.06);border-color:var(--line);color:var(--mute)}
 @media(max-width:600px){
   .rep-table tfoot tr{background:rgba(242,194,48,.08);border-radius:8px;padding:10px 12px;margin-top:8px}
   .rep-table tfoot th{display:block;border:0;padding:0 0 6px;font-size:13px;color:var(--gold-2);background:transparent}
@@ -1156,7 +1207,7 @@ header{top:env(safe-area-inset-top)}
   <div class="iz-hint" id="izHint">Pinça com dois dedos ou toque duplo para ampliar · arraste para ver os detalhes</div>
 </div>
 <canvas class="confetti-cv" id="confettiCv" aria-hidden="true"></canvas>
-<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-ico" aria-hidden="true"></span><span id="toastMsg"></span></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-ico" aria-hidden="true"></span><span id="toastMsg"></span><button type="button" class="toast-act" id="toastAct" hidden></button></div>
 <div class="gflash" id="gFlash" aria-hidden="true"></div>
 
 <script src="dados.js"></script>
@@ -1287,7 +1338,7 @@ function seed(){
     {id:rid(6),tipo:'saida',cat:'Marketing',forma:'Pix',valor:220,data:m+'08',desc:'Impulsionamento Instagram (exemplo)'},
     {id:rid(6),tipo:'saida',cat:'Outros',forma:'Dinheiro',valor:90,data:m+'09',desc:'Material da portaria (exemplo)'}
   ];
-  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null};
+  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''}};
 }
 const TEST_TICKETS=[
   {code:'ING-MJUQU9V3DC4CC9U6',orderId:'P-TESTE',nome:'Ana Beatriz Lima',evento:'Calourada 2027/1 · 1º lote',usado:false,teste:true},
@@ -1295,7 +1346,9 @@ const TEST_TICKETS=[
   {code:'ING-HDXDH6WHL9R5D6M9',orderId:'P-TESTE',nome:'Rafael Costa',evento:'Calourada 2027/1 · 1º lote',usado:true,usadoEm:Date.now()-3600000,teste:true}
 ];
 const TEST_PICKUPS=[
-  {code:'RET-CROCO2027PLANT',orderId:'P-TESTE',nome:'Maria Clara Mendes',itens:[{id:'p-camisa:M',qtd:1,nome:'Camisa oficial 2027 · Tam. M'},{id:'brinde',qtd:1,nome:REWARD_GIFT,brinde:true}],status:'pronto',criadoEm:Date.now()-7200000,retiradoEm:null,teste:true}
+  {code:'RET-CROCO2027PLANT',orderId:'P-TESTE1',nome:'Maria Clara Mendes',turma:'3º período',itens:[{id:'p-camisa:M',qtd:2,nome:'Camisa oficial 2027 · Tam. M'},{id:'brinde',qtd:1,nome:REWARD_GIFT,brinde:true}],status:'pronto',criadoEm:Date.now()-7200000,retiradoEm:null,teste:true},
+  {code:'RET-CROCO2027PLNT2',orderId:'P-TESTE2',nome:'João Pedro Carvalho',turma:'5º período',itens:[{id:'p-camisa:M',qtd:1,nome:'Camisa oficial 2027 · Tam. M'},{id:'p-bermuda:M',qtd:1,nome:'Bermuda moletom · Tam. M'}],status:'pronto',criadoEm:Date.now()-5400000,retiradoEm:null,teste:true},
+  {code:'RET-CROCO2027PLNT3',orderId:'P-TESTE3',nome:'Fernanda Ribeiro',turma:'8º período',itens:[{id:'p-caneca',qtd:2,nome:'Caneca + tirante'},{id:'p-sueter:G',qtd:1,nome:'Suéter oficial 2027 · Tam. G'}],status:'pronto',criadoEm:Date.now()-3600000,retiradoEm:null,teste:true}
 ];
 function addTestTickets(reset){
   S.tickets=S.tickets.filter(t=>!t.teste);
@@ -1311,7 +1364,7 @@ if(sb||!S||!S.items)S=seed();
 if(sb)S.fin=[];
 // se o arquivo dados.js mudou, os itens da loja passam a seguir o arquivo
 if(S.dadosAssin!==ASSIN){S.items=seed().items;S.dadosAssin=ASSIN}
-S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;
+S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;S.plantao??={data:'',horario:'',local:''};
 let cart={};
 const save=()=>{if(sb)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não deu para salvar neste navegador (memória cheia?).')}};
 if(!sb&&(!S.tickets.some(t=>t.teste)||!S.pickups.some(p=>p.teste)))addTestTickets();
@@ -1458,13 +1511,23 @@ async function dbConta(){
   S.equipe=eq.data;
   S.pickups=pk.data.map(x=>({code:x.codigo,orderId:x.pedido_id,customerId:x.cliente_id,nome:x.nome,itens:x.itens||[],status:x.status,criadoEm:ms(x.criado_em),retiradoEm:ms(x.retirado_em)}));
 }
+async function dbPlantao(){
+  try{
+    const {data,error}=await sb.from('configuracoes').select('valor').eq('chave','proximo_plantao').maybeSingle();
+    if(!error&&data?.valor&&typeof data.valor==='object'){
+      S.plantao={data:String(data.valor.data||'').slice(0,10),horario:String(data.valor.horario||'').slice(0,60),local:String(data.valor.local||'').slice(0,120)};
+    }else if(!error){
+      S.plantao={data:'',horario:'',local:''};
+    }
+  }catch(e){}
+}
 function redesenhar(){
   renderNav();renderAcctBtn();
   if(curPage==='loja')renderShop();else if(curPage==='minha-conta')renderConta();else if(curPage==='portaria')renderGate();else if(curPage==='diretoria')renderAdm();
   if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
 }
 async function carregar(){
-  try{await dbSessao();await dbItens();await dbConta()}
+  try{await Promise.all([dbSessao(),dbPlantao()]);await dbItens();await dbConta()}
   catch(e){console.error(e);toast('Não consegui falar com o servidor. Confira a internet e recarregue a página.')}
   redesenhar();
 }
@@ -1622,11 +1685,41 @@ async function validateDb(code){
   $('#gateRes').innerHTML=h;$('#gCode').value='';$('#gateRes').scrollIntoView({block:'nearest'});
   dbConta().then(renderGateList,()=>{});
 }
-async function baixaDb(code){
-  const {data:r,error}=await sb.rpc('validar_codigo',{p_codigo:code});
-  if(error)return toast(dbErr(error));
+async function baixaDb(ref,nome){
+  let {data:r,error}=await sb.rpc('confirmar_entrega_pedido',{p_pedido:ref});
+  if(error&&isMissingRpc(error)){
+    if(String(ref).startsWith('RET-'))({data:r,error}=await sb.rpc('validar_codigo',{p_codigo:ref}));
+    else{renderAdm();return toast('Execute a migração SQL do plantão para dar baixa em pedidos sem código RET-.','warn')}
+  }
+  if(error){renderAdm();return toast(dbErr(error),'warn')}
   await dbConta().catch(()=>{});renderAdm();
-  toast(r.resultado==='retirada'?'Retirada marcada como entregue.':r.resultado==='retirado'?'Este passe já tinha sido entregue.':'Passe não encontrado.',r.resultado==='retirada'?'ok':undefined);
+  if(r?.resultado==='retirada'){
+    const undoRef=r.codigo||r.pedido||ref;
+    toast(`Entrega de ${nome||r.nome||'pedido'} confirmada.`,'ok',{label:'Desfazer',duration:6500,onAction:()=>desfazerEntregaDb(undoRef)});
+  }else if(r?.resultado==='retirado'){
+    toast('Este pedido já estava marcado como entregue.','warn');
+  }else{
+    toast('Pedido não encontrado para retirada.','warn');
+  }
+}
+async function desfazerEntregaDb(ref){
+  const {data:r,error}=await sb.rpc('desfazer_retirada',{p_ref:ref});
+  if(error){
+    if(isMissingRpc(error))return toast('Execute a migração SQL do plantão para habilitar Desfazer no banco.','warn');
+    return toast(dbErr(error),'warn');
+  }
+  await dbConta().catch(()=>{});renderAdm();
+  if(r?.resultado==='desfeito')toast('Entrega desfeita. Pedido voltou para pendentes.');
+  else toast('Nenhuma entrega alterada.','warn');
+}
+async function salvarPlantaoDb(cfg){
+  const {data,error}=await sb.rpc('salvar_proximo_plantao',{p_data:cfg.data||null,p_horario:cfg.horario||'',p_local:cfg.local||''});
+  if(error){
+    if(isMissingRpc(error))return {ok:false,msg:'Execute a migração SQL do plantão no Supabase para salvar no servidor.'};
+    return {ok:false,msg:dbErr(error)};
+  }
+  S.plantao={data:String(data?.data||'').slice(0,10),horario:String(data?.horario||'').slice(0,60),local:String(data?.local||'').slice(0,120)};
+  return {ok:true};
 }
 async function saveItemDb(){
   const id=$('#mBox').dataset.id,nome=$('#iNome').value.trim();if(!nome){$('#iErr').textContent='Dê um nome ao item.';return}
@@ -1813,29 +1906,51 @@ function authSubmit(id){
     const c={id:'C-'+rid(8),email:auth.email,nome,turma,whats:wa,waOk:!!wa&&$('#pWaOk').checked,criado:Date.now()};S.customers.push(c);S.me=c.id;save();loggedIn()}
 }
 
-/* plantão semanal de retirada de produtos + confetes */
+/* plantão de retirada de produtos (configurado pela diretoria) + confetes */
+const PLANTAO_DEFAULT_MSG='Retirada nos plantões semanais da Atlética (próxima data a confirmar)';
+function getPlantaoCfg(){
+  const p=S.plantao||{};
+  return {data:String(p.data||'').trim().slice(0,10),horario:String(p.horario||'').trim().slice(0,60),local:String(p.local||'').trim().slice(0,120)};
+}
 function nextPlantao(){
-  const now=new Date(), diasSemana=[3,5]; // quarta e sexta
+  const cfg=getPlantaoCfg();
   const nomes=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
-  for(let off=0;off<=7;off++){
-    const cand=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off,12,0,0,0);
-    if(!diasSemana.includes(cand.getDay()))continue;
-    if(off===0&&(now.getHours()>13||(now.getHours()===13&&now.getMinutes()>=30)))continue;
-    const dt1=new Date(cand.getTime()+2*3600000);
-    const curto=`${DIAS[cand.getDay()]}, ${cand.getDate()} ${MESES[cand.getMonth()]}`;
-    const longo=`${nomes[cand.getDay()]}, ${cand.getDate()} de ${MESES[cand.getMonth()]}`;
-    return {dt0:cand,dt1,curto,longo,horario:'12h às 14h',local:'Sala da Atlética · Univaço (Bloco Principal)',frequencia:'Toda quarta e sexta, das 12h às 14h'};
+  const okDate=/^\d{4}-\d{2}-\d{2}$/.test(cfg.data);
+  if(okDate){
+    const [y,m,d]=cfg.data.split('-').map(Number);
+    const hrs=[...cfg.horario.matchAll(/(\d{1,2})(?:[h:](\d{2}))?/gi)].map(x=>[Math.min(23,+x[1]),Math.min(59,+(x[2]||0))]);
+    const [h0,m0]=hrs[0]||[12,0];
+    const [h1,m1]=hrs[1]||[Math.min(23,h0+2),m0];
+    const dt0=new Date(y,m-1,d,h0,m0,0,0);
+    const dt1=new Date(y,m-1,d,h1,m1,0,0);
+    if(!isNaN(dt0)){
+      const dataBR=`${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`;
+      const curto=`${DIAS[dt0.getDay()]}, ${d} ${MESES[m-1]}`;
+      const longo=`${nomes[dt0.getDay()]}, ${d} de ${MESES[m-1]} (${dataBR})`;
+      const horario=cfg.horario||'Horário a confirmar';
+      const local=cfg.local||'Sala da Atlética · Univaço';
+      const parts=[`${dataBR} (${DIAS[dt0.getDay()]})`,cfg.horario,cfg.local].filter(Boolean);
+      return {configured:true,data:cfg.data,dataBR,dt0,dt1,curto,longo,horario,local,resumo:`Retirada no próximo plantão: ${parts.join(' · ')}`};
+    }
   }
-  const f=new Date(now.getFullYear(),now.getMonth(),now.getDate()+2,12,0,0,0);
-  return {dt0:f,dt1:new Date(f.getTime()+2*3600000),curto:`${DIAS[f.getDay()]}, ${f.getDate()} ${MESES[f.getMonth()]}`,longo:`${f.getDate()} de ${MESES[f.getMonth()]}`,horario:'12h às 14h',local:'Sala da Atlética · Univaço (Bloco Principal)',frequencia:'Toda quarta e sexta, das 12h às 14h'};
+  return {configured:false,data:'',dataBR:'',dt0:null,dt1:null,curto:'A confirmar',longo:'Próxima data a confirmar',horario:cfg.horario||'A confirmar',local:cfg.local||'Espaço de convivência / Sala da Atlética',resumo:PLANTAO_DEFAULT_MSG};
+}
+function plantaoNoticeHtml(pl,extraCls=''){
+  const ico='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+  if(pl.configured){
+    const det=[pl.horario,pl.local].filter(Boolean).join(' · ');
+    return `<div class="pl-notice${extraCls?' '+extraCls:''}">${ico}<div><b>Retirada no próximo plantão:</b> ${esc(pl.dataBR)} (${esc(DIAS[pl.dt0.getDay()])})${det?' · '+esc(det):''}</div></div>`;
+  }
+  return `<div class="pl-notice muted${extraCls?' '+extraCls:''}">${ico}<div>${esc(PLANTAO_DEFAULT_MSG)}</div></div>`;
 }
 function downloadPlantaoIcs(code){
   haptic(10);
   const pl=nextPlantao();
+  if(!pl.configured||!pl.dt0)return toast('A diretoria ainda não definiu a data do próximo plantão.','warn');
   const pad=n=>String(n).padStart(2,'0');
   const fmt=dt=>`${dt.getFullYear()}${pad(dt.getMonth()+1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}00`;
   const clean=s=>String(s||'').replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;').replace(/\r?\n/g,'\\n');
-  const desc='Plantão semanal de retirada da Crocs Store (A.A.A.M.U.). Leve o QR Code em Minha conta.'+(code?' · Passe '+code:'');
+  const desc='Plantão de retirada da Crocs Store (A.A.A.M.U.). Leve o QR Code em Minha conta.'+(code?' · Passe '+code:'');
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Atletica Medicina Univaco//Crocs Store//PT','CALSCALE:GREGORIAN','BEGIN:VEVENT',`UID:plantao-${fmt(pl.dt0)}@atleticamedunivaco`,`DTSTAMP:${fmt(new Date())}`,`DTSTART:${fmt(pl.dt0)}`,`DTEND:${fmt(pl.dt1)}`,`SUMMARY:${clean('Plantão de Retirada · Crocs Store A.A.A.M.U.')}`,`LOCATION:${clean(pl.local)}`,`DESCRIPTION:${clean(desc)}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='plantao-retirada-crocs-store.ics';
@@ -1903,28 +2018,30 @@ function renderConta(){
    <h2 class="h3">Meus ingressos</h2>${tk.length?`<div class="tickets">${tk.map((t,k)=>`<div class="ticket${t.usado?' used':''}"><h3>${esc(t.evento)}</h3><div>${esc(t.nome)}</div><div class="qrbox" id="tq${k}" data-qrfocus="${esc(t.code)}" role="button" tabindex="0" aria-label="Ampliar QR Code de ${esc(t.evento)}"></div><code>${esc(t.code)}</code><b>${t.usado?'Já usado na portaria':'Válido para 1 entrada'}</b><div class="tk-acts"><button type="button" class="b-gold" data-qrfocus="${esc(t.code)}">Foco no QR</button><button type="button" class="b-ghost" data-ics="${esc(t.code)}">Calendário</button></div></div>`).join('')}</div><p class="note">Toque no QR Code para abrir em tela cheia na portaria. Cada ingresso vale uma entrada só.</p>`:'<div class="panel"><p style="margin:0">Nenhum ingresso ainda.</p></div>'}
    <h2 class="h3">Retirada de produtos (QR Code)</h2>
    ${pk.length?`<div class="pickups">${pk.map((p,k)=>{const done=p.status==='retirado';return `<div class="pickup${done?' done':''}">
-     <div class="pickup-hd"><div><h3>Pedido ${esc(p.orderId)}</h3><span class="note" style="margin:0">${done&&p.retiradoEm?'Retirado em '+new Date(p.retiradoEm).toLocaleString('pt-BR'):'Pronta-entrega no estoque'}</span></div><span class="st ${done?'st-ok':'st-low'}">${done?'Retirado':'Pronto'}</span></div>
+     <div class="pickup-hd"><div><h3>Pedido ${esc(p.orderId)}</h3><span class="note" style="margin:0">${done&&p.retiradoEm?'Entregue em '+new Date(p.retiradoEm).toLocaleString('pt-BR'):'Pronto para retirada'}</span></div><span class="st ${done?'st-ok':'st-low'}">${done?'Entregue':'Pronto'}</span></div>
      <div class="psteps" aria-label="Status da retirada">
        <div class="pstep ok"><i>✓</i><span>Reservado no estoque</span></div>
        <div class="pstep ${done?'ok':'now'}"><i>${done?'✓':'2'}</i><span>Pronto para retirada</span></div>
-       <div class="pstep ${done?'ok':''}"><i>${done?'✓':'3'}</i><span>Retirado</span></div>
+       <div class="pstep ${done?'ok':''}"><i>${done?'✓':'3'}</i><span>Entregue</span></div>
      </div>
      <ul class="pickup-items">${p.itens.map(x=>`<li><span>${x.qtd}× ${esc(x.nome)}</span>${x.brinde?'<span class="gbadge">Brinde</span>':''}</li>`).join('')}</ul>
+     ${done?'':`<div class="pl-inline${pl.configured?'':' muted'}">${esc(pl.resumo)}</div>`}
      <div class="qrbox" id="pq${k}" data-qrfocus="${esc(p.code)}" role="button" tabindex="0" aria-label="Ampliar QR Code de retirada do pedido ${esc(p.orderId)}"></div>
      <code>${esc(p.code)}</code>
-     <div class="tk-acts"><button type="button" class="b-gold" data-qrfocus="${esc(p.code)}">Foco no QR</button><button type="button" class="b-ghost" data-plantao-ics="${esc(p.code)}">Lembrete</button></div>
+     <div class="tk-acts"><button type="button" class="b-gold" data-qrfocus="${esc(p.code)}">Foco no QR</button>${pl.configured?`<button type="button" class="b-ghost" data-plantao-ics="${esc(p.code)}">Lembrete</button>`:''}</div>
    </div>`}).join('')}</div>`:'<div class="panel"><p style="margin:0">Assim que você comprar um produto, seu passe de retirada com QR Code aparece aqui na hora.</p></div>'}
    <div class="plantao-card">
      <div class="plantao-top">
        <div><span class="plantao-tag">Agenda de plantões · Pronta-entrega</span><h3>Próximo plantão de retirada</h3></div>
-       <button type="button" class="b-gold" data-plantao-ics="${pk[0]?esc(pk[0].code):''}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Adicionar lembrete</button>
+       ${pl.configured?`<button type="button" class="b-gold" data-plantao-ics="${pk[0]?esc(pk[0].code):''}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Adicionar lembrete</button>`:''}
      </div>
-     <div class="plantao-grid">
+     ${pl.configured?`<div class="plantao-grid">
        <div class="plantao-box"><small>Próxima data</small><b>${esc(pl.longo)}</b></div>
        <div class="plantao-box"><small>Horário</small><b>${esc(pl.horario)}</b></div>
        <div class="plantao-box"><small>Local de entrega</small><b>${esc(pl.local)}</b></div>
      </div>
-     <div class="plantao-foot"><p class="note">Plantões fixos: ${esc(pl.frequencia)}. Apresente o QR Code de retirada para a diretoria dar baixa na hora.</p></div>
+     <div class="plantao-foot"><p class="note">Apresente o QR Code de retirada ou informe seu nome e turma no plantão para a diretoria confirmar a entrega na hora.</p></div>`
+     :`<div class="plantao-foot" style="margin-top:4px;border-top:0;padding-top:0"><p class="note" style="font-size:14px;color:var(--ink)">${esc(PLANTAO_DEFAULT_MSG)}</p><p class="note" style="margin-top:6px">Assim que a diretoria definir a próxima data, horário e local, eles aparecem aqui automaticamente.</p></div>`}
    </div>
    <h2 class="h3">Meus pedidos</h2><div class="panel">${ords.length?ords.map(o=>`<div class="ord"><div><b>${esc(o.id)}</b> · ${new Date(o.criado).toLocaleDateString('pt-BR')}<br><span class="note">${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join(', ')}${o.brinde?' + Brinde: '+esc(o.brinde):''}</span></div><div><b>${brl(o.total)}</b> <span class="st ${badge[o.status]}">${o.status}</span> ${o.status==='aguardando'?`<button class="mini b-lime" data-pay="${esc(o.id)}">Pagar</button>`:''}</div></div>`).join(''):'<p style="margin:0">Nenhum pedido ainda.</p>'}</div>
    <h2 class="h3">Meus dados</h2><form class="panel" id="fDados" novalidate><label for="dNome">Nome completo</label><input id="dNome" value="${esc(c.nome)}" required>
@@ -2016,6 +2133,7 @@ function openQrFocus(code){
     st.classList.toggle('used',done);
     icsBtn.dataset.code=p.code;
     icsBtn.dataset.plantao='1';
+    icsBtn.hidden=!nextPlantao().configured;
     icsBtn.lastChild.textContent='Lembrete do plantão';
     qr($('#qrfQr'),p.code,Math.min(250,Math.max(190,innerWidth-120)));
   }else{
@@ -2028,6 +2146,7 @@ function openQrFocus(code){
     st.classList.toggle('used',!!t.usado);
     icsBtn.dataset.code=t.code;
     icsBtn.dataset.plantao='';
+    icsBtn.hidden=false;
     icsBtn.lastChild.textContent='Calendário';
     qr($('#qrfQr'),t.code,Math.min(250,Math.max(190,innerWidth-120)));
   }
@@ -2247,9 +2366,12 @@ function renderCart(){
   const total=list.reduce((a,x)=>a+x.qtd*unitPrice(item(x.id)),0);
   const economia=list.reduce((a,x)=>{const i=item(x.id);return a+(hasSocioPrice(i)?x.qtd*(i.preco-i.precoSocio):0)},0);
   const wonGift=total>=REWARD_GOAL;
+  const hasPhys=list.some(x=>item(x.id)?.sec==='produto')||wonGift;
+  const pl=hasPhys?nextPlantao():null;
   $('#dBody').innerHTML=list.map(x=>{const i=item(x.id),p=unitPrice(i),disc=soc&&hasSocioPrice(i);return `<div class="line" data-key="${esc(x.id)}"><div class="th">${pic(i)}</div><div><div class="nm">${esc(nomeVar(x.id))}</div><div class="qty"><button class="mini" data-dec="${esc(x.id)}" aria-label="Menos um">−</button><output>${x.qtd}</output><button class="mini" data-inc="${esc(x.id)}" aria-label="Mais um" ${x.qtd>=avail(i,sz(x.id))||i.sec==='socio'?'disabled':''}>+</button></div></div><div>${disc?`<s class="p-was">${brl(x.qtd*i.preco)}</s>`:''}<b>${brl(x.qtd*p)}</b></div></div>`}).join('')+
   (wonGift?`<div class="gift-line"><div class="gift-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></div><div><div class="nm">${esc(REWARD_GIFT)}</div><div class="sm">Brinde automático · meta de ${brl(REWARD_GOAL)} atingida</div></div><span class="gift-free">Grátis</span></div>`:'')+
   (!soc&&economia>0?`<div class="soc-save"><div><b>Economize ${brl(economia)} como Sócio</b><span>O desconto entra na hora neste pedido.</span></div><button type="button" class="mini b-gold" id="goSocioCart">Ver planos</button></div>`:'')+
+  (hasPhys?plantaoNoticeHtml(pl):'')+
   (me()?`<form id="fCheck" novalidate><div class="panel" style="margin:14px 0 0;padding:12px">Comprando como <b>${esc(me().nome)}</b><br><span class="note">${esc(me().email)}${me().turma?' · '+esc(me().turma):''}</span></div>
    <label class="chk"><input type="checkbox" id="cWaOk" ${me().whats&&me().waOk?'checked':''} ${me().whats?'':'disabled'}>${me().whats?`Avisar também no WhatsApp ${esc(maskWa(me().whats))}`:'Sem WhatsApp cadastrado: o aviso fica só na sua conta'}</label>
    <p class="note">Seus ingressos, passe de retirada e carteirinha ficam em Minha conta assim que o Pix for confirmado.</p><p class="err" id="cErr"></p></form>`:`<div class="panel" style="margin-top:14px;padding:12px"><b>Entre para finalizar.</b><p class="note" style="margin:4px 0 0">A compra fica ligada à sua conta, e é lá que aparecem seus ingressos, retiradas e carteirinha de sócio.</p></div>`);
@@ -2305,7 +2427,7 @@ function confirmPay(o,forma){
   if(o.brinde)phys.push({id:'brinde',qtd:1,nome:o.brinde,brinde:true});
   if(phys.length){
     S.pickups??=[];
-    S.pickups.unshift({code:'RET-'+rid(14),orderId:o.id,customerId:o.customerId||null,nome:o.nome,itens:phys,status:'pronto',criadoEm:Date.now(),retiradoEm:null});
+    S.pickups.unshift({code:'RET-'+rid(14),orderId:o.id,customerId:o.customerId||null,nome:o.nome,turma:o.turma||'',itens:phys,status:'pronto',criadoEm:Date.now(),retiradoEm:null});
   }
   S.fin.unshift({id:rid(6),tipo:'entrada',cat:o.itens.some(x=>item(x.id)?.sec==='ingresso')?'Eventos':'Vendas',forma:forma||'Pix',valor:o.total,data:today(),desc:(o.origem==='site'?'Pedido do site ':'Venda manual ')+o.id,auto:true});
   save();
@@ -2320,17 +2442,19 @@ function renderDone(o){
   const tk=S.tickets.filter(t=>t.orderId===o.id);
   const pk=(S.pickups||[]).find(p=>p.orderId===o.id);
   const hasSoc=S.members.some(m=>m.orderId===o.id);
+  const hasPhys=!!pk||(o.itens||[]).some(x=>item(x.id)?.sec==='produto')||!!o.brinde;
   const pl=nextPlantao();
   const msgs=[];
   if(hasSoc)msgs.push('Sua carteirinha digital Sócio Croco já está ativa em Minha conta.');
   if(tk.length)msgs.push(`Seu${tk.length>1?'s':''} ${tk.length} ingresso${tk.length>1?'s já estão':' já está'} em Minha conta, cada um com o seu QR.`);
-  if(pk)msgs.push(`Seu passe de retirada (${pk.code}) já está pronto para o próximo plantão: ${pl.curto}, ${pl.horario} (${pl.local}).`);
-  if(!msgs.length)msgs.push('Seu pedido foi confirmado e já aparece em Minha conta.');
+  if(pk)msgs.push(`Seu passe de retirada (${pk.code}) já está disponível em Minha conta.`);
+  if(!msgs.length&&!hasPhys)msgs.push('Seu pedido foi confirmado e já aparece em Minha conta.');
   $('#dTitle').textContent='Pago!';
   $('#dBody').innerHTML=`<div class="result r-ok"><h2>Pagamento confirmado</h2><p>Pedido ${esc(o.id)} · ${brl(o.total)}${o.brinde?' · + Brinde grátis':''}</p></div>
+   ${hasPhys?plantaoNoticeHtml(pl):''}
    ${msgs.map(m=>`<p>${esc(m)}</p>`).join('')}
    ${o.whats?`<p class="wa-h">Aviso opcional enviado para o WhatsApp ${esc(maskWa(o.whats))} (simulado; no real sai pela Z-API ou WhatsApp Cloud API, que têm custo):</p><div class="wa">${esc(waMsg(o))}</div>`:''}`;
-  $('#dFoot').innerHTML=`${tk.length?`<button type="button" class="b-ghost" style="width:100%;margin-bottom:8px" data-ics="${esc(tk[0].code)}">Adicionar evento ao calendário (.ics)</button>`:''}${pk?`<button type="button" class="b-ghost" style="width:100%;margin-bottom:8px" data-plantao-ics="${esc(pk.code)}">Lembrete do plantão (.ics)</button>`:''}<button class="b-gold" style="width:100%" id="seeTk">Ver na minha conta</button>`;
+  $('#dFoot').innerHTML=`${tk.length?`<button type="button" class="b-ghost" style="width:100%;margin-bottom:8px" data-ics="${esc(tk[0].code)}">Adicionar evento ao calendário (.ics)</button>`:''}${pk&&pl.configured?`<button type="button" class="b-ghost" style="width:100%;margin-bottom:8px" data-plantao-ics="${esc(pk.code)}">Lembrete do plantão (.ics)</button>`:''}<button class="b-gold" style="width:100%" id="seeTk">Ver na minha conta</button>`;
   syncResBar();syncRewardBar(0);
 }
 
@@ -2477,8 +2601,45 @@ function tEstoque(){
    <div class="panel scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">Estoque</th><th class="n">Reservado</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Margem</th><th class="n">Lucro potencial</th><th>Status</th></tr></thead><tbody>${st.map(i=>{const m=i.preco?Math.round((i.preco-i.custo)/i.preco*100):0;return `<tr><td>${esc(i.nome)}</td><td class="n">${i.estoque}</td><td class="n">${reserved(i.id)}</td><td class="n">${brl(i.preco)}</td><td class="n">${brl(i.custo)}</td><td class="n">${m}%</td><td class="n">${brl(i.estoque*(i.preco-i.custo))}</td><td><span class="st ${status(i)[1]}">${status(i)[0]}</span></td></tr>`}).join('')}</tbody></table></div>`;
 }
 function tProdutos(){
-  $('#tabBody').innerHTML=`<div class="row" style="margin:16px 0"><button class="b-lime" data-edit="">+ Novo item</button></div>
+  const cfg=getPlantaoCfg(),pl=nextPlantao();
+  $('#tabBody').innerHTML=`<form class="panel pl-cfg" id="fPlantao" novalidate>
+     <div class="pl-cfg-hd"><h3>Próximo Plantão de Entrega</h3><span class="st ${pl.configured?'st-ok':'st-wait'}">${pl.configured?'Data definida':'Data a confirmar'}</span></div>
+     <p class="note" style="margin:0 0 12px">Configure a data, o horário e o local do próximo plantão. O aviso aparece automaticamente no carrinho, na confirmação do pedido e em Minha conta para quem comprar produtos físicos.</p>
+     <div class="row">
+       <div><label for="plData" style="margin-top:0">Data do plantão</label><input id="plData" type="date" value="${esc(cfg.data)}"></div>
+       <div><label for="plHora" style="margin-top:0">Horário</label><input id="plHora" maxlength="60" placeholder="Ex.: 12h00 às 13h30" value="${esc(cfg.horario)}"></div>
+       <div><label for="plLocal" style="margin-top:0">Local</label><input id="plLocal" maxlength="120" placeholder="Ex.: Espaço de convivência / Sala da Atlética" value="${esc(cfg.local)}"></div>
+     </div>
+     <p class="err" id="plErr"></p>
+     <div class="row" style="margin-top:10px;align-items:center">
+       <button type="submit" class="b-gold">Salvar plantão</button>
+       ${pl.configured?'<button type="button" class="b-ghost" id="plClear">Limpar data</button>':''}
+     </div>
+     <div class="pl-preview"><small>Como aparece para o cliente:</small>${esc(pl.resumo)}</div>
+   </form>
+   <div class="row" style="margin:16px 0"><button class="b-lime" data-edit="">+ Novo item</button></div>
    <div class="panel scroll"><table class="stack"><thead><tr><th>Foto</th><th>Item</th><th>Seção</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Estoque</th><th></th></tr></thead><tbody>${S.items.map(i=>{const cat=prodCatOf(i);return `<tr><td><div class="thumb">${pic(i)}</div></td><td>${esc(i.nome)}</td><td>${SEC[i.sec]}${i.sec==='produto'?` · ${PCAT[cat]||cat}${cat==='vestimentas'&&i.genero?' · '+(GEN[i.genero]||i.genero):''}`:''}</td><td class="n">${brl(i.preco)}</td><td class="n">${brl(i.custo)}</td><td class="n">${i.estoque??'sem limite'}</td><td><button class="mini b-royal" data-edit="${esc(i.id)}">Editar</button></td></tr>`}).join('')}</tbody></table></div>`;
+}
+async function salvarPlantaoForm(clear=false){
+  const cfg=clear?{data:'',horario:'',local:''}:{
+    data:String($('#plData')?.value||'').trim().slice(0,10),
+    horario:String($('#plHora')?.value||'').trim().replace(/\s+/g,' ').slice(0,60),
+    local:String($('#plLocal')?.value||'').trim().replace(/\s+/g,' ').slice(0,120)
+  };
+  if(cfg.data&&!/^\d{4}-\d{2}-\d{2}$/.test(cfg.data)){if($('#plErr'))$('#plErr').textContent='Informe uma data válida.';return}
+  if(!clear&&!cfg.data&&(cfg.horario||cfg.local)){if($('#plErr'))$('#plErr').textContent='Escolha a data do plantão (ou use "Limpar data").';return}
+  if($('#plErr'))$('#plErr').textContent='';
+  if(sb){
+    const btn=$('#fPlantao button[type="submit"]');if(btn)btn.disabled=true;
+    const res=await salvarPlantaoDb(cfg);
+    if(btn&&document.body.contains(btn))btn.disabled=false;
+    if(!res.ok){if($('#plErr'))$('#plErr').textContent=res.msg;return}
+  }else{
+    S.plantao=cfg;save();
+  }
+  renderAdm();
+  if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
+  toast(clear?'Data do plantão removida (exibindo aviso padrão).':'Próximo plantão salvo e já visível para os clientes.','ok');
 }
 function editItem(id){
   const i=id?item(id):{id:'',sec:'produto',categoria:'vestimentas',genero:'unissex',art:'kit',nome:'',desc:'',preco:0,custo:0,estoque:0,img:null};
@@ -2559,14 +2720,162 @@ function csv(){
   const txt=['data;tipo;categoria;forma;descricao;valor',...L.map(f=>[f.data,f.tipo,f.cat,f.forma,q(f.desc),f.valor.toFixed(2).replace('.',',')].join(';'))].join('\n');
   $('#csvOut').innerHTML=`<div class="panel"><p class="note">Copie e cole no Excel ou Google Planilhas. No site real, este botão baixa o arquivo .csv direto.</p><textarea id="csvTxt" rows="6" readonly>${esc(txt)}</textarea><button class="b-royal" style="margin-top:8px" id="copyCsv">Copiar CSV</button></div>`;
 }
+let entTab='pendentes',entBusca='';
+const normTxt=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function isPhysicalItem(x){
+  if(!x)return false;
+  if(x.brinde||x.id==='brinde')return true;
+  const it=item(x.id);
+  if(it)return it.sec==='produto';
+  const base=String(x.id||'').split(':')[0];
+  return !base.startsWith('socio')&&!base.startsWith('ing');
+}
+function formatItemLabel(x){
+  if(x.brinde||x.id==='brinde')return {nome:x.nome||REWARD_GIFT,tam:'',brinde:true};
+  const it=item(x.id),tam=sz(x.id);
+  const nome=it?it.nome:String(x.nome||x.id||'Produto').replace(/\s*·\s*Tam\.\s*[^·]+$/i,'').trim();
+  return {nome,tam,brinde:false};
+}
+function buildEntregasQueue(){
+  const ordById=new Map((S.orders||[]).map(o=>[o.id,o]));
+  const pkByOrd=new Map((S.pickups||[]).map(p=>[p.orderId,p]));
+  const seen=new Set(),list=[];
+  const pushEntry=(o,pk)=>{
+    const orderId=o?.id||pk?.orderId;if(!orderId||seen.has(orderId))return;
+    seen.add(orderId);
+    const rawItens=(pk?.itens&&pk.itens.length)?pk.itens:[
+      ...(o?.itens||[]).filter(isPhysicalItem).map(x=>({id:x.id,qtd:x.qtd,nome:x.nome,brinde:false})),
+      ...(o?.brinde?[{id:'brinde',qtd:1,nome:o.brinde,brinde:true}]:[])
+    ];
+    if(!rawItens.length)return;
+    const itens=rawItens.map(x=>{const f=formatItemLabel(x);return {id:x.id,qtd:Number(x.qtd)||1,nome:f.nome,tam:f.tam,brinde:f.brinde}});
+    const delivered=pk?.status==='retirado';
+    list.push({
+      ref:pk?.code||orderId,
+      code:pk?.code||'',
+      orderId,
+      nome:o?.nome||pk?.nome||'—',
+      turma:turmaLabel(o?.turma||pk?.turma||''),
+      hasTurma:!!cleanTurma(o?.turma||pk?.turma||''),
+      itens,
+      status:delivered?'retirado':'pronto',
+      criadoEm:o?.pagoEm||o?.criado||pk?.criadoEm||0,
+      retiradoEm:pk?.retiradoEm||null
+    });
+  };
+  for(const o of (S.orders||[])){
+    if(o.status!=='pago')continue;
+    const hasPhys=(o.itens||[]).some(isPhysicalItem)||!!o.brinde;
+    if(!hasPhys)continue;
+    pushEntry(o,pkByOrd.get(o.id));
+  }
+  for(const pk of (S.pickups||[])){
+    const o=ordById.get(pk.orderId);
+    if(o&&o.status!=='pago')continue;
+    pushEntry(o,pk);
+  }
+  const pendentes=list.filter(x=>x.status!=='retirado').sort((a,b)=>(a.criadoEm||0)-(b.criadoEm||0));
+  const entregues=list.filter(x=>x.status==='retirado').sort((a,b)=>(b.retiradoEm||0)-(a.retiradoEm||0));
+  const pickMap=new Map();
+  for(const e of pendentes){
+    for(const it of e.itens){
+      const k=(it.brinde?'brinde:':'')+it.nome+'|'+it.tam;
+      let g=pickMap.get(k);
+      if(!g){g={nome:it.nome,tam:it.tam,brinde:it.brinde,qtd:0};pickMap.set(k,g)}
+      g.qtd+=it.qtd;
+    }
+  }
+  const separacao=[...pickMap.values()].sort((a,b)=>a.brinde-b.brinde||b.qtd-a.qtd||a.nome.localeCompare(b.nome,'pt-BR')||a.tam.localeCompare(b.tam,'pt-BR'));
+  const totalPecas=separacao.reduce((a,x)=>a+x.qtd,0);
+  return {pendentes,entregues,separacao,totalPecas};
+}
+function renderEntregasList(Q){
+  const q=normTxt(entBusca);
+  const src=entTab==='pendentes'?Q.pendentes:Q.entregues;
+  const filtered=q?src.filter(e=>normTxt(`${e.nome} ${e.turma} ${e.orderId} ${e.code} ${e.itens.map(i=>i.nome+' '+i.tam).join(' ')}`).includes(q)):src;
+  if(!filtered.length){
+    return `<p class="note" style="margin:6px 0">${q?`Nenhuma entrega encontrada para "${esc(entBusca)}".`:(entTab==='pendentes'?'Tudo entregue! Nenhum pedido físico pendente de retirada.':'Nenhuma entrega concluída ainda.')}</p>`;
+  }
+  return `<div class="ent-list">${filtered.map(e=>{
+    const done=e.status==='retirado';
+    return `<article class="ent-card${done?' done':''}" data-key="${esc(e.orderId)}" data-ent-card="${esc(e.ref)}">
+      <div>
+        <div class="ent-meta">
+          <span class="ent-name">${esc(e.nome)}</span>
+          <span class="ent-turma">${esc(e.turma)}</span>
+          <span class="ent-code">${esc(e.orderId)}</span>
+        </div>
+        <ul class="ent-items">${e.itens.map(it=>`<li><b>${it.qtd}×</b> <span>${esc(it.nome)}${it.tam?` (${esc(it.tam)})`:''}</span>${it.brinde?'<span class="gbadge">Brinde</span>':''}</li>`).join('')}</ul>
+      </div>
+      <div class="ent-act">
+        ${done
+          ?`<span class="st st-ok">Entregue</span><span class="ent-done-time">${e.retiradoEm?'Em '+esc(fmtDateTimeBR(e.retiradoEm)):'Entrega confirmada'}</span><button type="button" class="mini b-ghost" data-ent-undo="${esc(e.ref)}">Desfazer</button>`
+          :`<button type="button" class="b-lime ent-btn" data-ent-ok="${esc(e.ref)}" data-ent-nome="${esc(e.nome)}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Confirmar entrega</button>`}
+      </div>
+    </article>`;
+  }).join('')}</div>`;
+}
+function confirmarEntregaUI(ref,nome,btn){
+  const card=btn?.closest('.ent-card');
+  if(btn)btn.disabled=true;
+  const run=()=>{
+    if(sb)return baixaDb(ref,nome);
+    const pk=(S.pickups||[]).find(p=>p.code===ref||p.orderId===ref);
+    if(pk){
+      if(pk.status==='retirado')return;
+      pk.status='retirado';pk.retiradoEm=Date.now();pk.entreguePor=S.user?.email;
+    }else{
+      const o=S.orders.find(x=>x.id===ref&&x.status==='pago');
+      if(!o)return toast('Pedido não encontrado.','warn');
+      const phys=o.itens.filter(isPhysicalItem).map(x=>({id:x.id,qtd:x.qtd,nome:x.nome}));
+      if(o.brinde)phys.push({id:'brinde',qtd:1,nome:o.brinde,brinde:true});
+      S.pickups??=[];
+      S.pickups.unshift({code:'RET-'+rid(14),orderId:o.id,customerId:o.customerId||null,nome:o.nome,turma:o.turma||'',itens:phys,status:'retirado',criadoEm:o.pagoEm||Date.now(),retiradoEm:Date.now(),entreguePor:S.user?.email});
+    }
+    save();haptic(14);renderAdm();
+    toast(`Entrega de ${nome||'pedido'} confirmada.`,'ok',{label:'Desfazer',duration:6500,onAction:()=>desfazerEntregaUI(ref)});
+  };
+  if(card&&!RM()){card.classList.add('leaving');setTimeout(run,210)}
+  else run();
+}
+function desfazerEntregaUI(ref){
+  if(sb)return desfazerEntregaDb(ref);
+  const pk=(S.pickups||[]).find(p=>p.code===ref||p.orderId===ref);
+  if(pk&&pk.status==='retirado'){
+    pk.status='pronto';pk.retiradoEm=null;pk.entreguePor=null;
+    save();haptic(10);renderAdm();
+    toast('Entrega desfeita. Pedido voltou para pendentes.');
+  }
+}
 function tPedidos(){
   expire();
   const socios=S.orders.filter(o=>o.status==='pago').flatMap(o=>o.itens.filter(x=>item(x.id)?.sec==='socio').map(x=>({nome:o.nome,whats:o.whats,plano:x.nome,desde:o.pagoEm})));
-  const pks=S.pickups||[];
+  const Q=buildEntregasQueue();
+  const pkByOrd=new Map((S.pickups||[]).map(p=>[p.orderId,p]));
   const badge={pago:'st-ok',aguardando:'st-wait',expirado:'st-out'};
-  $('#tabBody').innerHTML=`<div class="kpis"><div class="kpi"><span>Pedidos pagos</span><b>${S.orders.filter(o=>o.status==='pago').length}</b></div><div class="kpi"><span>Prontos p/ retirada</span><b>${pks.filter(p=>p.status!=='retirado').length}</b></div><div class="kpi"><span>Sócios ativos</span><b>${socios.length}</b></div></div>
-   <div class="panel scroll"><h3 style="font-size:22px">Retiradas de produtos (Plantão)</h3>${pks.length?`<table class="stack"><thead><tr><th>Passe</th><th>Aluno</th><th>Itens</th><th>Status</th><th></th></tr></thead><tbody>${pks.map(p=>`<tr><td><code>${esc(p.code)}</code><br><span class="note">${esc(p.orderId)}</span></td><td>${esc(p.nome)}</td><td>${p.itens.map(x=>`${x.qtd}× ${esc(x.nome)}${x.brinde?' (Brinde)':''}`).join('<br>')}</td><td><span class="st ${p.status==='retirado'?'st-ok':'st-low'}">${p.status==='retirado'?'Retirado':'Pronto para retirada'}</span></td><td>${p.status==='retirado'?'':`<button class="mini b-lime" data-baixa="${esc(p.code)}">Dar baixa</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum passe de retirada ainda.</p>'}</div>
-   <div class="panel scroll"><h3 style="font-size:22px">Pedidos</h3>${S.orders.length?`<table class="stack"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th class="n">Total</th><th>Origem</th><th>Status</th></tr></thead><tbody>${S.orders.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.nome)}${o.turma?` <span class="note">· ${esc(o.turma)}</span>`:''}<br><span class="note">${esc(o.email||'')} ${esc(maskWa(o.whats||''))}</span></td><td>${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join('<br>')}${o.brinde?`<br><span class="note">+ Brinde: ${esc(o.brinde)}</span>`:''}</td><td class="n">${brl(o.total)}</td><td>${o.origem==='site'?'Site':'Manual · '+esc(o.forma)}</td><td><span class="st ${badge[o.status]}">${o.status}</span></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum pedido ainda. Faça uma compra na loja para ver aparecer aqui.</p>'}</div>
+  const pickHtml=entTab==='pendentes'&&Q.separacao.length?`<div class="ent-pick">
+     <div class="ent-pick-hd"><b>Lista de separação rápida (Resumo do Plantão)</b><span>${Q.totalPecas} ${Q.totalPecas===1?'item':'itens'} em ${Q.pendentes.length} ${Q.pendentes.length===1?'pedido':'pedidos'}</span></div>
+     <div class="ent-chips">${Q.separacao.map(s=>`<span class="ent-chip${s.brinde?' gift':''}"><em>${s.qtd}×</em> ${esc(s.nome)}${s.tam?` (${esc(s.tam)})`:''}</span>`).join('')}</div>
+   </div>`:'';
+  $('#tabBody').innerHTML=`<div class="kpis"><div class="kpi"><span>Entregas pendentes</span><b>${Q.pendentes.length}</b></div><div class="kpi pos"><span>Já entregues</span><b>${Q.entregues.length}</b></div><div class="kpi"><span>Pedidos pagos</span><b>${S.orders.filter(o=>o.status==='pago').length}</b></div><div class="kpi"><span>Sócios ativos</span><b>${socios.length}</b></div></div>
+   <div class="panel">
+     <div class="ent-head">
+       <h3>Fila de entregas (Plantão)</h3>
+       <div class="rep-views" role="tablist" aria-label="Filtro da fila de entregas">
+         <button type="button" role="tab" data-ent-tab="pendentes" aria-selected="${entTab==='pendentes'}">Entregas pendentes (${Q.pendentes.length})</button>
+         <button type="button" role="tab" data-ent-tab="entregues" aria-selected="${entTab==='entregues'}">Já entregues (${Q.entregues.length})</button>
+       </div>
+     </div>
+     <div class="ent-toolbar">
+       <div class="ent-search">
+         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+         <input id="entBusca" type="search" placeholder="Buscar por nome, turma ou código do pedido…" value="${esc(entBusca)}" aria-label="Buscar entrega por nome, turma ou código do pedido">
+       </div>
+     </div>
+     ${pickHtml}
+     <div id="entList">${renderEntregasList(Q)}</div>
+   </div>
+   <div class="panel scroll"><h3 style="font-size:22px">Pedidos</h3>${S.orders.length?`<table class="stack"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th class="n">Total</th><th>Origem</th><th>Status</th></tr></thead><tbody>${S.orders.map(o=>{const pk=pkByOrd.get(o.id);return `<tr><td>${esc(o.id)}</td><td>${esc(o.nome)}${o.turma?` <span class="note">· ${esc(o.turma)}</span>`:''}<br><span class="note">${esc(o.email||'')} ${esc(maskWa(o.whats||''))}</span></td><td>${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join('<br>')}${o.brinde?`<br><span class="note">+ Brinde: ${esc(o.brinde)}</span>`:''}</td><td class="n">${brl(o.total)}</td><td>${o.origem==='site'?'Site':'Manual · '+esc(o.forma)}</td><td><span class="rep-st-pair"><span class="st ${badge[o.status]}">${o.status}</span>${pk?.status==='retirado'?'<span class="st st-ok">Entregue</span>':''}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="note">Nenhum pedido ainda. Faça uma compra na loja para ver aparecer aqui.</p>'}</div>
    <div class="panel scroll"><h3 style="font-size:22px">Sócios ativos</h3>${socios.length?`<table class="stack"><thead><tr><th>Nome</th><th>WhatsApp</th><th>Plano</th><th>Desde</th></tr></thead><tbody>${socios.map(s=>`<tr><td>${esc(s.nome)}</td><td>${esc(maskWa(s.whats||''))}</td><td>${esc(s.plano)}</td><td>${new Date(s.desde).toLocaleDateString('pt-BR')}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum sócio ainda.</p>'}</div>`;
 }
 function tIngressos(){
@@ -2913,7 +3222,23 @@ function route(){
   const depois=()=>{if(SECS[h])requestAnimationFrame(()=>goSec(SECS[h]));else if(!mudou&&(!h||ROUTES.includes(h)))topo(true)};
   if(t)t.updateCallbackDone.then(depois,depois);else depois();
 }
-let tt;function toast(m,kind){const t=$('#toast');if(t.classList.contains('on')&&!RM())$('#toastMsg').animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240,easing:EZ});$('#toastMsg').textContent=m;t.classList.remove('t-ok','t-warn');if(kind==='ok')t.classList.add('t-ok');else if(kind==='warn')t.classList.add('t-warn');t.style.bottom=$('#drawer').classList.contains('on')?`calc(${$('#dFoot').offsetHeight+14}px + env(safe-area-inset-bottom))`:'';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+let tt,toastActFn=null;
+function toast(m,kind,act){
+  const t=$('#toast'),btn=$('#toastAct');
+  if(t.classList.contains('on')&&!RM())$('#toastMsg').animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240,easing:EZ});
+  $('#toastMsg').textContent=m;
+  t.classList.remove('t-ok','t-warn','has-act');
+  if(kind==='ok')t.classList.add('t-ok');else if(kind==='warn')t.classList.add('t-warn');
+  if(act&&act.label&&typeof act.onAction==='function'&&btn){
+    toastActFn=act.onAction;btn.textContent=act.label;btn.hidden=false;t.classList.add('has-act');
+  }else if(btn){
+    toastActFn=null;btn.hidden=true;
+  }
+  t.style.bottom=$('#drawer').classList.contains('on')?`calc(${$('#dFoot').offsetHeight+14}px + env(safe-area-inset-bottom))`:'';
+  t.classList.add('on');
+  clearTimeout(tt);
+  tt=setTimeout(()=>{t.classList.remove('on','has-act');if(btn)btn.hidden=true;toastActFn=null},act?.duration||3000);
+}
 
 /* eventos */
 document.addEventListener('click',e=>{
@@ -2925,6 +3250,7 @@ document.addEventListener('click',e=>{
   const pr=e.target.closest('[data-prod]');if(pr){haptic(10);openProductSheet(pr.dataset.prod);return}
   const qf=e.target.closest('[data-qrfocus]');if(qf){openQrFocus(qf.dataset.qrfocus);return}
   const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
+  if(b.id==='toastAct'){const fn=toastActFn;toastActFn=null;clearTimeout(tt);$('#toast').classList.remove('on','has-act');b.hidden=true;if(fn)fn();return}
   if(d.sizeOut){haptic([12,30,12]);toast(`Tamanho ${d.sizeOut} indisponível.`,'warn');return}
   if(d.size){haptic(10);const [id,t]=d.size.split(':');pickSize[id]=pickSize[id]===t?'':t;renderShop();if(sheetProdId===id&&$('#modal').classList.contains('on'))openProductSheet(id);return}
   if(d.faq!==undefined){haptic(10);const it=b.closest('.acitem'),was=it.classList.contains('open');document.querySelectorAll('#faqList .acitem.open').forEach(x=>{x.classList.remove('open');x.querySelector('.acbtn')?.setAttribute('aria-expanded','false')});if(!was){it.classList.add('open');b.setAttribute('aria-expanded','true')}return}
@@ -2932,8 +3258,11 @@ document.addEventListener('click',e=>{
   if(d.ics){downloadTicketIcs(d.ics);return}
   if(b.id==='qrfClose'){haptic(10);closeQrFocus();return}
   if(b.id==='qrfIcs'){if(b.dataset.plantao)downloadPlantaoIcs(b.dataset.code);else if(b.dataset.code)downloadTicketIcs(b.dataset.code);return}
-  if(d.baixa&&sb){baixaDb(d.baixa);return}
-  if(d.baixa){const pk=(S.pickups||[]).find(p=>p.code===d.baixa);if(pk&&pk.status!=='retirado'){pk.status='retirado';pk.retiradoEm=Date.now();pk.entreguePor=S.user?.email;save();haptic(12);renderAdm();toast('Retirada marcada como entregue.','ok')}return}
+  if(d.entTab){haptic(10);entTab=d.entTab;tPedidos();return}
+  if(d.entOk){confirmarEntregaUI(d.entOk,d.entNome,b);return}
+  if(d.entUndo){haptic(10);desfazerEntregaUI(d.entUndo);return}
+  if(b.id==='plClear'){haptic(10);salvarPlantaoForm(true);return}
+  if(d.baixa){confirmarEntregaUI(d.baixa,'',b);return}
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
   else if(d.go){haptic(10);goSec(d.go)}
   else if(b.id==='openCart'){haptic(10);renderCart();openDrawer();if(sb)dbItens().then(()=>{if(curPage==='loja')renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart()},()=>{})}
@@ -2993,11 +3322,15 @@ document.addEventListener('submit',e=>{
   else if(id==='fGate'){e.preventDefault();if($('#gCode').value.trim())validate($('#gCode').value)}
   else if(id==='fLogin'){e.preventDefault();const u=USERS.find(x=>x.email===$('#lEmail').value.trim().toLowerCase());if(!u||!$('#lPass').value){$('#lErr').textContent='E-mail ou senha incorretos.';return}S.user=u;save();renderNav();renderAdm()}
   else if(id==='fItem')saveItem(e);
+  else if(id==='fPlantao'){e.preventDefault();haptic(10);salvarPlantaoForm(false)}
   else if(id==='fVenda')doVenda(e);
   else if(id==='fFin')saveFin(e);
   else if(id==='fRep'){e.preventDefault();haptic(10);aplicarFiltrosRelatorio()}
 });
-document.addEventListener('input',e=>{if(['pWa','dWa'].includes(e.target.id))e.target.value=maskWa(e.target.value)});
+document.addEventListener('input',e=>{
+  if(['pWa','dWa'].includes(e.target.id))e.target.value=maskWa(e.target.value);
+  if(e.target.id==='entBusca'){entBusca=e.target.value;const el=$('#entList');if(el)el.innerHTML=renderEntregasList(buildEntregasQueue())}
+});
 document.addEventListener('change',e=>{if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
 $('#scrim').onclick=()=>{closeDrawer();closeModal()};
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
