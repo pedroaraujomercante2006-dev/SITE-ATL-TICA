@@ -794,6 +794,34 @@ section.shop-panel{border-top:0;padding-top:44px}
 .mq+.shopbar{border-top:0}
 @media(max-width:560px){.shopbar{padding:8px 0}.stabs button{font-size:14.5px}}
 
+/* ingressos: data e local em destaque, preço avulso x sócio, estoque claro */
+.pass-when{display:grid;gap:12px;padding:14px;border-radius:10px;background:rgba(11,12,44,.52);border:1px solid var(--line)}
+.pw-row{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.pw-row svg{flex:none;margin-top:3px;color:var(--gold)}
+.pw-row small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.pw-row b{display:block;font-size:17px;font-weight:800;color:#fff;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
+.pw-tbd b{color:var(--gold)}
+.pw-aviso{display:block;font-size:13px;line-height:1.45;color:#cfd2f2;margin-top:5px}
+.pw-aviso a{color:var(--gold);font-weight:700}
+.pass-lot-h .pass-lot-pct{font-size:14px}
+.pass-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pass-prices.one{grid-template-columns:1fr}
+.pp{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:10px;background:rgba(11,12,44,.42);border:1px solid var(--line);transition:border-color .25s ease,background-color .25s ease}
+.pp small{font-size:12px;font-weight:700;color:var(--mute)}
+.pp b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.pp.final{border-color:rgba(242,194,48,.7);background:rgba(242,194,48,.1)}
+.pp.final b{color:var(--gold);font-size:34px}
+.pp-save{font-size:12.5px;font-weight:700;color:var(--lime)}
+.pp-tag{position:absolute;top:-9px;right:10px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--gold);color:var(--navy)}
+.pp-link{align-self:flex-start;min-height:36px;padding:0;margin-top:-4px;background:none;color:var(--gold);font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pass-sim{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--mute);text-align:center}
+#g-ingresso .pass-stub>button{font-size:16px}
+/* menos vazio entre os ingressos e o banner */
+section.shop-panel#s-ingresso{padding-bottom:28px}
+#s-ingresso+.vban,.shop-panel+.vban{margin-top:0}
+.vban-scrim{background:linear-gradient(180deg,var(--bg) 0%,rgba(11,12,44,.5) 8%,rgba(11,12,44,.2) 28%,rgba(11,12,44,.2) 66%,rgba(11,12,44,.68) 85%,var(--bg) 100%),radial-gradient(ellipse 70% 60% at 50% 52%,rgba(11,12,44,.54) 0%,rgba(11,12,44,.22) 65%,rgba(11,12,44,.42) 100%)}
+@media(max-width:480px){.pp{padding:11px 12px}.pp b{font-size:23px}.pp.final b{font-size:29px}.pw-row b{font-size:16px}}
+
 /* iPhone com o site instalado na tela inicial: nada embaixo do relógio */
 @supports(padding:env(safe-area-inset-top)){
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--navy-2);z-index:45;pointer-events:none}
@@ -1849,6 +1877,7 @@ function renderConta(){
 let prodCat='vestimentas',prodGen='masculino';
 const prodCatOf=i=>i.categoria||(i.tamanhos?'vestimentas':'produtos');
 const matchProd=i=>prodCatOf(i)===prodCat&&(prodCat!=='vestimentas'||!i.genero||i.genero==='unissex'||i.genero===prodGen);
+const brlc=v=>brl(v).replace(/,00$/,'');
 const hasSocioPrice=i=>!!(i&&i.sec!=='socio'&&Number(i.precoSocio)>0&&Number(i.precoSocio)<i.preco);
 const isSocio=()=>!!(me()&&S.members.some(m=>m.customerId===me().id))||Object.keys(cart).some(k=>item(k)?.sec==='socio');
 const unitPrice=i=>(isSocio()&&hasSocioPrice(i))?i.precoSocio:i.preco;
@@ -1988,31 +2017,31 @@ function renderShop(){
         ${sold?`<button disabled>Esgotado</button>`:chips+`<button class="b-ghost" ${sel?`data-inc="${esc(i.id)}:${esc(sel)}"`:'disabled'}>${sel?'Adicionar '+esc(sel):'Adicionar'}</button><span class="note incart">${noCart?noCart+' no carrinho':''}</span>`}
         </div></article>`}
       const inCart=cart[i.id]||0;
-      const btn=sold?`<button disabled>Esgotado</button>`:inCart?`<div class="qty"><button data-dec="${esc(i.id)}" aria-label="Menos um">−</button><output>${inCart}</output><button data-inc="${esc(i.id)}" aria-label="Mais um" ${inCart>=a||i.sec==='socio'?'disabled':''}>+</button><span class="note">no carrinho</span></div>`:`<button class="${s==='produto'?'b-ghost':'b-gold'}" data-inc="${esc(i.id)}">${s==='socio'?'Escolher plano':'Adicionar'}</button>`;
+      const btn=sold?`<button disabled>Esgotado</button>`:inCart?`<div class="qty"><button data-dec="${esc(i.id)}" aria-label="Menos um">−</button><output>${inCart}</output><button data-inc="${esc(i.id)}" aria-label="Mais um" ${inCart>=a||i.sec==='socio'?'disabled':''}>+</button><span class="note">no carrinho</span></div>`:`<button class="${s==='produto'?'b-ghost':'b-gold'}" data-inc="${esc(i.id)}">${s==='socio'?'Escolher plano':s==='ingresso'?'Garantir meu ingresso':'Adicionar'}</button>`;
       if(s==='socio'){const isAnual=i.id==='socio-anual'||/anual/i.test(i.nome);return `<article class="card${isAnual?' featured':''}" data-key="${esc(i.id)}"><div class="body">${isAnual?'<span class="plan-badge">Mais vantajoso</span>':''}<h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p><div class="price">${brl(i.preco)}</div>${i.beneficios?`<ul>${i.beneficios.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${btn}</div></article>`}
       if(s==='ingresso'){
-        const dp=passDateParts(i),lot=lotInfo(i),dtTxt=[dp?dp.full:'',i.hora||''].filter(Boolean).join(' · ')||'Data a definir',locTxt=i.local||'Local a confirmar';
+        const dp=passDateParts(i),lot=lotInfo(i),dtTxt=[dp?dp.full:'',i.hora||''].filter(Boolean).join(' · ')||'Data a definir',locTxt=i.local||'Local a confirmar';const semLocal=!i.local||/a (confirmar|definir)/i.test(i.local),socFinal=isSocio();
         return `<article class="card" data-key="${esc(i.id)}">
           <div class="pass-main">
             <div class="pass-head">
               ${dp?`<div class="pass-date" aria-hidden="true"><span class="pass-day">${dp.day}</span><span class="pass-mon">${dp.mon}</span><span class="pass-wd">${dp.wd}</span></div>`:''}
               <div class="pass-title"><span class="pass-kicker">Passe oficial · Entrada única</span><h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p></div>
             </div>
-            <div class="pass-info">
-              <div class="pass-meta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><small>Data e horário</small><b>${esc(dtTxt)}</b></div></div>
-              <div class="pass-meta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><div><small>Local</small><b>${esc(locTxt)}</b></div></div>
+            <div class="pass-when">
+              <div class="pw-row"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><small>Quando</small><b>${esc(dtTxt)}</b></div></div>
+              <div class="pw-row${semLocal?' pw-tbd':''}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><div><small>Onde</small><b>${semLocal?'Local a confirmar':esc(locTxt)}</b>${semLocal?`<span class="pw-aviso">Quando o local for definido, avisamos no Instagram <a href="https://www.instagram.com/atleticamedunivaco/" rel="noopener">@atleticamedunivaco</a> e em Minha conta de quem já comprou.</span>`:''}</div></div>
             </div>
             <div class="pass-lot ${lot.cls}">
-              <div class="pass-lot-h"><span class="pass-lot-pct">${lot.pct}% restante do lote</span><span class="pass-lot-cnt">${esc(lot.cnt)}</span></div>
-              <div class="pass-bar" role="progressbar" aria-valuenow="${lot.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${lot.pct}% restante do lote"><span style="width:${lot.pct}%"></span></div>
+              <div class="pass-lot-h"><span class="pass-lot-pct">${lot.a<=5?esc(lot.cnt):lot.a+' ingressos à venda'}</span><span class="pass-lot-cnt">Lote atual: restam ${lot.a} de ${lot.tot}</span></div>
+              <div class="pass-bar" role="progressbar" aria-valuenow="${lot.a}" aria-valuemin="0" aria-valuemax="${lot.tot}" aria-label="Restam ${lot.a} de ${lot.tot} ingressos do lote atual"><span style="width:${lot.pct}%"></span></div>
             </div>
-            <div class="pass-val">
-              <div class="pass-val-l"><small>Valor do passe</small>${hasSocioPrice(i)?`<span>Economize ${brl(i.preco-i.precoSocio)} sendo sócio</span>`:''}</div>
-              ${priceHtml(i)}
-            </div>
+            ${hasSocioPrice(i)?`<div class="pass-prices" role="group" aria-label="Preços">
+              <div class="pp${socFinal?'':' final'}"><small>Avulso</small><b>${brlc(i.preco)}</b>${socFinal?'':'<span class="pp-tag">Seu preço</span>'}</div>
+              <div class="pp pp-soc${socFinal?' final':''}"><small>Para sócio</small><b>${brlc(i.precoSocio)}</b>${socFinal?'<span class="pp-tag">Seu preço</span>':`<span class="pp-save">Economize ${brlc(i.preco-i.precoSocio)}</span>`}</div>
+            </div>${socFinal?'':`<button type="button" class="pp-link" data-go="s-socio">Ainda não é sócio? Veja os planos</button>`}`:`<div class="pass-prices one"><div class="pp final"><small>Valor do ingresso</small><b>${brlc(i.preco)}</b></div></div>`}
           </div>
           <div class="pass-perf" aria-hidden="true"><span class="pass-dots"></span></div>
-          <div class="pass-stub">${btn}</div>
+          <div class="pass-stub">${btn}<p class="pass-sim">${sb?'O login é real. Pix e WhatsApp ainda são simulados: nada é cobrado.':'Versão de teste: login, Pix e WhatsApp são simulados.'}</p></div>
         </article>`;
       }
       return `<article class="card${sold?' sold':''}" data-key="${esc(i.id)}">
@@ -2158,7 +2187,7 @@ function renderCart(){
   (me()?`<form id="fCheck" novalidate><div class="panel" style="margin:14px 0 0;padding:12px">Comprando como <b>${esc(me().nome)}</b><br><span class="note">${esc(me().email)}</span></div>
    <label class="chk"><input type="checkbox" id="cWaOk" ${me().whats&&me().waOk?'checked':''} ${me().whats?'':'disabled'}>${me().whats?`Avisar também no WhatsApp ${esc(maskWa(me().whats))}`:'Sem WhatsApp cadastrado: o aviso fica só na sua conta'}</label>
    <p class="note">Seus ingressos, passe de retirada e carteirinha ficam em Minha conta assim que o Pix for confirmado.</p><p class="err" id="cErr"></p></form>`:`<div class="panel" style="margin-top:14px;padding:12px"><b>Entre para finalizar.</b><p class="note" style="margin:4px 0 0">A compra fica ligada à sua conta, e é lá que aparecem seus ingressos, retiradas e carteirinha de sócio.</p></div>`);
-  $('#dFoot').innerHTML=(soc&&economia>0?`<div class="tot-save"><span>Desconto Sócio Croco</span><span>− ${brl(economia)}</span></div>`:'')+`<div class="tot"><span>Total</span><span>${brl(total)}</span></div>`+(me()?`<button class="b-lime" style="width:100%" form="fCheck" type="submit">Gerar Pix</button>`:`<button class="b-gold" style="width:100%" id="loginCart">Entrar ou criar conta</button>`);
+  $('#dFoot').innerHTML=(soc&&economia>0?`<div class="tot-save"><span>Desconto Sócio Croco</span><span>− ${brl(economia)}</span></div>`:'')+`<div class="tot"><span>Total</span><span>${brl(total)}</span></div>`+(me()?`<button class="b-lime" style="width:100%" form="fCheck" type="submit">Gerar Pix</button><p class="pass-sim" style="text-align:center;margin-top:8px">${sb?'O login é real. Pix e WhatsApp ainda são simulados: nada é cobrado.':'Versão de teste: login, Pix e WhatsApp são simulados.'}</p>`:`<button class="b-gold" style="width:100%" id="loginCart">Entrar ou criar conta</button>`);
   syncResBar();syncRewardBar(total);
 }
 function maskWa(v){const d=v.replace(/\D/g,'').slice(0,11);if(d.length<3)return d;if(d.length<8)return `(${d.slice(0,2)}) ${d.slice(2)}`;return `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`}
