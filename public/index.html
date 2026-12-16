@@ -595,6 +595,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .rep-table tfoot td,.rep-table tfoot th{border-top:2px solid rgba(242,194,48,.42);border-bottom:0;font-weight:800;color:var(--ink);background:rgba(242,194,48,.07);padding-top:12px;padding-bottom:12px}
 .rep-table tfoot td.n{color:var(--gold-2)}
 .rep-st-pair{display:inline-flex;gap:5px;flex-wrap:wrap}
+.rep-ord-items{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:13.5px}
+.rep-ord-items li{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.rep-ord-items small{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rep-print-only{display:none}
 .rep-demo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;margin:14px 0 0;border-radius:var(--r);background:rgba(242,194,48,.11);border:1px dashed rgba(242,194,48,.46);font-size:13.5px;color:var(--ink)}
 .rep-demo-bar b{color:var(--gold-2)}
 .rep-print-hd{display:none}
@@ -610,6 +614,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   .page{display:none!important}#p-diretoria.on{display:block!important}
   .wrap{max-width:none!important;padding:0!important;margin:0!important}
   .rep-print-hd{display:block!important;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid #0b0c2c}
+  .rep-print-only{display:block!important;margin-top:14px!important}
   .rep-print-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
   .rep-print-brand{display:flex;align-items:center;gap:12px}
   .rep-print-brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid #cbd5e1}
@@ -623,7 +628,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   .kpi b,.kpi.pos b,.kpi.kpi-top b{color:#0b0c2c!important;font-size:18px!important}
   .kpi.kpi-top b{font-size:13px!important}
   .panel{background:#fff!important;border:0!important;padding:0!important;margin:0 0 14px!important;box-shadow:none!important}
+  .panel h3{color:#0b0c2c!important;font-size:15px!important;margin:0 0 6px!important}
   .panel.scroll{overflow:visible!important}
+  .rep-ord-items{font-size:11px!important;gap:2px!important}
+  .rep-ord-items small{color:#475569!important}
   table{width:100%!important;border-collapse:collapse!important;font-size:11.5px!important}
   .stack thead{display:table-header-group!important}
   .stack tr{display:table-row!important;padding:0!important;border:0!important;break-inside:avoid}
@@ -1380,6 +1388,8 @@ async function dbItens(){
     }
   }
 }
+const cleanTurma=v=>String(v??'').trim().replace(/\s+/g,' ').slice(0,40);
+const isMissingCol=e=>!!e&&(e.code==='PGRST204'||e.code==='42703'||/column.*turma/i.test(e.message||''));
 async function dbSessao(){
   const {data}=await sb.auth.getSession();sess=data.session;
   S.customers=[];S.me=null;S.user=null;perfil=null;
@@ -1389,9 +1399,9 @@ async function dbSessao(){
   if(p.error)throw p.error;
   if(eq.data)S.user={email,nome:eq.data.nome,role:eq.data.papel};
   perfil=p.data;
-  if(perfil){S.customers=[{id:sess.user.id,email,nome:perfil.nome,whats:perfil.whatsapp||'',waOk:perfil.whatsapp_ok}];S.me=sess.user.id}
+  if(perfil){S.customers=[{id:sess.user.id,email,nome:perfil.nome,turma:perfil.turma||'',whats:perfil.whatsapp||'',waOk:perfil.whatsapp_ok}];S.me=sess.user.id}
 }
-const mapOrder=o=>({id:o.id,customerId:o.cliente_id,email:o.email,nome:o.nome,whats:o.whatsapp||'',itens:(o.pedido_itens||[]).map(x=>({id:x.tamanho?x.item_id+':'+x.tamanho:x.item_id,qtd:x.qtd,preco:+x.preco_unit,nome:x.nome})),total:+o.total,criado:ms(o.criado_em),expira:ms(o.expira_em),status:o.status,origem:o.origem,forma:o.forma,pagoEm:ms(o.pago_em),por:o.registrado_por,...(o.brinde?{brinde:o.brinde}:{})});
+const mapOrder=o=>({id:o.id,customerId:o.cliente_id,email:o.email,nome:o.nome,turma:o.turma||'',whats:o.whatsapp||'',isSocio:o.is_socio!=null?!!o.is_socio:undefined,valorOriginal:o.valor_original!=null?+o.valor_original:undefined,descontoSocio:o.desconto_socio!=null?+o.desconto_socio:undefined,itens:(o.pedido_itens||[]).map(x=>({id:x.tamanho?x.item_id+':'+x.tamanho:x.item_id,qtd:x.qtd,preco:+x.preco_unit,...(x.preco_original!=null?{precoOriginal:+x.preco_original}:{}),nome:x.nome})),total:+o.total,criado:ms(o.criado_em),expira:ms(o.expira_em),status:o.status,origem:o.origem,forma:o.forma,pagoEm:ms(o.pago_em),por:o.registrado_por,...(o.brinde?{brinde:o.brinde}:{})});
 async function dbConta(){
   S.orders=[];S.tickets=[];S.members=[];S.fin=[];S.equipe=[];S.pickups=[];
   if(!sess)return;
@@ -1499,11 +1509,12 @@ async function authSubmitDb(id){
       await aposEntrar();
     }
     if(id==='fProfile'){
-      const nome=$('#pNome').value.trim().replace(/\s+/g,' '),wa=$('#pWa').value.replace(/\D/g,'');
+      const nome=$('#pNome').value.trim().replace(/\s+/g,' '),turma=cleanTurma($('#pTurma')?.value),wa=$('#pWa').value.replace(/\D/g,'');
       if(nome.split(' ').length<2)return err('Escreva nome e sobrenome.');
       if(wa&&(wa.length<10||wa.length>11))return err('WhatsApp precisa ter DDD + número, ou deixe em branco.');
       if(!$('#pLgpd').checked)return err('Para criar a conta, aceite o uso dos dados.');
-      const {error}=await sb.from('perfis').insert({id:sess.user.id,nome,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#pWaOk').checked});
+      let {error}=await sb.from('perfis').insert({id:sess.user.id,nome,turma:turma||null,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#pWaOk').checked});
+      if(error&&isMissingCol(error))({error}=await sb.from('perfis').insert({id:sess.user.id,nome,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#pWaOk').checked}));
       if(error)return err(dbErr(error));
       await carregar();loggedIn();
     }
@@ -1516,25 +1527,28 @@ async function excluirDb(){
   await sb.auth.signOut({scope:'local'});await carregar();toast('Conta excluída.');
 }
 async function salvarDadosDb(){
-  const nome=$('#dNome').value.trim().replace(/\s+/g,' '),wa=$('#dWa').value.replace(/\D/g,'');
+  const nome=$('#dNome').value.trim().replace(/\s+/g,' '),turma=cleanTurma($('#dTurma')?.value),wa=$('#dWa').value.replace(/\D/g,'');
   if(nome.split(' ').length<2)return void($('#dErr').textContent='Escreva nome e sobrenome.');
   if(wa&&(wa.length<10||wa.length>11))return void($('#dErr').textContent='WhatsApp precisa ter DDD + número, ou deixe em branco.');
-  const {error}=await sb.from('perfis').update({nome,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#dWaOk').checked}).eq('id',sess.user.id);
+  let {error}=await sb.from('perfis').update({nome,turma:turma||null,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#dWaOk').checked}).eq('id',sess.user.id);
+  if(error&&isMissingCol(error))({error}=await sb.from('perfis').update({nome,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#dWaOk').checked}).eq('id',sess.user.id));
   if(error)return void($('#dErr').textContent=dbErr(error));
-  await carregar();toast('Dados salvos.');
+  await carregar();toast('Dados salvos.','ok');
 }
 async function checkoutDb(){
   const btn=document.querySelector('[form="fCheck"]');if(btn){btn.disabled=true;btn.textContent='Reservando…'}
   await cartSyncQ.catch(()=>{});
   const itens=cartPayload(cart);
   if(!itens.length){renderCart();return}
-  const args={p_itens:itens,p_avisar_whats:!!$('#cWaOk')?.checked,...(dbResCapable?{p_sessao:RES_SID}:{})};
-  let {data,error}=await sb.rpc('criar_pedido',args);
-  if(error&&dbResCapable&&isMissingRpc(error)){
-    dbResCapable=false;
-    ({data,error}=await sb.rpc('criar_pedido',{p_itens:itens,p_avisar_whats:!!$('#cWaOk')?.checked}));
+  const turma=cleanTurma($('#cTurma')?.value||me()?.turma||'');
+  const baseArgs={p_itens:itens,p_avisar_whats:!!$('#cWaOk')?.checked};
+  let {data,error}=await sb.rpc('criar_pedido',{...baseArgs,...(dbResCapable?{p_sessao:RES_SID}:{}),p_turma:turma||null});
+  if(error&&isMissingRpc(error)){
+    if(dbResCapable)({data,error}=await sb.rpc('criar_pedido',{...baseArgs,p_sessao:RES_SID}));
+    if(error&&isMissingRpc(error)){dbResCapable=false;({data,error}=await sb.rpc('criar_pedido',baseArgs))}
   }
   if(error){await dbItens().catch(()=>{});renderShop();renderCart();if($('#cErr'))$('#cErr').textContent=dbErr(error);return}
+  if(me()&&turma)me().turma=turma;
   cart={};lastSyncedCart={};lastSyncedExp=0;cartHasSyncedOnce=false;cartExp=0;cartExpired=false;try{saveCart()}catch(e){}curOrder=data[0].id;
   await Promise.all([dbConta(),dbItens()]).catch(()=>{});
   renderShop();renderPix();
@@ -1597,10 +1611,12 @@ async function removerDb(id){
   delete cart[id];closeModal();await dbItens();renderAdm();renderShop();toast('Item tirado da loja. As vendas antigas continuam registradas.');
 }
 async function doVendaDb(){
-  const k=$('#vItem').value,i=item(k),t=sz(k),q=Math.floor(+$('#vQtd').value||0),nome=$('#vNome').value.trim();
+  const k=$('#vItem').value,i=item(k),t=sz(k),q=Math.floor(+$('#vQtd').value||0),nome=$('#vNome').value.trim(),turma=cleanTurma($('#vTurma')?.value),isSoc=!!$('#vSocio')?.checked;
   if(!i)return;if(q<1){$('#vErr').textContent='Quantidade inválida.';return}
   if(!nome){$('#vErr').textContent='Informe o nome do comprador.';return}
-  const {data:o,error}=await sb.rpc('venda_manual',{p_item:i.id,p_tamanho:t,p_qtd:q,p_forma:$('#vForma').value,p_nome:nome,p_whatsapp:$('#vWa').value});
+  const baseArgs={p_item:i.id,p_tamanho:t,p_qtd:q,p_forma:$('#vForma').value,p_nome:nome,p_whatsapp:$('#vWa').value};
+  let {data:o,error}=await sb.rpc('venda_manual',{...baseArgs,p_turma:turma||null,p_is_socio:isSoc});
+  if(error&&isMissingRpc(error))({data:o,error}=await sb.rpc('venda_manual',baseArgs));
   if(error){$('#vErr').textContent=dbErr(error);return}
   await Promise.all([dbItens(),dbConta()]).catch(()=>{});renderAdm();renderShop();
   $('#vRes').innerHTML=`<div class="result r-ok"><h2>Venda registrada</h2><p>${esc(o.id)} · ${q}× ${esc(nomeVar(k))} · ${brl(o.total)} (${esc(o.forma)})</p></div>`;
@@ -1724,6 +1740,7 @@ function renderAuth(){
     <form id="fCode"><label for="aCode">Código do e-mail</label><input id="aCode" class="codebox" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Entrar</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBack">Usar outro e-mail</button>`;
   if(st==='profile')h=`<h2>Complete seu cadastro</h2><p class="note">É rapidinho e só na primeira vez.</p>
     <form id="fProfile"><label for="pNome">Nome completo (vai no ingresso)</label><input id="pNome" autocomplete="name" value="${esc(auth.nome||'')}">
+    <label for="pTurma">Turma (ex.: Turma 54)</label><input id="pTurma" maxlength="40" placeholder="Ex.: Turma 54">
     <label for="pWa">WhatsApp com DDD (opcional)</label><input id="pWa" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999">
     <label class="chk"><input type="checkbox" id="pWaOk">Quero receber o aviso de compra no WhatsApp</label>
     <label class="chk"><input type="checkbox" id="pLgpd">Li e aceito que a Atlética use meu nome, e-mail e WhatsApp só para meus pedidos, ingressos e plano sócio (LGPD), e concordo com os <a href="termos.html" target="_blank">Termos de Uso</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label>
@@ -1733,7 +1750,7 @@ function renderAuth(){
 }
 function finishLogin(email,nome){
   email=email.trim().toLowerCase();let c=S.customers.find(x=>x.email===email);
-  if(!c&&staffOf(email)){c={id:'C-'+rid(8),email,nome:staffOf(email).nome,whats:'',waOk:false,criado:Date.now()};S.customers.push(c)}
+  if(!c&&staffOf(email)){c={id:'C-'+rid(8),email,nome:staffOf(email).nome,turma:'',whats:'',waOk:false,criado:Date.now()};S.customers.push(c)}
   if(!c){auth={step:'profile',email,nome};return renderAuth()}
   S.me=c.id;save();loggedIn();
 }
@@ -1744,11 +1761,11 @@ function authSubmit(id){
   if(id==='fEmail'){const e=$('#aEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return err('Digite um e-mail válido.');auth={step:'code',email:e,code:String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)};renderAuth();$('#aCode').focus()}
   if(id==='fCode'){if($('#aCode').value.replace(/\D/g,'')!==auth.code)return err('Código errado. Confira no e-mail.');finishLogin(auth.email)}
   if(id==='fGoogle'){const e=$('#gEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return err('Digite um e-mail válido.');finishLogin(e,$('#gNome').value.trim())}
-  if(id==='fProfile'){const nome=$('#pNome').value.trim(),wa=$('#pWa').value.replace(/\D/g,'');
+  if(id==='fProfile'){const nome=$('#pNome').value.trim(),turma=cleanTurma($('#pTurma')?.value),wa=$('#pWa').value.replace(/\D/g,'');
     if(nome.split(/\s+/).length<2)return err('Escreva nome e sobrenome.');
     if(wa&&(wa.length<10||wa.length>11))return err('WhatsApp precisa ter DDD + número, ou deixe em branco.');
     if(!$('#pLgpd').checked)return err('Para criar a conta, aceite o uso dos dados.');
-    const c={id:'C-'+rid(8),email:auth.email,nome,whats:wa,waOk:!!wa&&$('#pWaOk').checked,criado:Date.now()};S.customers.push(c);S.me=c.id;save();loggedIn()}
+    const c={id:'C-'+rid(8),email:auth.email,nome,turma,whats:wa,waOk:!!wa&&$('#pWaOk').checked,criado:Date.now()};S.customers.push(c);S.me=c.id;save();loggedIn()}
 }
 
 /* plantão semanal de retirada de produtos + confetes */
@@ -1866,6 +1883,7 @@ function renderConta(){
    </div>
    <h2 class="h3">Meus pedidos</h2><div class="panel">${ords.length?ords.map(o=>`<div class="ord"><div><b>${esc(o.id)}</b> · ${new Date(o.criado).toLocaleDateString('pt-BR')}<br><span class="note">${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join(', ')}${o.brinde?' + Brinde: '+esc(o.brinde):''}</span></div><div><b>${brl(o.total)}</b> <span class="st ${badge[o.status]}">${o.status}</span> ${o.status==='aguardando'?`<button class="mini b-lime" data-pay="${esc(o.id)}">Pagar</button>`:''}</div></div>`).join(''):'<p style="margin:0">Nenhum pedido ainda.</p>'}</div>
    <h2 class="h3">Meus dados</h2><form class="panel" id="fDados"><label for="dNome">Nome completo</label><input id="dNome" value="${esc(c.nome)}">
+   <label for="dTurma">Turma</label><input id="dTurma" maxlength="40" value="${esc(c.turma||'')}" placeholder="Ex.: Turma 54">
    <label for="dWa">WhatsApp com DDD (opcional)</label><input id="dWa" inputmode="tel" value="${esc(maskWa(c.whats||''))}">
    <label class="chk"><input type="checkbox" id="dWaOk" ${c.waOk?'checked':''}>Quero receber o aviso de compra no WhatsApp</label><p class="err" id="dErr"></p>
    <div class="row" style="margin-top:12px"><button class="b-royal">Salvar</button><button type="button" class="b-ghost" id="custOut">Sair</button><button type="button" class="b-ghost" style="color:var(--bad)" id="custDel">Excluir minha conta</button></div>
@@ -2187,6 +2205,7 @@ function renderCart(){
   (wonGift?`<div class="gift-line"><div class="gift-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></div><div><div class="nm">${esc(REWARD_GIFT)}</div><div class="sm">Brinde automático · meta de ${brl(REWARD_GOAL)} atingida</div></div><span class="gift-free">Grátis</span></div>`:'')+
   (!soc&&economia>0?`<div class="soc-save"><div><b>Economize ${brl(economia)} como Sócio</b><span>O desconto entra na hora neste pedido.</span></div><button type="button" class="mini b-gold" id="goSocioCart">Ver planos</button></div>`:'')+
   (me()?`<form id="fCheck" novalidate><div class="panel" style="margin:14px 0 0;padding:12px">Comprando como <b>${esc(me().nome)}</b><br><span class="note">${esc(me().email)}</span></div>
+   <label for="cTurma" style="margin-top:10px">Turma (para conferência na retirada)</label><input id="cTurma" maxlength="40" value="${esc(me().turma||'')}" placeholder="Ex.: Turma 54">
    <label class="chk"><input type="checkbox" id="cWaOk" ${me().whats&&me().waOk?'checked':''} ${me().whats?'':'disabled'}>${me().whats?`Avisar também no WhatsApp ${esc(maskWa(me().whats))}`:'Sem WhatsApp cadastrado: o aviso fica só na sua conta'}</label>
    <p class="note">Seus ingressos, passe de retirada e carteirinha ficam em Minha conta assim que o Pix for confirmado.</p><p class="err" id="cErr"></p></form>`:`<div class="panel" style="margin-top:14px;padding:12px"><b>Entre para finalizar.</b><p class="note" style="margin:4px 0 0">A compra fica ligada à sua conta, e é lá que aparecem seus ingressos, retiradas e carteirinha de sócio.</p></div>`);
   $('#dFoot').innerHTML=(soc&&economia>0?`<div class="tot-save"><span>Desconto Sócio Croco</span><span>− ${brl(economia)}</span></div>`:'')+`<div class="tot"><span>Total</span><span>${brl(total)}</span></div>`+(me()?`<button class="b-lime" style="width:100%" form="fCheck" type="submit">Gerar Pix</button><p class="pass-sim" style="text-align:center;margin-top:8px">${sb?'O login é real. Pix e WhatsApp ainda são simulados: nada é cobrado.':'Versão de teste: login, Pix e WhatsApp são simulados.'}</p>`:`<button class="b-gold" style="width:100%" id="loginCart">Entrar ou criar conta</button>`);
@@ -2198,13 +2217,17 @@ function checkout(e){
   if(expireCart())return;
   const c=me();if(!c)return openAuth('cart');
   if(sb)return checkoutDb();
-  const nome=c.nome,wa=$('#cWaOk')?.checked?c.whats:'';
+  const nome=c.nome,turma=cleanTurma($('#cTurma')?.value||c.turma||''),wa=$('#cWaOk')?.checked?c.whats:'';
+  if(turma)c.turma=turma;
   expire();
   // reserva "atômica": confere tudo antes de gravar
   for(const id in cart){const i=item(id);if(cart[id]>avail(i,sz(id))){$('#cErr').textContent=`${nomeVar(id)}: só restam ${avail(i,sz(id))}. Ajuste o carrinho.`;renderShop();return}}
   const expira=(cartExp&&cartExp>Date.now())?cartExp:Date.now()+RES_MS;
-  const o={id:'P-'+rid(5),customerId:c.id,email:c.email,nome,whats:wa,itens:Object.keys(cart).map(id=>({id,qtd:cart[id],preco:unitPrice(item(id)),nome:nomeVar(id)})),criado:Date.now(),expira,status:'aguardando',origem:'site',forma:'Pix'};
-  o.total=o.itens.reduce((a,x)=>a+x.qtd*x.preco,0);
+  const soc=isSocio();
+  const itens=Object.keys(cart).map(id=>{const it=item(id);return {id,qtd:cart[id],preco:unitPrice(it),precoOriginal:it.preco,nome:nomeVar(id)}});
+  const valorOriginal=itens.reduce((a,x)=>a+x.qtd*x.precoOriginal,0);
+  const total=itens.reduce((a,x)=>a+x.qtd*x.preco,0);
+  const o={id:'P-'+rid(5),customerId:c.id,email:c.email,nome,turma,whats:wa,isSocio:soc,valorOriginal,descontoSocio:Math.max(0,valorOriginal-total),itens,total,criado:Date.now(),expira,status:'aguardando',origem:'site',forma:'Pix'};
   if(o.total>=REWARD_GOAL)o.brinde=REWARD_GIFT;
   o.pix='00020126580014BR.GOV.BCB.PIX0136exemplo-atletica-univaco5204000053039865405'+o.total.toFixed(2)+'5802BR5925ATLETICA MEDICINA UNIVACO6008IPATINGA62090505'+o.id.replace('-','')+'6304'+rid(4);
   S.orders.unshift(o);save();
@@ -2450,16 +2473,18 @@ function tVenda(){
   const opts=S.items.flatMap(i=>i.tamanhos?Object.keys(i.tamanhos).map(t=>[i.id+':'+t,i,t]):[[i.id,i,'']]).filter(([k,i,t])=>avail(i,t)>0).map(([k,i,t])=>`<option value="${esc(k)}">${esc(nomeVar(k))} · ${brl(i.preco)}${i.estoque!=null?` · ${avail(i,t)} disp.`:''}</option>`).join('');
   $('#tabBody').innerHTML=`<form class="panel" id="fVenda"><h3 style="font-size:24px">Registrar venda presencial ou por WhatsApp</h3>
    <div class="row"><div><label for="vItem">Item</label><select id="vItem">${opts}</select></div><div style="flex:0 1 110px"><label for="vQtd">Qtd.</label><input id="vQtd" type="number" min="1" value="1"></div><div><label for="vForma">Forma de pagamento</label><select id="vForma">${FORMAS.map(f=>`<option>${f}</option>`).join('')}</select></div></div>
-   <div class="row"><div><label for="vNome">Nome do comprador</label><input id="vNome"></div><div><label for="vWa">WhatsApp (opcional)</label><input id="vWa" inputmode="tel"></div></div>
+   <div class="row"><div><label for="vNome">Nome do comprador</label><input id="vNome"></div><div style="flex:0 1 160px"><label for="vTurma">Turma (opcional)</label><input id="vTurma" maxlength="40" placeholder="Ex.: Turma 54"></div><div><label for="vWa">WhatsApp (opcional)</label><input id="vWa" inputmode="tel"></div></div>
+   <label class="chk" style="margin:10px 0 8px"><input type="checkbox" id="vSocio">Aplicar preço de Sócio Croco (quando houver desconto)</label>
    <p class="err" id="vErr"></p><button class="b-lime">Registrar venda</button>
    <p class="note">Desconta o estoque na hora, lança a entrada no financeiro e, se for ingresso, gera o QR.</p></form><div id="vRes"></div>`;
 }
 function doVenda(e){
-  e.preventDefault();if(sb)return doVendaDb();const k=$('#vItem').value,i=item(k),t=sz(k),q=Math.floor(+$('#vQtd').value||0),nome=$('#vNome').value.trim();
+  e.preventDefault();if(sb)return doVendaDb();const k=$('#vItem').value,i=item(k),t=sz(k),q=Math.floor(+$('#vQtd').value||0),nome=$('#vNome').value.trim(),turma=cleanTurma($('#vTurma')?.value),isSoc=!!$('#vSocio')?.checked;
   if(!i)return;if(q<1){$('#vErr').textContent='Quantidade inválida.';return}
   if(q>avail(i,t)){$('#vErr').textContent=`Só ${avail(i,t)} disponíve${avail(i,t)===1?'l':'is'}.`;return}
   if(!nome){$('#vErr').textContent='Informe o nome do comprador.';return}
-  const o={id:'M-'+rid(5),nome,whats:$('#vWa').value.replace(/\D/g,''),itens:[{id:k,qtd:q,preco:i.preco,nome:nomeVar(k)}],total:q*i.preco,criado:Date.now(),status:'aguardando',origem:'manual',forma:$('#vForma').value,por:S.user.email};
+  const pAplic=isSoc&&hasSocioPrice(i)?i.precoSocio:i.preco,orig=q*i.preco,tot=q*pAplic;
+  const o={id:'M-'+rid(5),nome,turma,whats:$('#vWa').value.replace(/\D/g,''),isSocio:isSoc,valorOriginal:orig,descontoSocio:Math.max(0,orig-tot),itens:[{id:k,qtd:q,preco:pAplic,precoOriginal:i.preco,nome:nomeVar(k)}],total:tot,criado:Date.now(),status:'aguardando',origem:'manual',forma:$('#vForma').value,por:S.user.email};
   S.orders.unshift(o);confirmPay(o,o.forma);renderAdm();
   $('#vRes').innerHTML=`<div class="result r-ok"><h2>Venda registrada</h2><p>${esc(o.id)} · ${q}× ${esc(nomeVar(k))} · ${brl(o.total)} (${esc(o.forma)})</p></div>`;renderShop();
 }
@@ -2580,7 +2605,7 @@ function calcRelatorioProdutos(){
     if(rep.pay==='cancelado')return st==='expirado'||st==='cancelado';
     return true;
   };
-  const grupos=new Map(),detalhes=[],pedidosSet=new Set();
+  const grupos=new Map(),pedidos=[],detalhes=[];
   let totalUnid=0,totalVal=0;
   for(const o of allOrders){
     if(!matchPay(o.status))continue;
@@ -2593,13 +2618,15 @@ function calcRelatorioProdutos(){
     const pk=pkByOrder.get(o.id);
     const retState=o.status!=='pago'?'na':(pk?.status==='retirado'?'retirado':'pendente');
     if(rep.ret!=='todos'&&retState!==rep.ret)continue;
-    pedidosSet.add(o.id);
+    const ordItens=[];
+    let ordQtd=0,ordVal=0;
     for(const x of prodItens){
       const it=item(x.id),tam=sz(x.id),baseId=String(x.id||'').split(':')[0];
       const prodNome=it?it.nome:String(x.nome||baseId).replace(/\s*·\s*Tam\.\s*[^·]+$/i,'').trim();
       const varLbl=tam||'Único';
       const qtd=Number(x.qtd)||0,unitVal=Number(x.preco ?? it?.preco ?? 0),sub=qtd*unitVal;
       totalUnid+=qtd;totalVal+=sub;
+      ordQtd+=qtd;ordVal+=sub;
       const key=baseId+'|'+tam;
       let g=grupos.get(key);
       if(!g){
@@ -2612,12 +2639,15 @@ function calcRelatorioProdutos(){
         grupos.set(key,g);
       }
       g.qtd+=qtd;g.valor+=sub;
-      detalhes.push({ts,pedido:o.id,comprador:o.nome||'—',produto:prodNome,tam:varLbl,qtd,valor:sub,status:o.status,retState,origem:o.origem});
+      ordItens.push({produto:prodNome,tam:varLbl,qtd,unitVal,valor:sub});
+      detalhes.push({ts,pedido:o.id,comprador:o.nome||'—',produto:prodNome,tam:varLbl,qtd,unitVal,valor:sub,status:o.status,retState,retCode:pk?.code||'',origem:o.origem,forma:o.forma||''});
     }
+    pedidos.push({ts,pedido:o.id,comprador:o.nome||'—',origem:o.origem==='site'?'Site':'Manual'+(o.forma?' · '+o.forma:''),itens:ordItens,qtd:ordQtd,valor:ordVal,status:o.status,retState,retCode:pk?.code||''});
   }
   const rows=[...grupos.values()].sort((a,b)=>b.qtd-a.qtd||b.valor-a.valor||a.nome.localeCompare(b.nome,'pt-BR')||a.tam.localeCompare(b.tam,'pt-BR'));
-  detalhes.sort((a,b)=>(b.ts||0)-(a.ts||0));
-  return {rows,detalhes,totalUnid,totalVal,totalPedidos:pedidosSet.size,top:rows[0]||null};
+  pedidos.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  detalhes.sort((a,b)=>(b.ts||0)-(a.ts||0)||a.pedido.localeCompare(b.pedido,'pt-BR'));
+  return {rows,pedidos,detalhes,totalUnid,totalVal,totalPedidos:pedidos.length,top:rows[0]||null};
 }
 function tRelatorio(){
   const R=calcRelatorioProdutos(),vazio=!R.rows.length;
@@ -2630,21 +2660,21 @@ function tRelatorio(){
   const topTxt=R.top?(R.top.nome+(R.top.tam!=='Único'?` (${R.top.tam})`:'')):'—';
   const topSub=R.top?`${R.top.qtd} ${R.top.qtd===1?'unidade':'unidades'} · ${brl(R.top.valor)}`:'Sem vendas no período';
   const emitidoAgora=fmtDateTimeBR(Date.now());
+  const tblConsolidado=`<div class="panel scroll${rep.view==='resumo'?'':' rep-print-only'}"><h3 style="font-size:22px;margin-bottom:10px">Vendas consolidadas por produto e variação</h3>
+    <table class="stack rep-table">
+      <thead><tr><th>Produto</th><th>Tamanho / Variação</th><th class="n">Qtd. vendida</th><th class="n">Valor arrecadado</th><th class="n">Estoque atual</th></tr></thead>
+      <tbody>${R.rows.map(r=>`<tr><td><b>${esc(r.nome)}</b></td><td>${esc(r.tam)}</td><td class="n">${r.qtd}</td><td class="n">${brl(r.valor)}</td><td class="n">${estHtml(r.estoque)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><th colspan="2">Total Geral</th><td class="n" data-l="Qtd. vendida">${R.totalUnid}</td><td class="n" data-l="Valor arrecadado">${brl(R.totalVal)}</td><td class="n" data-l="Estoque atual">—</td></tr></tfoot>
+    </table></div>`;
+  const tblPedidos=`<div class="panel scroll${rep.view==='detalhe'?'':' rep-print-only'}"><h3 style="font-size:22px;margin-bottom:10px">Pedidos de produtos no período (agrupado por pedido)</h3>
+    <table class="stack rep-table">
+      <thead><tr><th>Pedido / Data</th><th>Comprador</th><th>Produtos do pedido</th><th class="n">Qtd.</th><th class="n">Total</th><th>Status</th></tr></thead>
+      <tbody>${R.pedidos.map(p=>`<tr><td><b>${esc(p.pedido)}</b><br><span class="note">${esc(fmtDateTimeBR(p.ts))}</span></td><td>${esc(p.comprador)}<br><span class="note">${esc(p.origem)}</span></td><td><ul class="rep-ord-items">${p.itens.map(it=>`<li><span>${it.qtd}× ${esc(it.produto)}${it.tam!=='Único'?` (${esc(it.tam)})`:''}</span><small>${brl(it.valor)}</small></li>`).join('')}</ul></td><td class="n">${p.qtd}</td><td class="n"><b>${brl(p.valor)}</b></td><td><span class="rep-st-pair"><span class="st ${stPayCls[p.status]||'st-wait'}">${esc(stPayLbl[p.status]||p.status)}</span>${p.retState!=='na'?`<span class="st ${stRetCls[p.retState]}">${esc(stRetLbl[p.retState])}</span>`:''}</span>${p.retCode?`<br><span class="note">${esc(p.retCode)}</span>`:''}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><th colspan="3">Total Geral (${R.pedidos.length} ${R.pedidos.length===1?'pedido':'pedidos'})</th><td class="n" data-l="Qtd.">${R.totalUnid}</td><td class="n" data-l="Total">${brl(R.totalVal)}</td><td data-l="Status">—</td></tr></tfoot>
+    </table></div>`;
   const corpoTabela=vazio
     ?`<div class="panel empty" style="max-width:none"><b>Nenhuma venda de produto encontrada neste período</b><p class="note">Ajuste as datas ou os filtros de pagamento e retirada acima para consultar outro intervalo.</p></div>`
-    :(rep.view==='resumo'
-      ?`<div class="panel scroll"><h3 style="font-size:22px;margin-bottom:10px">Vendas consolidadas por produto e variação</h3>
-        <table class="stack rep-table">
-          <thead><tr><th>Produto</th><th>Tamanho / Variação</th><th class="n">Qtd. vendida</th><th class="n">Valor arrecadado</th><th class="n">Estoque atual</th></tr></thead>
-          <tbody>${R.rows.map(r=>`<tr><td><b>${esc(r.nome)}</b></td><td>${esc(r.tam)}</td><td class="n">${r.qtd}</td><td class="n">${brl(r.valor)}</td><td class="n">${estHtml(r.estoque)}</td></tr>`).join('')}</tbody>
-          <tfoot><tr><th colspan="2">Total Geral</th><td class="n" data-l="Qtd. vendida">${R.totalUnid}</td><td class="n" data-l="Valor arrecadado">${brl(R.totalVal)}</td><td class="n" data-l="Estoque atual">—</td></tr></tfoot>
-        </table></div>`
-      :`<div class="panel scroll"><h3 style="font-size:22px;margin-bottom:10px">Lista detalhada de pedidos no período</h3>
-        <table class="stack rep-table">
-          <thead><tr><th>Data / Hora</th><th>Comprador</th><th>Produto</th><th>Tamanho</th><th class="n">Qtd.</th><th class="n">Valor</th><th>Status</th></tr></thead>
-          <tbody>${R.detalhes.map(d=>`<tr><td>${esc(fmtDateTimeBR(d.ts))}<br><span class="note">${esc(d.pedido)}</span></td><td>${esc(d.comprador)}</td><td>${esc(d.produto)}</td><td>${esc(d.tam)}</td><td class="n">${d.qtd}</td><td class="n">${brl(d.valor)}</td><td><span class="rep-st-pair"><span class="st ${stPayCls[d.status]||'st-wait'}">${esc(stPayLbl[d.status]||d.status)}</span>${d.retState!=='na'?`<span class="st ${stRetCls[d.retState]}">${esc(stRetLbl[d.retState])}</span>`:''}</span></td></tr>`).join('')}</tbody>
-          <tfoot><tr><th colspan="4">Total Geral (${R.detalhes.length} ${R.detalhes.length===1?'item':'itens'})</th><td class="n" data-l="Qtd.">${R.totalUnid}</td><td class="n" data-l="Valor">${brl(R.totalVal)}</td><td data-l="Status">—</td></tr></tfoot>
-        </table></div>`);
+    :(tblConsolidado+tblPedidos);
   $('#tabBody').innerHTML=`
     <div class="rep-print-hd" aria-hidden="true">
       <div class="rep-print-top">
@@ -2659,7 +2689,7 @@ function tRelatorio(){
         </div>
       </div>
       <div class="rep-print-filters">
-        <b>Filtros aplicados:</b> Pagamento: ${esc(REP_PAY_LBL[rep.pay]||rep.pay)} · Retirada: ${esc(REP_RET_LBL[rep.ret]||rep.ret)} · Visão: ${rep.view==='resumo'?'Consolidado por produto':'Lista detalhada de pedidos'}
+        <b>Filtros aplicados:</b> Pagamento: ${esc(REP_PAY_LBL[rep.pay]||rep.pay)} · Retirada: ${esc(REP_RET_LBL[rep.ret]||rep.ret)} · Relatório completo (consolidado + por pedido)
       </div>
     </div>
     <form class="panel rep-controls" id="fRep" novalidate>
@@ -2685,7 +2715,7 @@ function tRelatorio(){
     <div class="rep-bar">
       <div class="rep-views" role="tablist" aria-label="Modo de visualização do relatório">
         <button type="button" role="tab" data-rep-view="resumo" aria-selected="${rep.view==='resumo'}">Consolidado por produto</button>
-        <button type="button" role="tab" data-rep-view="detalhe" aria-selected="${rep.view==='detalhe'}">Lista detalhada (${R.detalhes.length})</button>
+        <button type="button" role="tab" data-rep-view="detalhe" aria-selected="${rep.view==='detalhe'}">Por pedido (${R.pedidos.length})</button>
       </div>
       <div class="rep-acts">
         <button type="button" class="b-lime" id="repCsv" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Exportar Excel / CSV</button>
@@ -2711,8 +2741,8 @@ function exportRelatorioCsv(){
   const R=calcRelatorioProdutos();
   if(!R.rows.length)return toast('Nenhuma venda de produto para exportar neste período.','warn');
   const cell=v=>{
-    let s=String(v??'');
-    if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+    let s=String(v??'').replace(/[\r\n]+/g,' ');
+    if(/^[=+\-@\t]/.test(s))s="'"+s;
     return '"'+s.replace(/"/g,'""')+'"';
   };
   const numBR=v=>Number(v||0).toFixed(2).replace('.',',');
@@ -2721,16 +2751,32 @@ function exportRelatorioCsv(){
   const linhas=[
     [cell('Relatório de Vendas de Produtos — Atlética Medicina Univaço (A.A.A.M.U.)')],
     [cell('Período'),cell(repPeriodoTxt()),cell('Pagamento'),cell(REP_PAY_LBL[rep.pay]||rep.pay),cell('Retirada'),cell(REP_RET_LBL[rep.ret]||rep.ret)],
-    [cell('Emitido em'),cell(fmtDateTimeBR(Date.now())),cell('Unidades vendidas'),R.totalUnid,cell('Faturamento total (R$)'),numBR(R.totalVal)],
+    [cell('Emitido em'),cell(fmtDateTimeBR(Date.now())),cell('Pedidos com produtos'),R.totalPedidos,cell('Unidades vendidas'),R.totalUnid,cell('Faturamento total (R$)'),numBR(R.totalVal)],
     [],
-    [cell('CONSOLIDADO POR PRODUTO E VARIAÇÃO')],
+    [cell('1. CONSOLIDADO POR PRODUTO E VARIAÇÃO')],
     ['Produto','Tamanho / Variação','Quantidade vendida','Valor total arrecadado (R$)','Estoque atual restante'].map(cell),
     ...R.rows.map(r=>[cell(r.nome),cell(r.tam),r.qtd,numBR(r.valor),r.estoque==null?cell('—'):r.estoque]),
     [cell('TOTAL GERAL'),cell(''),R.totalUnid,numBR(R.totalVal),cell('')],
     [],
-    [cell('LISTA DETALHADA DE PEDIDOS')],
-    ['Data / Hora','Pedido','Comprador','Produto','Tamanho / Variação','Quantidade','Valor (R$)','Status pagamento','Status retirada'].map(cell),
-    ...R.detalhes.map(d=>[cell(fmtDateTimeBR(d.ts)),cell(d.pedido),cell(d.comprador),cell(d.produto),cell(d.tam),d.qtd,numBR(d.valor),cell(stPayLbl[d.status]||d.status),cell(stRetLbl[d.retState]||'—')])
+    [cell('2. PEDIDOS DO PERÍODO (AGRUPADO POR PEDIDO)')],
+    ['Pedido','Data / Hora','Comprador','Origem','Itens do pedido','Qtd. total','Valor em produtos (R$)','Status pagamento','Status retirada','Passe retirada'].map(cell),
+    ...R.pedidos.map(p=>[
+      cell(p.pedido),
+      cell(fmtDateTimeBR(p.ts)),
+      cell(p.comprador),
+      cell(p.origem),
+      cell(p.itens.map(it=>`${it.qtd}x ${it.produto}${it.tam!=='Único'?' ('+it.tam+')':''}`).join(' + ')),
+      p.qtd,
+      numBR(p.valor),
+      cell(stPayLbl[p.status]||p.status),
+      cell(stRetLbl[p.retState]||'—'),
+      cell(p.retCode||'—')
+    ]),
+    [cell('TOTAL GERAL'),cell(`${R.pedidos.length} pedidos`),cell(''),cell(''),cell(''),R.totalUnid,numBR(R.totalVal),cell(''),cell(''),cell('')],
+    [],
+    [cell('3. ITENS DETALHADOS POR PEDIDO')],
+    ['Pedido','Data / Hora','Comprador','Produto','Tamanho / Variação','Quantidade','Valor unitário (R$)','Subtotal (R$)','Status pagamento','Status retirada'].map(cell),
+    ...R.detalhes.map(d=>[cell(d.pedido),cell(fmtDateTimeBR(d.ts)),cell(d.comprador),cell(d.produto),cell(d.tam),d.qtd,numBR(d.unitVal),numBR(d.valor),cell(stPayLbl[d.status]||d.status),cell(stRetLbl[d.retState]||'—')])
   ];
   const csvTxt='\uFEFF'+linhas.map(l=>l.join(';')).join('\r\n');
   const slug=(rep.ini&&rep.fim)?`${rep.ini}-a-${rep.fim}`:(rep.ini?`desde-${rep.ini}`:rep.fim?`ate-${rep.fim}`:'todo-periodo');
@@ -2852,7 +2898,7 @@ document.addEventListener('submit',e=>{
   else if(['fEmail','fCode','fGoogle','fProfile','fSenha','fSignup','fForgot','fReset'].includes(id)){e.preventDefault();authSubmit(id)}
   else if(id==='fDados'&&sb){e.preventDefault();salvarDadosDb()}
   else if(id==='fEquipe'&&sb){e.preventDefault();addEquipeDb()}
-  else if(id==='fDados'){e.preventDefault();const c=me(),nome=$('#dNome').value.trim(),wa=$('#dWa').value.replace(/\D/g,'');if(nome.split(/\s+/).length<2)return void($('#dErr').textContent='Escreva nome e sobrenome.');if(wa&&(wa.length<10||wa.length>11))return void($('#dErr').textContent='WhatsApp precisa ter DDD + número, ou deixe em branco.');Object.assign(c,{nome,whats:wa,waOk:!!wa&&$('#dWaOk').checked});save();renderAcctBtn();renderConta();toast('Dados salvos.','ok')}
+  else if(id==='fDados'){e.preventDefault();const c=me(),nome=$('#dNome').value.trim(),turma=cleanTurma($('#dTurma')?.value),wa=$('#dWa').value.replace(/\D/g,'');if(nome.split(/\s+/).length<2)return void($('#dErr').textContent='Escreva nome e sobrenome.');if(wa&&(wa.length<10||wa.length>11))return void($('#dErr').textContent='WhatsApp precisa ter DDD + número, ou deixe em branco.');Object.assign(c,{nome,turma,whats:wa,waOk:!!wa&&$('#dWaOk').checked});save();renderAcctBtn();renderConta();toast('Dados salvos.','ok')}
   else if(id==='fGate'){e.preventDefault();if($('#gCode').value.trim())validate($('#gCode').value)}
   else if(id==='fLogin'){e.preventDefault();const u=USERS.find(x=>x.email===$('#lEmail').value.trim().toLowerCase());if(!u||!$('#lPass').value){$('#lErr').textContent='E-mail ou senha incorretos.';return}S.user=u;save();renderNav();renderAdm()}
   else if(id==='fItem')saveItem(e);
