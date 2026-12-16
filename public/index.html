@@ -507,6 +507,11 @@ footer .lgpd{grid-column:1/-1;font-size:13px;padding-top:16px;border-top:1px sol
 .carteira small{color:var(--mute);display:block}
 @media(max-width:480px){.carteira{grid-template-columns:1fr;justify-items:center;text-align:center}}
 .authbox h2{font-size:30px;margin-bottom:6px}
+.atabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--field,#0f1038);border-radius:12px;padding:4px;margin:4px 0 16px}
+.atabs button{min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--mute);font-weight:700}
+.atabs button[aria-selected=true]{background:var(--gold);color:#0b0c2c}
+.alinks{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}
+.alinks button{background:none;border:0;padding:6px 0;min-height:36px;color:var(--gold);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .gbtn{width:100%;background:#fff;color:#1f1f1f;border:1px solid #dadce0;display:flex;align-items:center;justify-content:center;gap:10px}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin:16px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .codebox{font-family:Anton,Impact,sans-serif;font-size:30px;letter-spacing:.2em;text-align:center}
@@ -1147,12 +1152,48 @@ async function authSubmitDb(id){
       const e=$('#aEmail').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(e))return err('Digite um e-mail válido.');
       const {error}=await sb.auth.signInWithOtp({email:e,options:{shouldCreateUser:true}});
       if(error)return err(dbErr(error));
-      auth={step:'code',email:e};renderAuth();$('#aCode').focus();
+      auth={step:'code',email:e,kind:'login'};renderAuth();$('#aCode').focus();
     }
     if(id==='fCode'){
       const c=$('#aCode').value.replace(/\D/g,'');if(c.length<6)return err('Digite os números do código.');
-      const {error}=await sb.auth.verifyOtp({email:auth.email,token:c,type:'email'});
+      let {error}=await sb.auth.verifyOtp({email:auth.email,token:c,type:'email'});
+      if(error&&auth.kind==='signup')({error}=await sb.auth.verifyOtp({email:auth.email,token:c,type:'signup'}));
       if(error)return err('Código errado ou vencido. Confira no e-mail ou peça outro.');
+      await aposEntrar();
+    }
+    const senhaOk=(a,b)=>a.length<8?'A senha precisa ter pelo menos 8 caracteres.':!/[a-zA-Z]/.test(a)||!/\d/.test(a)?'Use letras e números na senha.':a!==b?'As duas senhas não estão iguais.':'';
+    const mailOk=e=>/^\S+@\S+\.\S+$/.test(e);
+    if(id==='fSenha'){
+      const e=$('#aEmail').value.trim().toLowerCase(),pw=$('#aPass').value;
+      if(!mailOk(e))return err('Digite um e-mail válido.');if(!pw)return err('Digite sua senha.');
+      const {error}=await sb.auth.signInWithPassword({email:e,password:pw});
+      if(error?.code==='email_not_confirmed'){await sb.auth.resend({type:'signup',email:e});auth={step:'code',email:e,kind:'signup'};renderAuth();$('#aCode').focus();return}
+      if(error)return err(/invalid/i.test(error.code||error.message)?'E-mail ou senha incorretos. Se você sempre entrou com código ou Google, toque em "Esqueci a senha" para criar uma.':dbErr(error));
+      await aposEntrar();
+    }
+    if(id==='fSignup'){
+      const e=$('#aEmail').value.trim().toLowerCase(),pw=$('#aPass').value,pw2=$('#aPass2').value;
+      if(!mailOk(e))return err('Digite um e-mail válido.');const m=senhaOk(pw,pw2);if(m)return err(m);
+      const {data,error}=await sb.auth.signUp({email:e,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
+      if(error)return err(error.code==='weak_password'?'Senha fraca: use pelo menos 8 caracteres, com letras e números.':error.code==='user_already_exists'?'Este e-mail já tem conta. Toque em Entrar.':dbErr(error));
+      if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length){auth={step:'start',tab:'entrar',email:e};renderAuth();return err('Este e-mail já tem conta. Entre com a senha, com código ou com Google. Se não lembra a senha, toque em "Esqueci a senha".')}
+      if(data.session)return aposEntrar();
+      auth={step:'code',email:e,kind:'signup'};renderAuth();$('#aCode').focus();
+    }
+    if(id==='fForgot'){
+      const e=$('#aEmail').value.trim().toLowerCase();if(!mailOk(e))return err('Digite um e-mail válido.');
+      const {error}=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});
+      if(error)return err(dbErr(error));
+      auth={step:'resetCode',email:e};renderAuth();$('#aCode').focus();
+    }
+    if(id==='fReset'){
+      const c=$('#aCode').value.replace(/\D/g,''),pw=$('#aPass').value,pw2=$('#aPass2').value;
+      if(c.length<6)return err('Digite os números do código.');const m=senhaOk(pw,pw2);if(m)return err(m);
+      const v=await sb.auth.verifyOtp({email:auth.email,token:c,type:'recovery'});
+      if(v.error)return err('Código errado ou vencido. Volte e peça outro.');
+      const {error}=await sb.auth.updateUser({password:pw});
+      if(error)return err(error.code==='weak_password'?'Senha fraca: use pelo menos 8 caracteres, com letras e números.':error.code==='same_password'?'Essa já é a sua senha. Pode entrar com ela.':dbErr(error));
+      toast('Senha salva. Da próxima vez, entre com e-mail e senha.','ok');
       await aposEntrar();
     }
     if(id==='fProfile'){
@@ -1339,9 +1380,31 @@ const staffOf=email=>USERS.find(u=>u.email===String(email||'').trim().toLowerCas
 function renderNav(){const st=!!S.user;document.querySelectorAll('.staff-only').forEach(a=>a.hidden=!st);document.documentElement.classList.toggle("is-staff",st)}
 function renderAcctBtn(){const c=me();$('#acctBtn').textContent=c?c.nome.split(' ')[0]:'Entrar';const c3n=$('#c3dName');if(c3n)c3n.textContent=c?c.nome:'Seu nome aqui'}
 function openAuth(next){afterLogin=next||null;auth={step:'start'};renderAuth();openModal()}
+const GSVG=`<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2 5.1-4.4 6.7v5.6h7.1C42.6 36.9 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.6c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>`;
+function authDb(st){
+  const G=`<button class="gbtn" id="aGoogle">${GSVG}Continuar com Google</button><div class="or">ou</div>`;
+  const tab=auth.tab||'entrar';
+  if(st==='start')return `<h2>${tab==='criar'?'Crie sua conta':'Entre na sua conta'}</h2><p class="note">Sua conta guarda seus ingressos, sua carteirinha de sócio e seus pedidos.</p>
+    <div class="atabs" role="tablist" aria-label="Entrar ou criar conta"><button type="button" role="tab" aria-selected="${tab==='entrar'}" data-atab="entrar">Entrar</button><button type="button" role="tab" aria-selected="${tab==='criar'}" data-atab="criar">Criar conta</button></div>${G}`+
+    (tab==='entrar'?`<form id="fSenha"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com" value="${esc(auth.email||'')}">
+    <label for="aPass">Senha</label><input id="aPass" type="password" autocomplete="current-password"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Entrar</button></form>
+    <div class="alinks"><button type="button" id="aForgot">Esqueci a senha</button><button type="button" id="aCodeLogin">Entrar com código no e-mail</button></div>`
+    :`<form id="fSignup"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com" value="${esc(auth.email||'')}">
+    <label for="aPass">Crie uma senha</label><input id="aPass" type="password" autocomplete="new-password" aria-describedby="aPassH"><p class="note" id="aPassH" style="margin:4px 0 0">Pelo menos 8 caracteres, com letras e números.</p>
+    <label for="aPass2">Repita a senha</label><input id="aPass2" type="password" autocomplete="new-password"><p class="err" id="aErr"></p><button class="b-lime" style="width:100%">Criar conta</button></form>
+    <p class="note">Vamos mandar um código para o seu e-mail para confirmar que ele é seu.</p>`);
+  if(st==='codeLogin')return `<h2>Entrar com código</h2><p class="note">Sem senha: você recebe um código no e-mail.</p>
+    <form id="fEmail"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com" value="${esc(auth.email||'')}"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Receber código por e-mail</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBackStart">Voltar</button>`;
+  if(st==='forgot')return `<h2>Esqueci a senha</h2><p class="note">Vamos mandar um código para você criar uma senha nova. Serve também para quem sempre entrou com código ou Google e quer ter uma senha.</p>
+    <form id="fForgot"><label for="aEmail">E-mail da sua conta</label><input id="aEmail" type="email" autocomplete="email" value="${esc(auth.email||'')}"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Enviar código</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBackStart">Voltar</button>`;
+  if(st==='resetCode')return `<h2>Crie a senha nova</h2><p>Enviamos um código para <b>${esc(auth.email)}</b>. Pode levar um minuto; olhe também o spam.</p>
+    <form id="fReset"><label for="aCode">Código do e-mail</label><input id="aCode" class="codebox" inputmode="numeric" maxlength="8" autocomplete="one-time-code">
+    <label for="aPass">Senha nova</label><input id="aPass" type="password" autocomplete="new-password"><label for="aPass2">Repita a senha nova</label><input id="aPass2" type="password" autocomplete="new-password"><p class="err" id="aErr"></p><button class="b-lime" style="width:100%">Salvar senha e entrar</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBackStart">Voltar</button>`;
+  return '';
+}
 function renderAuth(){
-  const st=auth.step;let h='';
-  if(st==='start')h=`<h2>Entre para comprar</h2><p class="note">Sua conta guarda seus ingressos, sua carteirinha de sócio e seus pedidos.</p>
+  const st=auth.step;let h=sb?authDb(st):'';
+  if(!sb&&st==='start')h=`<h2>Entre para comprar</h2><p class="note">Sua conta guarda seus ingressos, sua carteirinha de sócio e seus pedidos.</p>
     <button class="gbtn" id="aGoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2 5.1-4.4 6.7v5.6h7.1C42.6 36.9 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.6c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>Continuar com Google</button>
     <div class="or">ou</div>
     <form id="fEmail"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Receber código por e-mail</button></form>
@@ -1349,7 +1412,7 @@ function renderAuth(){
   if(st==='google')h=`<h2>Simulação do Google</h2><p class="note">No site real abre a tela do Google para escolher a conta. Aqui, digite o e-mail que o Google devolveria.</p>
     <form id="fGoogle"><label for="gEmail">E-mail do Google</label><input id="gEmail" type="email" value="maria.souza@gmail.com"><label for="gNome">Nome no Google</label><input id="gNome" value="Maria Souza"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Continuar</button></form>`;
   if(st==='code')h=`<h2>Digite o código</h2><p>Enviamos um código para <b>${esc(auth.email)}</b>. Pode levar um minuto; olhe também o spam.</p><div class="sim"${sb?' hidden':''}><b>Só no protótipo:</b> o código é <b>${auth.code}</b>. No site real ele chega no seu e-mail.</div>
-    <form id="fCode"><label for="aCode">Código de 6 números</label><input id="aCode" class="codebox" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Entrar</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBack">Usar outro e-mail</button>`;
+    <form id="fCode"><label for="aCode">Código do e-mail</label><input id="aCode" class="codebox" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Entrar</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBack">Usar outro e-mail</button>`;
   if(st==='profile')h=`<h2>Complete seu cadastro</h2><p class="note">É rapidinho e só na primeira vez.</p>
     <form id="fProfile"><label for="pNome">Nome completo (vai no ingresso)</label><input id="pNome" autocomplete="name" value="${esc(auth.nome||'')}">
     <label for="pWa">WhatsApp com DDD (opcional)</label><input id="pWa" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999">
@@ -2183,8 +2246,12 @@ document.addEventListener('click',e=>{
   else if(b.id==='loginBtn'){haptic(10);openAuth()}
   else if(b.id==='loginCart'){haptic(10);openAuth('cart')}
   else if(b.id==='aGoogle'&&sb){googleDb()}
+  else if(d.atab&&sb){const em=$('#aEmail')?.value;auth={step:'start',tab:d.atab,email:em};renderAuth();$('#aEmail')?.focus()}
+  else if(b.id==='aForgot'){auth={step:'forgot',email:$('#aEmail')?.value||''};renderAuth();$('#aEmail')?.focus()}
+  else if(b.id==='aCodeLogin'){auth={step:'codeLogin',email:$('#aEmail')?.value||''};renderAuth();$('#aEmail')?.focus()}
+  else if(b.id==='aBackStart'){auth={step:'start',tab:'entrar',email:auth.email};renderAuth()}
   else if(b.id==='aGoogle'){haptic(10);auth={step:'google'};renderAuth()}
-  else if(b.id==='aBack'){haptic(10);auth={step:'start'};renderAuth()}
+  else if(b.id==='aBack'){haptic(10);auth={step:sb?(auth.kind==='signup'?'start':'codeLogin'):'start',tab:auth.kind==='signup'?'criar':'entrar',email:auth.email};renderAuth()}
   else if(b.id==='custOut'&&sb){sairDb()}
   else if(b.id==='custOut'){haptic(10);S.me=null;S.user=null;save();renderNav();renderAcctBtn();renderConta();toast('Você saiu da conta.')}
   else if(b.id==='custDel'&&sb){haptic(10);if(b.dataset.sure)excluirDb();else{b.dataset.sure=1;b.textContent='Toque de novo para confirmar'}}
@@ -2213,7 +2280,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
   const id=e.target.id;
   if(id==='fCheck')checkout(e);
-  else if(['fEmail','fCode','fGoogle','fProfile'].includes(id)){e.preventDefault();authSubmit(id)}
+  else if(['fEmail','fCode','fGoogle','fProfile','fSenha','fSignup','fForgot','fReset'].includes(id)){e.preventDefault();authSubmit(id)}
   else if(id==='fDados'&&sb){e.preventDefault();salvarDadosDb()}
   else if(id==='fEquipe'&&sb){e.preventDefault();addEquipeDb()}
   else if(id==='fDados'){e.preventDefault();const c=me(),nome=$('#dNome').value.trim(),wa=$('#dWa').value.replace(/\D/g,'');if(nome.split(/\s+/).length<2)return void($('#dErr').textContent='Escreva nome e sobrenome.');if(wa&&(wa.length<10||wa.length>11))return void($('#dErr').textContent='WhatsApp precisa ter DDD + número, ou deixe em branco.');Object.assign(c,{nome,whats:wa,waOk:!!wa&&$('#dWaOk').checked});save();renderAcctBtn();renderConta();toast('Dados salvos.','ok')}
@@ -2249,7 +2316,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 addEventListener('hashchange',route);
-if(sb){$('#protoTxt').textContent='O login é real; o Pix e o WhatsApp ainda são simulados (nada é cobrado).';iniciarDb();setInterval(()=>{if(!document.hidden&&curPage==='loja'&&!$('#modal').classList.contains('on'))dbItens().then(renderShop,()=>{})},60000)}
+if(sb){$('#protoTxt').textContent='o login é real; o Pix e o WhatsApp ainda são simulados (nada é cobrado).';iniciarDb();setInterval(()=>{if(!document.hidden&&curPage==='loja'&&!$('#modal').classList.contains('on'))dbItens().then(renderShop,()=>{})},60000)}
 /* destaca no menu a seção da loja que está na tela */
 
 /* menu suspenso da Loja */
