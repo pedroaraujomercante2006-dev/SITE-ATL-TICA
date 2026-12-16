@@ -27,7 +27,8 @@ produtos, estoque, pedidos, ingressos, sócios e o financeiro.
 | `supabase/migrations/*_turma_e_historico_socio.sql` | Campo Turma no perfil/pedido e registro histórico de preço de Sócio Croco e valor original no pedido |
 | `supabase/migrations/*_turma_padronizada.sql` | Validação da lista padronizada de Turmas (1º ao 12º período e Externo) no perfil e nas funções de pedido |
 | `supabase/migrations/*_plantao_e_desfazer_entrega.sql` | Fila de entregas do plantão (confirmar e desfazer entrega) e configuração pública da data/horário/local do próximo plantão |
-| `supabase/email-codigo-login.html` | Modelo do e-mail com o código (Magic Link e Confirm signup) |
+| `supabase/migrations/*_colecoes_e_encomenda.sql` | Divisão de produtos em Coleções (Sob Encomenda, quantidade ilimitada) e Estoque (Pronta Entrega) com 3 itens exemplo da Coleção 2027 |
+| `public/email-codigo-login.html` | Modelo do e-mail com o código (Magic Link e Confirm signup) |
 | `public/vendor/supabase.js` | Biblioteca oficial supabase-js 2.120.1 (licença MIT) |
 
 Depois que o Supabase está ligado, **produtos, preços e estoque se editam pelo site**, em
