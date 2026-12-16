@@ -18,6 +18,11 @@
    - "desenho" (tipo do item, aparece quando não há foto): card, ticket, shirt, sweater,
      pants, shorts, mug, band, pin, kit.
    - "custo" só aparece para a diretoria (para calcular o lucro).
+   - Roupas: use "tamanhos" no lugar de "estoque", com a quantidade de
+     cada tamanho, por exemplo  tamanhos: { P: 5, M: 8, G: 8, GG: 4 }
+     O estoque total é a soma. Tamanho com 0 aparece riscado na loja.
+   - Ingressos: "data" no formato "AAAA-MM-DD" (ex.: "2027-03-13"),
+     "hora" e "local" aparecem no canhoto. Lote com estoque 0 sai da loja.
 
    Depois de salvar, o site atualiza sozinho em 1 ou 2 minutos.
    ===================================================================== */
@@ -54,19 +59,21 @@ window.DADOS = {
   // Para abrir um lote novo, copie um bloco { ... }, mude o id e o nome.
   // ------------------------------------------------------------------
   ingressos: [
-    { id: "ing-calourada", nome: "Calourada 2027/1 · 1º lote", descricao: "Data e local a confirmar pela diretoria.", preco: 40, custo: 12, estoque: 4,   foto: null, desenho: "ticket" },
-    { id: "ing-croco",     nome: "Croco Pass · Copa Crocodilo", descricao: "Torcida dos jogos e o pós da Copa.",     preco: 20, custo: 5,  estoque: 120, foto: null, desenho: "ticket" },
-    { id: "ing-pre",       nome: "Calourada 2027/1 · pré-venda", descricao: "Lote promocional encerrado.",           preco: 30, custo: 12, estoque: 0,   foto: null, desenho: "ticket" },
+    // EXEMPLO: datas, horários e locais abaixo são inventados até a diretoria confirmar
+    { id: "ing-calourada", nome: "Calourada 2027/1 · 1º lote", descricao: "Festa de boas-vindas aos calouros.", data: "2027-03-13", hora: "22h", local: "Local a confirmar", preco: 40, custo: 12, estoque: 4,   foto: null, desenho: "ticket" },
+    { id: "ing-croco",     nome: "Croco Pass · Copa Crocodilo", descricao: "Torcida dos jogos e o pós da Copa.",  data: "2027-09-25", hora: "9h",  local: "Oasis Sand Sports", preco: 20, custo: 5,  estoque: 120, foto: null, desenho: "ticket" },
+    { id: "ing-pre",       nome: "Calourada 2027/1 · pré-venda", descricao: "Lote promocional encerrado.",        data: "2027-03-13", hora: "22h", local: "Local a confirmar", preco: 30, custo: 12, estoque: 0,   foto: null, desenho: "ticket" },
   ],
 
   // ------------------------------------------------------------------
   // PRODUTOS DA LOJA
   // ------------------------------------------------------------------
   produtos: [
-    { id: "p-camisa",  nome: "Camisa oficial 2027",       descricao: "Dry fit azul-marinho com o Croco.",            preco: 90,  custo: 42, estoque: 25, foto: null, desenho: "shirt" },
-    { id: "p-sueter",  nome: "Suéter quarter zip",        descricao: "Azul-marinho, bordado da atlética.",           preco: 160, custo: 88, estoque: 12, foto: null, desenho: "sweater" },
-    { id: "p-calca",   nome: "Calça de moletom unissex",  descricao: "Moletom flanelado com bolsos.",                preco: 155, custo: 80, estoque: 0,  foto: null, desenho: "pants" },
-    { id: "p-bermuda", nome: "Bermuda de moletom",        descricao: "Masculina, com bolso.",                        preco: 85,  custo: 44, estoque: 1,  foto: null, desenho: "shorts" },
+    // EXEMPLO: quantidades por tamanho inventadas até a diretoria mandar as reais
+    { id: "p-camisa",  nome: "Camisa oficial 2027",       descricao: "Dry fit azul-marinho com o Croco.",            preco: 90,  custo: 42, tamanhos: { P: 5, M: 8, G: 8, GG: 4 }, foto: null, desenho: "shirt" },
+    { id: "p-sueter",  nome: "Suéter quarter zip",        descricao: "Azul-marinho, bordado da atlética.",           preco: 160, custo: 88, tamanhos: { P: 2, M: 4, G: 4, GG: 2 }, foto: null, desenho: "sweater" },
+    { id: "p-calca",   nome: "Calça de moletom unissex",  descricao: "Moletom flanelado com bolsos.",                preco: 155, custo: 80, tamanhos: { P: 0, M: 0, G: 0, GG: 0 }, foto: null, desenho: "pants" },
+    { id: "p-bermuda", nome: "Bermuda de moletom",        descricao: "Masculina, com bolso.",                        preco: 85,  custo: 44, tamanhos: { P: 0, M: 1, G: 0, GG: 0 }, foto: null, desenho: "shorts" },
     { id: "p-caneca",  nome: "Caneca do Croco",           descricao: "Porcelana 325 ml.",                            preco: 45,  custo: 18, estoque: 5,  foto: "/assets/aistudio/DSC_1553_46876a77.jpg", desenho: "mug" },
     { id: "p-faixa",   nome: "Faixa de cabelo",           descricao: "\"Medicina Univaço\", azul-marinho ou branca.", preco: 55,  custo: 22, estoque: 8,  foto: null, desenho: "band" },
     { id: "p-pin",     nome: "Pin Crocs Univaço",         descricao: "Escudo ou cabeça do crocodilo.",               preco: 20,  custo: 6,  estoque: 30, foto: null, desenho: "pin" },
