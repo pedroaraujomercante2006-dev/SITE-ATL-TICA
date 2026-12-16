@@ -2721,6 +2721,34 @@ function csv(){
   $('#csvOut').innerHTML=`<div class="panel"><p class="note">Copie e cole no Excel ou Google Planilhas. No site real, este botão baixa o arquivo .csv direto.</p><textarea id="csvTxt" rows="6" readonly>${esc(txt)}</textarea><button class="b-royal" style="margin-top:8px" id="copyCsv">Copiar CSV</button></div>`;
 }
 let entTab='pendentes',entBusca='';
+const ENT_DEMO_KEY='aamu-ent-demo-v1',ENT_DEMO_STATE_KEY='aamu-ent-demo-state-v1';
+let entDemoOn=(()=>{try{return localStorage.getItem(ENT_DEMO_KEY)!=='0'}catch(e){return true}})();
+let entDemoState=(()=>{try{return JSON.parse(localStorage.getItem(ENT_DEMO_STATE_KEY)||'{}')||{}}catch(e){return {}}})();
+function setEntDemo(on){entDemoOn=!!on;try{localStorage.setItem(ENT_DEMO_KEY,entDemoOn?'1':'0')}catch(e){}}
+function saveEntDemoState(){try{localStorage.setItem(ENT_DEMO_STATE_KEY,JSON.stringify(entDemoState))}catch(e){}}
+function resetEntDemo(){entDemoState={};saveEntDemoState()}
+function buildEntDemoPickups(){
+  const now=Date.now(),hr=3600000;
+  const base=[
+    {code:'RET-SIM01',orderId:'SIM-201',nome:'Ana Clara Souza',turma:'1º período',criadoEm:now-28*hr,itens:[{id:'p-camisa:M',qtd:1,nome:'Camisa oficial 2027 · Tam. M'},{id:'p-caneca',qtd:1,nome:'Caneca do Croco'}]},
+    {code:'RET-SIM02',orderId:'SIM-202',nome:'Lucas Henrique Lima',turma:'3º período',criadoEm:now-24*hr,itens:[{id:'p-camisa:G',qtd:2,nome:'Camisa oficial 2027 · Tam. G'},{id:'brinde',qtd:1,nome:REWARD_GIFT,brinde:true}]},
+    {code:'RET-SIM03',orderId:'SIM-203',nome:'Beatriz Mendes Rocha',turma:'5º período',criadoEm:now-20*hr,itens:[{id:'p-sueter:M',qtd:1,nome:'Suéter quarter zip · Tam. M'},{id:'p-faixa',qtd:1,nome:'Faixa de cabelo'},{id:'brinde',qtd:1,nome:REWARD_GIFT,brinde:true}]},
+    {code:'RET-SIM04',orderId:'SIM-204',nome:'Gabriel Almeida Costa',turma:'6º período',criadoEm:now-18*hr,itens:[{id:'p-camisa:M',qtd:2,nome:'Camisa oficial 2027 · Tam. M'},{id:'p-pin',qtd:1,nome:'Pin Crocs Univaço'}]},
+    {code:'RET-SIM05',orderId:'SIM-205',nome:'Mariana Oliveira Prado',turma:'8º período',criadoEm:now-15*hr,itens:[{id:'p-kit',qtd:1,nome:'Kit Calouro'},{id:'p-pin',qtd:1,nome:'Pin Crocs Univaço'}]},
+    {code:'RET-SIM06',orderId:'SIM-206',nome:'Rafael Augusto Ferreira',turma:'5º período',criadoEm:now-11*hr,itens:[{id:'p-bermuda:M',qtd:1,nome:'Bermuda de moletom · Tam. M'},{id:'p-camisa:M',qtd:1,nome:'Camisa oficial 2027 · Tam. M'}]},
+    {code:'RET-SIM07',orderId:'SIM-207',nome:'Juliana Ribeiro Santos',turma:'10º período',criadoEm:now-7*hr,itens:[{id:'p-sueter:M',qtd:1,nome:'Suéter quarter zip · Tam. M'},{id:'p-caneca',qtd:1,nome:'Caneca do Croco'}]},
+    {code:'RET-SIM08',orderId:'SIM-208',nome:'Pedro Henrique Duarte',turma:'Não pertenço a nenhuma turma (Externo)',criadoEm:now-4*hr,itens:[{id:'p-camisa:P',qtd:1,nome:'Camisa oficial 2027 · Tam. P'}]},
+    {code:'RET-SIM09',orderId:'SIM-209',nome:'Camila Nogueira Dias',turma:'4º período',criadoEm:now-48*hr,status:'retirado',retiradoEm:now-3*hr,itens:[{id:'p-camisa:P',qtd:1,nome:'Camisa oficial 2027 · Tam. P'},{id:'p-pin',qtd:2,nome:'Pin Crocs Univaço'}]},
+    {code:'RET-SIM10',orderId:'SIM-210',nome:'Thiago Martins Cunha',turma:'7º período',criadoEm:now-54*hr,status:'retirado',retiradoEm:now-6*hr,itens:[{id:'p-caneca',qtd:1,nome:'Caneca do Croco'}]}
+  ];
+  return base.map(p=>{
+    const ov=entDemoState[p.code];
+    const st=ov?ov.status:(p.status||'pronto');
+    const retEm=ov?ov.retiradoEm:(p.retiradoEm||null);
+    return {...p,status:st,retiradoEm:retEm,demo:true};
+  });
+}
+const isEntDemoRef=ref=>String(ref||'').startsWith('RET-SIM')||String(ref||'').startsWith('SIM-');
 const normTxt=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function isPhysicalItem(x){
   if(!x)return false;
@@ -2738,7 +2766,8 @@ function formatItemLabel(x){
 }
 function buildEntregasQueue(){
   const ordById=new Map((S.orders||[]).map(o=>[o.id,o]));
-  const pkByOrd=new Map((S.pickups||[]).map(p=>[p.orderId,p]));
+  const allPickups=[...(S.pickups||[]),...(entDemoOn?buildEntDemoPickups():[])];
+  const pkByOrd=new Map(allPickups.map(p=>[p.orderId,p]));
   const seen=new Set(),list=[];
   const pushEntry=(o,pk)=>{
     const orderId=o?.id||pk?.orderId;if(!orderId||seen.has(orderId))return;
@@ -2760,7 +2789,8 @@ function buildEntregasQueue(){
       itens,
       status:delivered?'retirado':'pronto',
       criadoEm:o?.pagoEm||o?.criado||pk?.criadoEm||0,
-      retiradoEm:pk?.retiradoEm||null
+      retiradoEm:pk?.retiradoEm||null,
+      demo:!!pk?.demo
     });
   };
   for(const o of (S.orders||[])){
@@ -2769,7 +2799,7 @@ function buildEntregasQueue(){
     if(!hasPhys)continue;
     pushEntry(o,pkByOrd.get(o.id));
   }
-  for(const pk of (S.pickups||[])){
+  for(const pk of allPickups){
     const o=ordById.get(pk.orderId);
     if(o&&o.status!=='pago')continue;
     pushEntry(o,pk);
@@ -2804,6 +2834,7 @@ function renderEntregasList(Q){
           <span class="ent-name">${esc(e.nome)}</span>
           <span class="ent-turma">${esc(e.turma)}</span>
           <span class="ent-code">${esc(e.orderId)}</span>
+          ${e.demo?'<span class="st st-wait" style="font-size:10px;padding:2px 7px">Simulação</span>':''}
         </div>
         <ul class="ent-items">${e.itens.map(it=>`<li><b>${it.qtd}×</b> <span>${esc(it.nome)}${it.tam?` (${esc(it.tam)})`:''}</span>${it.brinde?'<span class="gbadge">Brinde</span>':''}</li>`).join('')}</ul>
       </div>
@@ -2819,6 +2850,13 @@ function confirmarEntregaUI(ref,nome,btn){
   const card=btn?.closest('.ent-card');
   if(btn)btn.disabled=true;
   const run=()=>{
+    if(isEntDemoRef(ref)){
+      const code=String(ref).startsWith('RET-SIM')?ref:'RET-SIM'+String(ref).replace(/\D/g,'').slice(-2).padStart(2,'0');
+      entDemoState[code]={status:'retirado',retiradoEm:Date.now()};
+      saveEntDemoState();haptic(14);renderAdm();
+      toast(`Entrega de ${nome||'pedido'} confirmada (simulação).`,'ok',{label:'Desfazer',duration:6500,onAction:()=>desfazerEntregaUI(code)});
+      return;
+    }
     if(sb)return baixaDb(ref,nome);
     const pk=(S.pickups||[]).find(p=>p.code===ref||p.orderId===ref);
     if(pk){
@@ -2839,6 +2877,13 @@ function confirmarEntregaUI(ref,nome,btn){
   else run();
 }
 function desfazerEntregaUI(ref){
+  if(isEntDemoRef(ref)){
+    const code=String(ref).startsWith('RET-SIM')?ref:'RET-SIM'+String(ref).replace(/\D/g,'').slice(-2).padStart(2,'0');
+    entDemoState[code]={status:'pronto',retiradoEm:null};
+    saveEntDemoState();haptic(10);renderAdm();
+    toast('Entrega desfeita. Pedido voltou para pendentes.');
+    return;
+  }
   if(sb)return desfazerEntregaDb(ref);
   const pk=(S.pickups||[]).find(p=>p.code===ref||p.orderId===ref);
   if(pk&&pk.status==='retirado'){
@@ -2857,6 +2902,9 @@ function tPedidos(){
      <div class="ent-pick-hd"><b>Lista de separação rápida (Resumo do Plantão)</b><span>${Q.totalPecas} ${Q.totalPecas===1?'item':'itens'} em ${Q.pendentes.length} ${Q.pendentes.length===1?'pedido':'pedidos'}</span></div>
      <div class="ent-chips">${Q.separacao.map(s=>`<span class="ent-chip${s.brinde?' gift':''}"><em>${s.qtd}×</em> ${esc(s.nome)}${s.tam?` (${esc(s.tam)})`:''}</span>`).join('')}</div>
    </div>`:'';
+  const entDemoBar=entDemoOn
+    ?`<div class="rep-demo-bar" style="margin-bottom:12px"><span><b>Simulação de plantão ativa:</b> pedidos de teste na fila para testar separação, busca, confirmação e desfazer (sem alterar estoque nem banco real).</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="mini b-ghost" id="entDemoReset">Resetar fila teste</button><button type="button" class="mini b-ghost" id="entDemoToggle">Desativar simulação</button></span></div>`
+    :`<div style="display:flex;justify-content:flex-end;margin:-4px 0 10px"><button type="button" class="mini b-ghost" id="entDemoToggle">Simular entregas pendentes</button></div>`;
   $('#tabBody').innerHTML=`<div class="kpis"><div class="kpi"><span>Entregas pendentes</span><b>${Q.pendentes.length}</b></div><div class="kpi pos"><span>Já entregues</span><b>${Q.entregues.length}</b></div><div class="kpi"><span>Pedidos pagos</span><b>${S.orders.filter(o=>o.status==='pago').length}</b></div><div class="kpi"><span>Sócios ativos</span><b>${socios.length}</b></div></div>
    <div class="panel">
      <div class="ent-head">
@@ -2866,6 +2914,7 @@ function tPedidos(){
          <button type="button" role="tab" data-ent-tab="entregues" aria-selected="${entTab==='entregues'}">Já entregues (${Q.entregues.length})</button>
        </div>
      </div>
+     ${entDemoBar}
      <div class="ent-toolbar">
        <div class="ent-search">
          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -3261,6 +3310,8 @@ document.addEventListener('click',e=>{
   if(d.entTab){haptic(10);entTab=d.entTab;tPedidos();return}
   if(d.entOk){confirmarEntregaUI(d.entOk,d.entNome,b);return}
   if(d.entUndo){haptic(10);desfazerEntregaUI(d.entUndo);return}
+  if(b.id==='entDemoToggle'){haptic(10);setEntDemo(!entDemoOn);tPedidos();toast(entDemoOn?'Pedidos simulados ativados na fila de entregas.':'Simulação desativada. Exibindo apenas entregas reais.',entDemoOn?'ok':undefined);return}
+  if(b.id==='entDemoReset'){haptic(10);resetEntDemo();entTab='pendentes';tPedidos();toast('Fila de entregas simuladas restaurada.','ok');return}
   if(b.id==='plClear'){haptic(10);salvarPlantaoForm(true);return}
   if(d.baixa){confirmarEntregaUI(d.baixa,'',b);return}
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
