@@ -577,6 +577,64 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .thumb{width:56px;height:56px;border-radius:6px;overflow:hidden;background:var(--card)}
 .thumb img{width:100%;height:100%;object-fit:cover}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:80px minmax(0,1fr) 90px}}
+
+/* relatório de vendas de produtos (diretoria + impressão oficial em PDF) */
+.rep-presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.rep-presets button{min-height:36px;padding:0 12px;font-size:13px;font-weight:700;border-radius:99px;background:var(--field);color:var(--mute);border:1px solid var(--line)}
+.rep-presets button:hover{border-color:rgba(242,194,48,.5);color:var(--ink)}
+.rep-presets button[aria-pressed=true]{background:rgba(242,194,48,.16);border-color:var(--gold);color:var(--gold-2)}
+.rep-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 12px}
+.rep-views{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--field);border:1px solid var(--line);flex-wrap:wrap}
+.rep-views button{min-height:38px;padding:0 13px;font-size:13.5px;font-weight:700;border-radius:7px;background:transparent;color:var(--mute)}
+.rep-views button[aria-selected=true]{background:var(--gold);color:var(--navy)}
+.rep-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rep-acts button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;font-size:14px}
+.rep-acts button:disabled{opacity:.42;cursor:not-allowed}
+.kpi.kpi-top b{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(15px,2.3vw,18px);line-height:1.25;white-space:normal;display:block;margin-top:4px;color:var(--gold-2)}
+.kpi.kpi-top small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;font-weight:600}
+.rep-table tfoot td,.rep-table tfoot th{border-top:2px solid rgba(242,194,48,.42);border-bottom:0;font-weight:800;color:var(--ink);background:rgba(242,194,48,.07);padding-top:12px;padding-bottom:12px}
+.rep-table tfoot td.n{color:var(--gold-2)}
+.rep-st-pair{display:inline-flex;gap:5px;flex-wrap:wrap}
+.rep-print-hd{display:none}
+@media(max-width:600px){
+  .rep-table tfoot tr{background:rgba(242,194,48,.08);border-radius:8px;padding:10px 12px;margin-top:8px}
+  .rep-table tfoot th{display:block;border:0;padding:0 0 6px;font-size:13px;color:var(--gold-2);background:transparent}
+  .rep-table tfoot td{background:transparent;padding:3px 0 3px 8em}
+}
+@media print{
+  @page{margin:14mm}
+  body::before,body::after,.proto,header,footer,.pghead,.who,.tabs,.rep-controls,.rep-bar,.toast,.scrim,.drawer,.modal,.qrfocus,.imgzoom,.splash,.confetti-cv,.skip{display:none!important}
+  html,body{background:#fff!important;color:#111!important;padding:0!important;margin:0!important;font-size:12px!important}
+  .page{display:none!important}#p-diretoria.on{display:block!important}
+  .wrap{max-width:none!important;padding:0!important;margin:0!important}
+  .rep-print-hd{display:block!important;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid #0b0c2c}
+  .rep-print-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .rep-print-brand{display:flex;align-items:center;gap:12px}
+  .rep-print-brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid #cbd5e1}
+  .rep-print-brand b{display:block;font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.03em;color:#0b0c2c;text-transform:uppercase;line-height:1.05}
+  .rep-print-brand span{display:block;font-size:12px;color:#475569;margin-top:2px}
+  .rep-print-meta{text-align:right;font-size:11px;color:#334155;line-height:1.45}
+  .rep-print-filters{margin-top:10px;padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:11.5px;color:#1e293b}
+  .kpis{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin:12px 0 16px!important}
+  .kpi{background:#fff!important;border:1px solid #cbd5e1!important;border-radius:6px!important;padding:10px 12px!important;break-inside:avoid}
+  .kpi span,.kpi.kpi-top small{color:#475569!important;font-size:11px!important}
+  .kpi b,.kpi.pos b,.kpi.kpi-top b{color:#0b0c2c!important;font-size:18px!important}
+  .kpi.kpi-top b{font-size:13px!important}
+  .panel{background:#fff!important;border:0!important;padding:0!important;margin:0 0 14px!important;box-shadow:none!important}
+  .panel.scroll{overflow:visible!important}
+  table{width:100%!important;border-collapse:collapse!important;font-size:11.5px!important}
+  .stack thead{display:table-header-group!important}
+  .stack tr{display:table-row!important;padding:0!important;border:0!important;break-inside:avoid}
+  .stack td,.stack th{display:table-cell!important;padding:7px 8px!important;border:1px solid #cbd5e1!important;color:#111!important;text-align:left!important}
+  .stack td.n,.stack th.n{text-align:right!important}
+  .stack td::before{display:none!important;content:none!important}
+  .stack th{background:#f1f5f9!important;color:#0b0c2c!important;font-size:10.5px!important}
+  .rep-table tfoot td,.rep-table tfoot th{background:#f8fafc!important;color:#0b0c2c!important;border-top:2px solid #0b0c2c!important;font-weight:800!important}
+  .st{background:transparent!important;border:1px solid #94a3b8!important;color:#1e293b!important;padding:1px 6px!important;font-size:10px!important}
+  .note{color:#475569!important}
+  .rep-print-foot{display:block!important;margin-top:16px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:10.5px;color:#475569;text-align:right}
+}
+.rep-print-foot{display:none}
 /* tela de abertura relâmpago (preloader 1x por sessão) */
 .splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(ellipse 68% 54% at 50% 46%,rgba(33,43,166,.34),rgba(11,12,44,.98) 72%),#0b0c2c;transition:opacity .28s var(--ease),transform .32s var(--ease);pointer-events:auto}
 .splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
@@ -2305,11 +2363,11 @@ function renderAdm(){
       <div class="acc">${USERS.map(u=>`<button type="button" data-login="${u.email}">${esc(u.nome)}<small>${esc(u.email)} · pode: ${ROLES[u.role].pode.map(p=>({produtos:'produtos',estoque:'estoque',venda:'venda manual',financeiro:'financeiro',pedidos:'pedidos',portaria:'portaria',usuarios:'usuários'}[p])).join(', ')}</small></button>`).join('')}</div></form>`;
     return;
   }
-  const tabs=[['estoque','Estoque'],['produtos','Produtos'],['venda','Venda manual'],['financeiro','Financeiro'],['pedidos','Pedidos e sócios'],['ingressos','Ingressos'],['usuarios','Equipe']].filter(([k])=>k==='ingressos'?can('pedidos')||can('portaria'):can(k));
+  const tabs=[['estoque','Estoque'],['produtos','Produtos'],['relatorio','Relatório de produtos'],['venda','Venda manual'],['financeiro','Financeiro'],['pedidos','Pedidos e sócios'],['ingressos','Ingressos'],['usuarios','Equipe']].filter(([k])=>k==='relatorio'?can('produtos')||can('financeiro'):k==='ingressos'?can('pedidos')||can('portaria'):can(k));
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0]?.[0];
   el.innerHTML=`<div class="who"><span>Logado como <b>${esc(S.user.nome)}</b> (${esc(ROLES[S.user.role].nome)})</span><span>${sb?'':'<button class="mini b-ghost" id="reset">Zerar dados de exemplo</button> '}<button class="mini b-ghost" id="logout">Sair</button></span></div>
    <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join('')}</div><div id="tabBody"></div>`;
-  ({estoque:tEstoque,produtos:tProdutos,venda:tVenda,financeiro:tFin,pedidos:tPedidos,ingressos:tIngressos,usuarios:tUsuarios}[tab]||(()=>{}))();
+  ({estoque:tEstoque,produtos:tProdutos,relatorio:tRelatorio,venda:tVenda,financeiro:tFin,pedidos:tPedidos,ingressos:tIngressos,usuarios:tUsuarios}[tab]||(()=>{}))();
 }
 function status(i){if(i.estoque==null)return['Sem limite',''];if(i.estoque<=0)return['Esgotado','st-out'];if(i.estoque<=5)return['Baixo','st-low'];return['OK','st-ok']}
 function tEstoque(){
@@ -2421,6 +2479,211 @@ function tUsuarios(){
   $('#tabBody').innerHTML=`<div class="panel scroll"><p>Cada diretor entra com o próprio e-mail. A Presidência define o nível de cada um.</p><table class="stack"><thead><tr><th>Pessoa</th><th>E-mail</th><th>Nível</th><th>Pode</th></tr></thead><tbody>${USERS.map(u=>`<tr><td>${esc(u.nome)}</td><td>${esc(u.email)}</td><td>${ROLES[u.role].nome}</td><td>${ROLES[u.role].pode.join(', ')}</td></tr>`).join('')}</tbody></table><p class="note">No protótipo a lista é fixa; no site real a Presidência convida e muda níveis aqui.</p></div>`;
 }
 
+/* relatório de vendas de produtos (área da diretoria) */
+const ymd=ts=>{if(!ts)return '';const d=new Date(ts);if(isNaN(d))return '';return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const shiftDate=days=>{const d=new Date();d.setDate(d.getDate()+days);return ymd(d.getTime())};
+const fmtDateBR=s=>s?s.split('-').reverse().join('/'):'';
+const fmtDateTimeBR=ts=>ts?new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+const rep={ini:today().slice(0,8)+'01',fim:today(),preset:'mes',pay:'pago',ret:'todos',view:'resumo'};
+const REP_PAY_LBL={pago:'Confirmados',todos:'Todos',aguardando:'Pendentes',cancelado:'Cancelados / Expirados'};
+const REP_RET_LBL={todos:'Todos',retirado:'Retirados',pendente:'A retirar'};
+function setRepPreset(p){
+  rep.preset=p;
+  if(p==='hoje'){rep.ini=today();rep.fim=today()}
+  else if(p==='7d'){rep.ini=shiftDate(-6);rep.fim=today()}
+  else if(p==='30d'){rep.ini=shiftDate(-29);rep.fim=today()}
+  else if(p==='mes'){rep.ini=today().slice(0,8)+'01';rep.fim=today()}
+  else if(p==='tudo'){rep.ini='';rep.fim=''}
+}
+function repPeriodoTxt(){
+  if(!rep.ini&&!rep.fim)return 'Todo o período';
+  if(rep.ini&&rep.fim)return rep.ini===rep.fim?fmtDateBR(rep.ini):`${fmtDateBR(rep.ini)} a ${fmtDateBR(rep.fim)}`;
+  return rep.ini?`A partir de ${fmtDateBR(rep.ini)}`:`Até ${fmtDateBR(rep.fim)}`;
+}
+function calcRelatorioProdutos(){
+  expire();
+  const pkByOrder=new Map((S.pickups||[]).map(p=>[p.orderId,p]));
+  const isProdLine=x=>{
+    const it=item(x.id);
+    if(it)return it.sec==='produto';
+    const base=String(x.id||'').split(':')[0];
+    return !base.startsWith('socio')&&!base.startsWith('ing')&&base!=='brinde';
+  };
+  const matchPay=st=>{
+    if(rep.pay==='todos')return true;
+    if(rep.pay==='pago')return st==='pago';
+    if(rep.pay==='aguardando')return st==='aguardando';
+    if(rep.pay==='cancelado')return st==='expirado'||st==='cancelado';
+    return true;
+  };
+  const grupos=new Map(),detalhes=[],pedidosSet=new Set();
+  let totalUnid=0,totalVal=0;
+  for(const o of S.orders){
+    if(!matchPay(o.status))continue;
+    const prodItens=(o.itens||[]).filter(isProdLine);
+    if(!prodItens.length)continue;
+    const ts=(o.status==='pago'&&o.pagoEm)?o.pagoEm:o.criado;
+    const dia=ymd(ts);
+    if(rep.ini&&(!dia||dia<rep.ini))continue;
+    if(rep.fim&&(!dia||dia>rep.fim))continue;
+    const pk=pkByOrder.get(o.id);
+    const retState=o.status!=='pago'?'na':(pk?.status==='retirado'?'retirado':'pendente');
+    if(rep.ret!=='todos'&&retState!==rep.ret)continue;
+    pedidosSet.add(o.id);
+    for(const x of prodItens){
+      const it=item(x.id),tam=sz(x.id),baseId=String(x.id||'').split(':')[0];
+      const prodNome=it?it.nome:String(x.nome||baseId).replace(/\s*·\s*Tam\.\s*[^·]+$/i,'').trim();
+      const varLbl=tam||'Único';
+      const qtd=Number(x.qtd)||0,unitVal=Number(x.preco ?? it?.preco ?? 0),sub=qtd*unitVal;
+      totalUnid+=qtd;totalVal+=sub;
+      const key=baseId+'|'+tam;
+      let g=grupos.get(key);
+      if(!g){
+        let est=null;
+        if(it){
+          if(tam&&it.tamanhos)est=Math.max(0,+it.tamanhos[tam]||0);
+          else if(it.estoque!=null)est=Math.max(0,+it.estoque||0);
+        }
+        g={key,baseId,nome:prodNome,tam:varLbl,qtd:0,valor:0,estoque:est};
+        grupos.set(key,g);
+      }
+      g.qtd+=qtd;g.valor+=sub;
+      detalhes.push({ts,pedido:o.id,comprador:o.nome||'—',produto:prodNome,tam:varLbl,qtd,valor:sub,status:o.status,retState,origem:o.origem});
+    }
+  }
+  const rows=[...grupos.values()].sort((a,b)=>b.qtd-a.qtd||b.valor-a.valor||a.nome.localeCompare(b.nome,'pt-BR')||a.tam.localeCompare(b.tam,'pt-BR'));
+  detalhes.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  return {rows,detalhes,totalUnid,totalVal,totalPedidos:pedidosSet.size,top:rows[0]||null};
+}
+function tRelatorio(){
+  const R=calcRelatorioProdutos(),vazio=!R.rows.length;
+  const presets=[['hoje','Hoje'],['7d','Últimos 7 dias'],['30d','Últimos 30 dias'],['mes','Este mês'],['tudo','Todo o período']];
+  const stPayLbl={pago:'Confirmado',aguardando:'Pendente',expirado:'Expirado',cancelado:'Cancelado'};
+  const stPayCls={pago:'st-ok',aguardando:'st-wait',expirado:'st-out',cancelado:'st-out'};
+  const stRetLbl={retirado:'Retirado',pendente:'A retirar',na:'—'};
+  const stRetCls={retirado:'st-ok',pendente:'st-low',na:'st-wait'};
+  const estHtml=e=>e==null?'<span class="note">—</span>':e<=0?`<span class="st st-out">0 · repor</span>`:e<=5?`<span class="st st-low">${e}</span>`:String(e);
+  const topTxt=R.top?(R.top.nome+(R.top.tam!=='Único'?` (${R.top.tam})`:'')):'—';
+  const topSub=R.top?`${R.top.qtd} ${R.top.qtd===1?'unidade':'unidades'} · ${brl(R.top.valor)}`:'Sem vendas no período';
+  const emitidoAgora=fmtDateTimeBR(Date.now());
+  const corpoTabela=vazio
+    ?`<div class="panel empty" style="max-width:none"><b>Nenhuma venda de produto encontrada neste período</b><p class="note">Ajuste as datas ou os filtros de pagamento e retirada acima para consultar outro intervalo.</p></div>`
+    :(rep.view==='resumo'
+      ?`<div class="panel scroll"><h3 style="font-size:22px;margin-bottom:10px">Vendas consolidadas por produto e variação</h3>
+        <table class="stack rep-table">
+          <thead><tr><th>Produto</th><th>Tamanho / Variação</th><th class="n">Qtd. vendida</th><th class="n">Valor arrecadado</th><th class="n">Estoque atual</th></tr></thead>
+          <tbody>${R.rows.map(r=>`<tr><td><b>${esc(r.nome)}</b></td><td>${esc(r.tam)}</td><td class="n">${r.qtd}</td><td class="n">${brl(r.valor)}</td><td class="n">${estHtml(r.estoque)}</td></tr>`).join('')}</tbody>
+          <tfoot><tr><th colspan="2">Total Geral</th><td class="n" data-l="Qtd. vendida">${R.totalUnid}</td><td class="n" data-l="Valor arrecadado">${brl(R.totalVal)}</td><td class="n" data-l="Estoque atual">—</td></tr></tfoot>
+        </table></div>`
+      :`<div class="panel scroll"><h3 style="font-size:22px;margin-bottom:10px">Lista detalhada de pedidos no período</h3>
+        <table class="stack rep-table">
+          <thead><tr><th>Data / Hora</th><th>Comprador</th><th>Produto</th><th>Tamanho</th><th class="n">Qtd.</th><th class="n">Valor</th><th>Status</th></tr></thead>
+          <tbody>${R.detalhes.map(d=>`<tr><td>${esc(fmtDateTimeBR(d.ts))}<br><span class="note">${esc(d.pedido)}</span></td><td>${esc(d.comprador)}</td><td>${esc(d.produto)}</td><td>${esc(d.tam)}</td><td class="n">${d.qtd}</td><td class="n">${brl(d.valor)}</td><td><span class="rep-st-pair"><span class="st ${stPayCls[d.status]||'st-wait'}">${esc(stPayLbl[d.status]||d.status)}</span>${d.retState!=='na'?`<span class="st ${stRetCls[d.retState]}">${esc(stRetLbl[d.retState])}</span>`:''}</span></td></tr>`).join('')}</tbody>
+          <tfoot><tr><th colspan="4">Total Geral (${R.detalhes.length} ${R.detalhes.length===1?'item':'itens'})</th><td class="n" data-l="Qtd.">${R.totalUnid}</td><td class="n" data-l="Valor">${brl(R.totalVal)}</td><td data-l="Status">—</td></tr></tfoot>
+        </table></div>`);
+  $('#tabBody').innerHTML=`
+    <div class="rep-print-hd" aria-hidden="true">
+      <div class="rep-print-top">
+        <div class="rep-print-brand">
+          <img src="logo.webp" alt="">
+          <div><b>Atlética Medicina Univaço · A.A.A.M.U.</b><span>Relatório Oficial de Vendas de Produtos — Crocs Store</span></div>
+        </div>
+        <div class="rep-print-meta">
+          <div><b>Período:</b> ${esc(repPeriodoTxt())}</div>
+          <div><b>Emitido em:</b> <span id="repEmitido">${esc(emitidoAgora)}</span></div>
+          <div><b>Responsável:</b> ${esc(S.user?.nome||'Diretoria')}</div>
+        </div>
+      </div>
+      <div class="rep-print-filters">
+        <b>Filtros aplicados:</b> Pagamento: ${esc(REP_PAY_LBL[rep.pay]||rep.pay)} · Retirada: ${esc(REP_RET_LBL[rep.ret]||rep.ret)} · Visão: ${rep.view==='resumo'?'Consolidado por produto':'Lista detalhada de pedidos'}
+      </div>
+    </div>
+    <form class="panel rep-controls" id="fRep" novalidate>
+      <div class="rep-presets" role="group" aria-label="Atalhos de período">
+        ${presets.map(([k,lbl])=>`<button type="button" data-rep-preset="${k}" aria-pressed="${rep.preset===k}">${lbl}</button>`).join('')}
+      </div>
+      <div class="row">
+        <div><label for="repIni" style="margin-top:0">Data inicial</label><input id="repIni" type="date" value="${esc(rep.ini)}"></div>
+        <div><label for="repFim" style="margin-top:0">Data final</label><input id="repFim" type="date" value="${esc(rep.fim)}"></div>
+        <div><label for="repPay" style="margin-top:0">Pagamento</label><select id="repPay">${Object.entries(REP_PAY_LBL).map(([k,n])=>`<option value="${k}" ${rep.pay===k?'selected':''}>${n}</option>`).join('')}</select></div>
+        <div><label for="repRet" style="margin-top:0">Retirada</label><select id="repRet">${Object.entries(REP_RET_LBL).map(([k,n])=>`<option value="${k}" ${rep.ret===k?'selected':''}>${n}</option>`).join('')}</select></div>
+        <button type="submit" class="b-gold">Gerar relatório</button>
+      </div>
+      <p class="err" id="repErr"></p>
+    </form>
+    <div class="kpis">
+      <div class="kpi"><span>Unidades vendidas</span><b>${R.totalUnid}</b></div>
+      <div class="kpi pos"><span>Faturamento em produtos</span><b>${brl(R.totalVal)}</b></div>
+      <div class="kpi"><span>Pedidos com produtos</span><b>${R.totalPedidos}</b></div>
+      <div class="kpi kpi-top"><span>Mais vendido no período</span><b>${esc(topTxt)}</b><small>${esc(topSub)}</small></div>
+    </div>
+    <div class="rep-bar">
+      <div class="rep-views" role="tablist" aria-label="Modo de visualização do relatório">
+        <button type="button" role="tab" data-rep-view="resumo" aria-selected="${rep.view==='resumo'}">Consolidado por produto</button>
+        <button type="button" role="tab" data-rep-view="detalhe" aria-selected="${rep.view==='detalhe'}">Lista detalhada (${R.detalhes.length})</button>
+      </div>
+      <div class="rep-acts">
+        <button type="button" class="b-lime" id="repCsv" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Exportar Excel / CSV</button>
+        <button type="button" class="b-ghost" id="repPrint" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Salvar PDF / Imprimir</button>
+      </div>
+    </div>
+    ${corpoTabela}
+    <div class="rep-print-foot" aria-hidden="true">Documento gerado automaticamente pelo sistema da Atlética Medicina Univaço (A.A.A.M.U.) · Período: ${esc(repPeriodoTxt())}</div>`;
+  if($('#repIni'))$('#repIni').value=rep.ini;
+  if($('#repFim'))$('#repFim').value=rep.fim;
+  if($('#repPay'))$('#repPay').value=rep.pay;
+  if($('#repRet'))$('#repRet').value=rep.ret;
+}
+function aplicarFiltrosRelatorio(){
+  const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';
+  if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}
+  rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom';
+  if($('#repPay'))rep.pay=$('#repPay').value;
+  if($('#repRet'))rep.ret=$('#repRet').value;
+  tRelatorio();
+}
+function exportRelatorioCsv(){
+  const R=calcRelatorioProdutos();
+  if(!R.rows.length)return toast('Nenhuma venda de produto para exportar neste período.','warn');
+  const cell=v=>{
+    let s=String(v??'');
+    if(/^[=+\-@\t\r]/.test(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  };
+  const numBR=v=>Number(v||0).toFixed(2).replace('.',',');
+  const stPayLbl={pago:'Confirmado',aguardando:'Pendente',expirado:'Expirado',cancelado:'Cancelado'};
+  const stRetLbl={retirado:'Retirado',pendente:'A retirar',na:'Não aplicável'};
+  const linhas=[
+    [cell('Relatório de Vendas de Produtos — Atlética Medicina Univaço (A.A.A.M.U.)')],
+    [cell('Período'),cell(repPeriodoTxt()),cell('Pagamento'),cell(REP_PAY_LBL[rep.pay]||rep.pay),cell('Retirada'),cell(REP_RET_LBL[rep.ret]||rep.ret)],
+    [cell('Emitido em'),cell(fmtDateTimeBR(Date.now())),cell('Unidades vendidas'),R.totalUnid,cell('Faturamento total (R$)'),numBR(R.totalVal)],
+    [],
+    [cell('CONSOLIDADO POR PRODUTO E VARIAÇÃO')],
+    ['Produto','Tamanho / Variação','Quantidade vendida','Valor total arrecadado (R$)','Estoque atual restante'].map(cell),
+    ...R.rows.map(r=>[cell(r.nome),cell(r.tam),r.qtd,numBR(r.valor),r.estoque==null?cell('—'):r.estoque]),
+    [cell('TOTAL GERAL'),cell(''),R.totalUnid,numBR(R.totalVal),cell('')],
+    [],
+    [cell('LISTA DETALHADA DE PEDIDOS')],
+    ['Data / Hora','Pedido','Comprador','Produto','Tamanho / Variação','Quantidade','Valor (R$)','Status pagamento','Status retirada'].map(cell),
+    ...R.detalhes.map(d=>[cell(fmtDateTimeBR(d.ts)),cell(d.pedido),cell(d.comprador),cell(d.produto),cell(d.tam),d.qtd,numBR(d.valor),cell(stPayLbl[d.status]||d.status),cell(stRetLbl[d.retState]||'—')])
+  ];
+  const csvTxt='\uFEFF'+linhas.map(l=>l.join(';')).join('\r\n');
+  const slug=(rep.ini&&rep.fim)?`${rep.ini}-a-${rep.fim}`:(rep.ini?`desde-${rep.ini}`:rep.fim?`ate-${rep.fim}`:'todo-periodo');
+  const blob=new Blob([csvTxt],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`relatorio-produtos-${slug}.csv`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast('Relatório Excel / CSV baixado.','ok');
+}
+function printRelatorio(){
+  const R=calcRelatorioProdutos();
+  if(!R.rows.length)return toast('Nenhuma venda de produto para imprimir neste período.','warn');
+  const em=$('#repEmitido');if(em)em.textContent=fmtDateTimeBR(Date.now());
+  window.print();
+}
+
 /* rotas */
 const ROUTES=['loja','minha-conta','portaria','diretoria'];
 const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto'};
@@ -2500,6 +2763,10 @@ document.addEventListener('click',e=>{
   else if(d.ctab){haptic(10);if(prodCat!==d.ctab)switchProdTab(()=>{prodCat=d.ctab})}
   else if(d.gtab){haptic(10);if(prodGen!==d.gtab)switchProdTab(()=>{prodGen=d.gtab})}
   else if(d.tab){haptic(10);tab=d.tab;renderAdm()}
+  else if(d.repPreset){haptic(10);setRepPreset(d.repPreset);tRelatorio()}
+  else if(d.repView){haptic(10);rep.view=d.repView;tRelatorio()}
+  else if(b.id==='repCsv'){haptic(10);exportRelatorioCsv()}
+  else if(b.id==='repPrint'){haptic(10);printRelatorio()}
   else if(d.edit!==undefined){haptic(10);editItem(d.edit)}
   else if(d.del&&sb){removerDb(d.del)}
   else if(d.delEq&&sb){removerEquipeDb(d.delEq)}
@@ -2525,9 +2792,10 @@ document.addEventListener('submit',e=>{
   else if(id==='fItem')saveItem(e);
   else if(id==='fVenda')doVenda(e);
   else if(id==='fFin')saveFin(e);
+  else if(id==='fRep'){e.preventDefault();haptic(10);aplicarFiltrosRelatorio()}
 });
 document.addEventListener('input',e=>{if(['pWa','dWa'].includes(e.target.id))e.target.value=maskWa(e.target.value)});
-document.addEventListener('change',e=>{if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}});
+document.addEventListener('change',e=>{if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
 $('#scrim').onclick=()=>{closeDrawer();closeModal()};
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 $('#qrFocus').onclick=e=>{if(e.target.id==='qrFocus')closeQrFocus()};
