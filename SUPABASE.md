@@ -22,6 +22,8 @@ produtos, estoque, pedidos, ingressos, sócios e o financeiro.
 | `public/config.js` | URL e chave **pública** do projeto. Em branco = modo protótipo (tudo simulado) |
 | `supabase/migrations/*_esquema_inicial.sql` | Tabelas, RLS e funções |
 | `supabase/migrations/*_catalogo_inicial.sql` | Produtos, ingressos e planos de exemplo (copiados do `dados.js`) |
+| `supabase/migrations/*_socio_brinde_retirada.sql` | Preço de sócio, brinde por valor e passe de retirada (RET-) |
+| `supabase/email-codigo-login.html` | Modelo do e-mail com o código (Magic Link e Confirm signup) |
 | `public/vendor/supabase.js` | Biblioteca oficial supabase-js 2.120.1 (licença MIT) |
 
 Depois que o Supabase está ligado, **produtos, preços e estoque se editam pelo site**, em
@@ -35,7 +37,7 @@ Diretoria › Produtos e Estoque. O `dados.js` só vale para o modo protótipo e
 
 ## Configuração no painel do Supabase (uma vez)
 
-1. **Criar as tabelas**: SQL Editor › New query › colar o conteúdo dos dois arquivos de
+1. **Criar as tabelas**: SQL Editor › New query › colar o conteúdo dos arquivos de
    `supabase/migrations/`, na ordem, e clicar em **Run**.
 2. **Cadastrar a Presidência** (no SQL Editor):
    ```sql
