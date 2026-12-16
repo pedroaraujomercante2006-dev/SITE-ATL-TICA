@@ -43,6 +43,8 @@ input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px 
 input::placeholder{color:#7f84b8}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.skip{position:fixed;left:12px;top:-60px;z-index:80;background:var(--gold);color:var(--navy);padding:12px 16px;border-radius:var(--r);font-weight:700;text-decoration:none}.skip:focus{top:12px}
+main:focus{outline:none}
 .proto{background:var(--navy-2);color:var(--mute);font-size:12.5px;text-align:center;padding:7px 16px;border-bottom:1px solid var(--line)}
 .proto b{color:var(--gold);font-weight:700}
 
@@ -127,7 +129,7 @@ section.sec{padding:56px 0;border-top:1px solid var(--line)}
 .prod-tabs button{padding:0 18px;font-size:16px;font-weight:700}
 .prod-subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:-10px 0 24px}
 .prod-subtabs[hidden]{display:none}
-.prod-subtabs button{min-height:40px;padding:0 16px;background:transparent;border:1.5px solid var(--line);color:var(--mute);font-size:14px;font-weight:700;border-radius:var(--r)}
+.prod-subtabs button{min-height:44px;padding:0 16px;background:transparent;border:1.5px solid var(--line);color:var(--mute);font-size:14px;font-weight:700;border-radius:var(--r)}
 .prod-subtabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 @media(hover:hover) and (pointer:fine){.tabs button:hover{color:var(--ink)}.prod-subtabs button:hover:not([aria-selected=true]){border-color:var(--mute);color:var(--ink)}}
 #g-produto{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 16px}
@@ -325,6 +327,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .modal{position:fixed;inset:0;display:grid;place-items:center;z-index:60;padding:16px;background:rgba(4,5,22,.66);opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s .15s}
 .modal.on{opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s}
 .modal .box{transform:scale(.96) translateY(6px);transition:transform .15s var(--ease)}.modal.on .box{transform:none;transition:transform .25s var(--ease)}
+.drawer:focus,.modal .box:focus{outline:none}
 .modal .box{background:var(--bg);border:1px solid var(--line);border-radius:12px;width:min(520px,100%);max-height:92vh;overflow:auto;padding:22px}
 .thumb{width:56px;height:56px;border-radius:6px;overflow:hidden;background:var(--card)}
 .thumb img{width:100%;height:100%;object-fit:cover}
@@ -352,6 +355,7 @@ html.lenis,html.lenis body{height:auto}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<a class="skip" href="#p-loja" data-skip>Pular para o conteúdo</a>
 <div class="proto"><b>Versão de teste.</b> Preços e eventos são de exemplo; Pix, WhatsApp e login são simulados.</div>
 <header>
   <div class="wrap">
@@ -373,7 +377,7 @@ html.lenis,html.lenis body{height:auto}
   </div>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 <!-- LOJA -->
 <div class="page" id="p-loja">
   <div class="hero">
@@ -465,12 +469,12 @@ html.lenis,html.lenis body{height:auto}
 
 <!-- carrinho -->
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" data-lenis-prevent aria-label="Carrinho">
+<aside class="drawer" id="drawer" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1">
   <div class="dh"><h2 id="dTitle">Carrinho</h2><button class="close" id="closeCart" aria-label="Fechar carrinho"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="db" id="dBody"></div>
   <div class="df" id="dFoot"></div>
 </aside>
-<div class="modal" id="modal" data-lenis-prevent><div class="box" id="mBox"></div></div>
+<div class="modal" id="modal" data-lenis-prevent role="dialog" aria-modal="true"><div class="box" id="mBox" tabindex="-1"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="dados.js"></script>
@@ -549,9 +553,13 @@ function expire(){
 function reserved(key,except){return S.orders.filter(o=>o.status==='aguardando'&&o.id!==except).reduce((a,o)=>a+o.itens.filter(x=>x.id===key||String(x.id).startsWith(key+':')).reduce((b,x)=>b+x.qtd,0),0)}
 const item=key=>S.items.find(i=>i.id===String(key).split(':')[0]);
 const sz=key=>String(key).split(':')[1]||'';
-const nomeVar=key=>{const i=item(key);return i?i.nome+(sz(key)?' · Tam. '+sz(key):''):''};
+const nomeVar=key=>{const i=item(key);return i?i.nome+(sz(key)?'\u00a0·\u00a0Tam.\u00a0'+sz(key):''):''};
 function avail(i,t){if(i.estoque==null)return Infinity;if(t&&i.tamanhos)return Math.max(0,(+i.tamanhos[t]||0)-reserved(i.id+':'+t));return Math.max(0,i.estoque-reserved(i.id))}
 let pickSize={};
+/* o carrinho fica guardado neste navegador: recarregar a página não esvazia */
+const CKEY='aamu-carrinho-v1';
+try{const c=JSON.parse(localStorage.getItem(CKEY)||'{}');for(const [k,n] of Object.entries(c)){const i=item(k);if(i&&n>0)cart[k]=Math.min(+n,i.sec==='socio'?1:avail(i,sz(k)))}}catch(e){}
+for(const k in cart)if(!(cart[k]>0))delete cart[k];
 const DIAS=['dom','seg','ter','qua','qui','sex','sáb'],MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 function quando(i){if(!i.data&&!i.local)return '';const p=[];if(i.data){const [y,m,d]=i.data.split('-').map(Number);const dt=new Date(y,m-1,d);p.push(`${DIAS[dt.getDay()]}, ${d} ${MESES[m-1]}`)}if(i.hora)p.push(i.hora);if(i.local)p.push(i.local);return p.join(' · ')}
 function unit(i,n){const ing=i.sec==='ingresso';return n===1?(ing?'ingresso':'peça'):(ing?'ingressos':'peças')}
@@ -570,7 +578,7 @@ let auth={step:'start'},afterLogin=null;
 const staffOf=email=>USERS.find(u=>u.email===String(email||'').trim().toLowerCase());
 function renderNav(){const st=!!S.user;document.querySelectorAll('.staff-only').forEach(a=>a.hidden=!st);document.documentElement.classList.toggle("is-staff",st)}
 function renderAcctBtn(){const c=me();$('#acctBtn').textContent=c?c.nome.split(' ')[0]:'Entrar'}
-function openAuth(next){afterLogin=next||null;auth={step:'start'};renderAuth();$('#modal').classList.add('on');$('#scrim').classList.add('on');lenis?.stop()}
+function openAuth(next){afterLogin=next||null;auth={step:'start'};renderAuth();openModal()}
 function renderAuth(){
   const st=auth.step;let h='';
   if(st==='start')h=`<h2>Entre para comprar</h2><p class="note">Sua conta guarda seus ingressos, sua carteirinha de sócio e seus pedidos.</p>
@@ -580,7 +588,7 @@ function renderAuth(){
     <p class="note">Sem senha para decorar: você recebe um código de 6 números no e-mail.</p><div class="sim"><b>Só no protótipo:</b> para ver Portaria e Diretoria, entre com um e-mail da equipe, como presidencia@atletica.exemplo ou portaria@atletica.exemplo.</div>`;
   if(st==='google')h=`<h2>Simulação do Google</h2><p class="note">No site real abre a tela do Google para escolher a conta. Aqui, digite o e-mail que o Google devolveria.</p>
     <form id="fGoogle"><label for="gEmail">E-mail do Google</label><input id="gEmail" type="email" value="maria.souza@gmail.com"><label for="gNome">Nome no Google</label><input id="gNome" value="Maria Souza"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Continuar</button></form>`;
-  if(st==='code')h=`<h2>Digite o código</h2><p>Enviamos um código para <b>${esc(auth.email)}</b>.</p><div class="sim"><b>Só no protótipo:</b> o código é <b>${auth.code}</b>. No real ele chega no e-mail, de graça pelo Supabase.</div>
+  if(st==='code')h=`<h2>Digite o código</h2><p>Enviamos um código para <b>${esc(auth.email)}</b>.</p><div class="sim"><b>Só no protótipo:</b> o código é <b>${auth.code}</b>. No site real ele chega no seu e-mail.</div>
     <form id="fCode"><label for="aCode">Código de 6 números</label><input id="aCode" class="codebox" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Entrar</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBack">Usar outro e-mail</button>`;
   if(st==='profile')h=`<h2>Complete seu cadastro</h2><p class="note">É rapidinho e só na primeira vez.</p>
     <form id="fProfile"><label for="pNome">Nome completo (vai no ingresso)</label><input id="pNome" autocomplete="name" value="${esc(auth.nome||'')}">
@@ -589,6 +597,7 @@ function renderAuth(){
     <label class="chk"><input type="checkbox" id="pLgpd">Li e aceito que a Atlética use meu nome, e-mail e WhatsApp só para meus pedidos, ingressos e plano sócio (LGPD).</label>
     <p class="err" id="aErr"></p><button class="b-lime" style="width:100%;margin-top:12px">Criar minha conta</button></form>`;
   $('#mBox').innerHTML=`<div class="authbox">${h}<button class="b-ghost" style="width:100%;margin-top:8px" data-closem>Cancelar</button></div>`;
+  if($('#modal').classList.contains('on')){tituloModal();if(!$('#mBox').contains(document.activeElement))$('#mBox').focus({preventScroll:true})}
 }
 function finishLogin(email,nome){
   email=email.trim().toLowerCase();let c=S.customers.find(x=>x.email===email);
@@ -624,7 +633,7 @@ function renderConta(){
    <h2 class="h3">Meus dados</h2><form class="panel" id="fDados"><label for="dNome">Nome completo</label><input id="dNome" value="${esc(c.nome)}">
    <label for="dWa">WhatsApp com DDD (opcional)</label><input id="dWa" inputmode="tel" value="${esc(maskWa(c.whats||''))}">
    <label class="chk"><input type="checkbox" id="dWaOk" ${c.waOk?'checked':''}>Quero receber o aviso de compra no WhatsApp</label><p class="err" id="dErr"></p>
-   <div class="row" style="margin-top:12px"><button class="b-royal">Salvar</button><button type="button" class="b-ghost" id="custOut">Sair</button><button type="button" class="b-ghost" style="color:#d62839" id="custDel">Excluir minha conta</button></div>
+   <div class="row" style="margin-top:12px"><button class="b-royal">Salvar</button><button type="button" class="b-ghost" id="custOut">Sair</button><button type="button" class="b-ghost" style="color:var(--bad)" id="custDel">Excluir minha conta</button></div>
    <p class="note">Excluir apaga seus dados pessoais. Os registros de venda ficam sem nome, como pede a LGPD para a contabilidade.</p></form>`;
   mem.forEach((m,k)=>qr($('#mq'+k),m.code,130));
   tk.forEach((t,k)=>qr($('#tq'+k),t.code,170));
@@ -670,6 +679,7 @@ function renderShop(){
   }
   const qtd=Object.values(cart).reduce((a,b)=>a+b,0);
   {const c=$('#cartCount'),old=+c.textContent||0;c.textContent=qtd;if(qtd>old){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}$('#cartCount').hidden=!qtd;$('#openCart').setAttribute('aria-label',qtd?`Abrir carrinho, ${qtd} ${qtd===1?'item':'itens'}`:'Abrir carrinho');
+  try{localStorage.setItem(CKEY,JSON.stringify(cart))}catch(e){}
 }
 function add(id,d){
   const i=item(id);if(!i)return;
@@ -684,8 +694,17 @@ function add(id,d){
 
 /* carrinho e checkout */
 let view='cart',curOrder=null,tick=null;
-function openDrawer(){$('#drawer').classList.add('on');$('#scrim').classList.add('on');lenis?.stop()}
-function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');clearInterval(tick);if(!$('#modal').classList.contains('on'))lenis?.start()}
+/* gaveta e janela: o foco vai para dentro, o resto da página fica inativo e, ao fechar, o foco volta para onde estava */
+const focoPilha=[];
+function camadas(){const dOn=$('#drawer').classList.contains('on'),mOn=$('#modal').classList.contains('on');
+  document.querySelectorAll('body>.proto,body>header,body>main,body>footer,body>.skip').forEach(x=>x.inert=dOn||mOn);$('#drawer').inert=mOn||!dOn}
+function abrirCamada(el){focoPilha.push(document.activeElement);camadas();requestAnimationFrame(()=>el.focus({preventScroll:true}))}
+function fecharCamada(){camadas();const f=focoPilha.pop();if(f&&f.isConnected&&!f.closest('[inert]'))f.focus({preventScroll:true})}
+function tituloModal(){const m=$('#modal'),h=$('#mBox h2');if(h){h.id='mTitle';m.setAttribute('aria-labelledby','mTitle')}else m.removeAttribute('aria-labelledby')}
+function openModal(){const m=$('#modal');tituloModal();
+  if(m.classList.contains('on'))return;m.classList.add('on');$('#scrim').classList.add('on');lenis?.stop();$('#toast').classList.remove('on');abrirCamada($('#mBox'))}
+function openDrawer(){if($('#drawer').classList.contains('on'))return;$('#drawer').classList.add('on');$('#scrim').classList.add('on');lenis?.stop();$('#toast').classList.remove('on');abrirCamada($('#drawer'))}
+function closeDrawer(){const on=$('#drawer').classList.contains('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');clearInterval(tick);if(!$('#modal').classList.contains('on'))lenis?.start();if(on)fecharCamada();else camadas()}
 function lines(list){return list.map(x=>{const i=item(x.id)||x;return `<div class="line"><div class="th">${pic(i)}</div><div><div class="nm">${esc(x.nome||i.nome)}</div><div class="sm">${x.qtd} × ${brl(x.preco??i.preco)}</div></div><b>${brl(x.qtd*(x.preco??i.preco))}</b></div>`}).join('')}
 function renderCart(){
   view='cart';$('#dTitle').textContent='Carrinho';
@@ -723,8 +742,8 @@ function renderPix(){
    <div class="copy"><input readonly value="${esc(o.pix)}" id="pixCode" aria-label="Pix copia e cola"><button class="b-royal" id="copyPix">Copiar</button></div>
    <p class="note">Abra o app do banco, escolha Pix e leia o QR ou cole o código.</p></div>
    ${lines(o.itens)}
-   <div class="sim"><b>Só no protótipo:</b> no site real o Mercado Pago ou Asaas avisa o site sozinho (webhook) quando o Pix cai. Aqui você simula esse aviso.</div>`;
-  $('#dFoot').innerHTML=`<button class="b-lime" style="width:100%" id="simPay">Simular Pix pago (webhook)</button>`;
+   <div class="sim"><b>Só no protótipo:</b> no site real o Mercado Pago avisa o site sozinho quando o Pix cai. Aqui você faz esse papel.</div>`;
+  $('#dFoot').innerHTML=`<button class="b-lime" style="width:100%" id="simPay">Simular Pix pago</button>`;
   qr($('#pixQr'),o.pix,190);
   const t=()=>{const s=Math.max(0,Math.round((o.expira-Date.now())/1000));const el=$('#timer');if(!el)return clearInterval(tick);el.textContent=`Itens reservados por ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;if(s<=0){clearInterval(tick);expire();renderPix();renderShop()}};
   clearInterval(tick);t();tick=setInterval(t,1000);
@@ -812,7 +831,7 @@ function renderAdm(){
       <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username">
       <label for="lPass">Senha</label><input id="lPass" type="password" autocomplete="current-password">
       <p class="err" id="lErr"></p><button class="b-royal" style="width:100%">Entrar</button>
-      <p class="note">Protótipo: use uma conta de teste abaixo (qualquer senha). No site real, cada diretor tem e-mail e senha próprios no Supabase.</p>
+      <p class="note">Protótipo: use uma conta de teste abaixo (qualquer senha). No site real, cada diretor tem e-mail e senha próprios.</p>
       <div class="acc">${USERS.map(u=>`<button type="button" data-login="${u.email}">${esc(u.nome)}<small>${esc(u.email)} · pode: ${ROLES[u.role].pode.map(p=>({produtos:'produtos',estoque:'estoque',venda:'venda manual',financeiro:'financeiro',pedidos:'pedidos',portaria:'portaria',usuarios:'usuários'}[p])).join(', ')}</small></button>`).join('')}</div></form>`;
     return;
   }
@@ -848,11 +867,11 @@ function editItem(id){
    <label for="iImg">Foto</label><input id="iImg" type="file" accept="image/*"><p class="note">A foto é reduzida para 600 px antes de salvar.</p>
    <div class="thumb" id="iPrev" style="width:120px;height:90px">${pic(i)}</div>
    <p class="err" id="iErr"></p>
-   <div class="row" style="margin-top:12px"><button class="b-lime" type="submit">Salvar</button><button type="button" class="b-ghost" data-closem>Cancelar</button>${id?`<button type="button" class="b-ghost" style="color:#d62839" data-del="${esc(id)}">Remover</button>`:''}</div></form>`;
+   <div class="row" style="margin-top:12px"><button class="b-lime" type="submit">Salvar</button><button type="button" class="b-ghost" data-closem>Cancelar</button>${id?`<button type="button" class="b-ghost" style="color:var(--bad)" data-del="${esc(id)}">Remover</button>`:''}</div></form>`;
   $('#mBox').dataset.id=id;$('#mBox').dataset.img='';
   const sync=()=>{const p=$('#iSec').value==='produto';$('#wEst').hidden=$('#iSec').value==='socio';$('#wCat').hidden=!p;$('#wGen').hidden=!p||$('#iCat').value!=='vestimentas'};sync();$('#iSec').onchange=sync;$('#iCat').onchange=sync;
   $('#iImg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.8);$('#mBox').dataset.img=d;$('#iPrev').innerHTML=`<img src="${d}" alt="">`};im.src=r.result};r.readAsDataURL(f)};
-  $('#modal').classList.add('on');$('#scrim').classList.add('on');lenis?.stop();
+  openModal();
 }
 function saveItem(e){
   e.preventDefault();const id=$('#mBox').dataset.id;
@@ -864,7 +883,7 @@ function saveItem(e){
   if(id){const cur=item(id);Object.assign(cur,v);if(sec!=='produto'){delete cur.categoria;delete cur.genero}else if(v.categoria!=='vestimentas')delete cur.genero}else S.items.push({id:'x-'+rid(6),art:sec==='ingresso'?'ticket':sec==='socio'?'card':'kit',img:null,...v});
   save();closeModal();renderAdm();renderShop();toast('Item salvo. A loja já mostra a mudança.');
 }
-function closeModal(){$('#modal').classList.remove('on');if(!$('#drawer').classList.contains('on')){$('#scrim').classList.remove('on');lenis?.start()}}
+function closeModal(){const on=$('#modal').classList.contains('on');$('#modal').classList.remove('on');if(!$('#drawer').classList.contains('on')){$('#scrim').classList.remove('on');lenis?.start()}if(on)fecharCamada();else camadas()}
 function tVenda(){
   const opts=S.items.flatMap(i=>i.tamanhos?Object.keys(i.tamanhos).map(t=>[i.id+':'+t,i,t]):[[i.id,i,'']]).filter(([k,i,t])=>avail(i,t)>0).map(([k,i,t])=>`<option value="${esc(k)}">${esc(nomeVar(k))} · ${brl(i.preco)}${i.estoque!=null?` · ${avail(i,t)} disp.`:''}</option>`).join('');
   $('#tabBody').innerHTML=`<form class="panel" id="fVenda"><h3 style="font-size:24px">Registrar venda presencial ou por WhatsApp</h3>
@@ -895,7 +914,7 @@ function tFin(){
    <div class="kpis"><div class="kpi pos"><span>Entradas</span><b>${brl(E)}</b></div><div class="kpi neg"><span>Saídas</span><b>${brl(Sd)}</b></div><div class="kpi ${E-Sd>=0?'pos':'neg'}"><span>Saldo</span><b>${brl(E-Sd)}</b></div><div class="kpi"><span>Ticket médio das vendas</span><b>${brl(vendas.length?vendas.reduce((a,f)=>a+f.valor,0)/vendas.length:0)}</b></div></div>
    <div class="panel"><h3 style="font-size:22px;margin-bottom:10px">Por categoria</h3><div class="bars">${byCat.filter(x=>x.e||x.s).map(x=>`${x.e?`<div class="bar"><span>${x.c}</span><i style="width:${x.e/max*100}%"></i><span class="v">+ ${brl(x.e)}</span></div>`:''}${x.s?`<div class="bar"><span>${x.e?'':x.c}</span><i class="out" style="width:${x.s/max*100}%"></i><span class="v">− ${brl(x.s)}</span></div>`:''}`).join('')||'<p class="note">Sem lançamentos neste mês.</p>'}</div><p class="note">Azul: entradas. Vermelho: saídas.</p></div>
    <div id="newFin"></div><div id="csvOut"></div>
-   <div class="panel scroll"><table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th class="n">Valor</th></tr></thead><tbody>${L.map(f=>`<tr><td>${f.data.split('-').reverse().join('/')}</td><td>${esc(f.desc)}${f.auto?' <span class="st st-wait">automático</span>':''}</td><td>${esc(f.cat)}</td><td>${esc(f.forma)}</td><td class="n" style="color:${f.tipo==='entrada'?'#1c8a3a':'#d62839'}">${f.tipo==='entrada'?'+':'−'} ${brl(f.valor)}</td></tr>`).join('')}</tbody></table></div>`;
+   <div class="panel scroll"><table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th class="n">Valor</th></tr></thead><tbody>${L.map(f=>`<tr><td>${f.data.split('-').reverse().join('/')}</td><td>${esc(f.desc)}${f.auto?' <span class="st st-wait">automático</span>':''}</td><td>${esc(f.cat)}</td><td>${esc(f.forma)}</td><td class="n" style="color:${f.tipo==='entrada'?'var(--ok)':'var(--bad)'}">${f.tipo==='entrada'?'+':'−'} ${brl(f.valor)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function newFinForm(){
   $('#newFin').innerHTML=`<form class="panel" id="fFin"><div class="row"><div><label for="nTipo">Tipo</label><select id="nTipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div><div><label for="nCat">Categoria</label><select id="nCat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label for="nForma">Forma</label><select id="nForma">${FORMAS.map(c=>`<option>${c}</option>`).join('')}</select></div></div>
@@ -949,10 +968,11 @@ function route(){
   if(SECS[h])requestAnimationFrame(()=>goSec(SECS[h]));
   else if(!mudou&&(!h||ROUTES.includes(h)))topo(true);
 }
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.style.bottom=$('#drawer').classList.contains('on')?`calc(${$('#dFoot').offsetHeight+14}px + env(safe-area-inset-bottom))`:'';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000)}
 
 /* eventos */
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-skip]')){e.preventDefault();const m=$('#conteudo');m.focus({preventScroll:true});m.querySelector('.page.on h1,.page.on h2')?.scrollIntoView();return}
   const sl=e.target.closest('a[data-s]');if(sl&&location.hash===sl.getAttribute('href')){e.preventDefault();goSec(sl.dataset.s);return}
   const tl=e.target.closest('a[href^="#"]');if(tl&&!tl.dataset.s&&location.hash===tl.getAttribute('href')){e.preventDefault();topo(true);return}
   const g2=e.target.closest('[data-go2]');if(g2){setTimeout(()=>goSec(g2.dataset.go2),50)}
