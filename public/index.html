@@ -927,7 +927,7 @@ html.lenis,html.lenis body{height:auto}
   <img src="logo.webp" alt="">
   <div><b>A.A.A.M.U.</b>Atlética Medicina Univaço. <a href="https://www.instagram.com/atleticamedunivaco/" rel="noopener">@atleticamedunivaco</a></div>
   <button type="button" class="b-ghost pwa-btn" id="pwaInstallBtn" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Instalar app</span></button>
-  <div class="lgpd">Usamos seu nome, e-mail e WhatsApp (se você informar) só para seus pedidos, ingressos e plano sócio, conforme a LGPD.</div>
+  <div class="lgpd">Usamos seu nome, e-mail e WhatsApp (se você informar) só para seus pedidos, ingressos e plano sócio, conforme a LGPD. <a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a></div>
 </div></footer>
 
 <!-- carrinho -->
@@ -1354,7 +1354,7 @@ function renderAuth(){
     <form id="fProfile"><label for="pNome">Nome completo (vai no ingresso)</label><input id="pNome" autocomplete="name" value="${esc(auth.nome||'')}">
     <label for="pWa">WhatsApp com DDD (opcional)</label><input id="pWa" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999">
     <label class="chk"><input type="checkbox" id="pWaOk">Quero receber o aviso de compra no WhatsApp</label>
-    <label class="chk"><input type="checkbox" id="pLgpd">Li e aceito que a Atlética use meu nome, e-mail e WhatsApp só para meus pedidos, ingressos e plano sócio (LGPD).</label>
+    <label class="chk"><input type="checkbox" id="pLgpd">Li e aceito que a Atlética use meu nome, e-mail e WhatsApp só para meus pedidos, ingressos e plano sócio (LGPD), e concordo com os <a href="termos.html" target="_blank">Termos de Uso</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label>
     <p class="err" id="aErr"></p><button class="b-lime" style="width:100%;margin-top:12px">Criar minha conta</button></form>`;
   $('#mBox').innerHTML=`<div class="authbox">${h}<button class="b-ghost" style="width:100%;margin-top:8px" data-closem>Cancelar</button></div>`;
   if($('#modal').classList.contains('on')){tituloModal();if(!$('#mBox').contains(document.activeElement))$('#mBox').focus({preventScroll:true})}
