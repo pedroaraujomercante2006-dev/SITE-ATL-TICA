@@ -1,0 +1,8 @@
+// Configuração da hospedagem (Cloudflare Workers). Publica os arquivos da pasta public/ como site estático.
+{
+  "name": "site-atl-tica",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
