@@ -25,6 +25,7 @@ produtos, estoque, pedidos, ingressos, sócios e o financeiro.
 | `supabase/migrations/*_socio_brinde_retirada.sql` | Preço de sócio, brinde por valor e passe de retirada (RET-) |
 | `supabase/migrations/*_reserva_atomica_estoque.sql` | Reserva atômica de 15 min no carrinho e no pedido com bloqueio por linha (`FOR UPDATE`) e expiração no banco |
 | `supabase/migrations/*_turma_e_historico_socio.sql` | Campo Turma no perfil/pedido e registro histórico de preço de Sócio Croco e valor original no pedido |
+| `supabase/migrations/*_turma_padronizada.sql` | Validação da lista padronizada de Turmas (1º ao 12º período e Externo) no perfil e nas funções de pedido |
 | `supabase/email-codigo-login.html` | Modelo do e-mail com o código (Magic Link e Confirm signup) |
 | `public/vendor/supabase.js` | Biblioteca oficial supabase-js 2.120.1 (licença MIT) |
 

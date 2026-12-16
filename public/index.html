@@ -598,6 +598,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .rep-ord-items{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:13.5px}
 .rep-ord-items li{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .rep-ord-items small{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rep-tgroups{display:grid;gap:16px}
+.rep-tgroup{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.rep-tgroup-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;background:rgba(242,194,48,.09);border-bottom:1px solid rgba(242,194,48,.24)}
+.rep-tgroup-hd h4{margin:0;font-family:Archivo,sans-serif;font-weight:800;font-size:16px;color:var(--gold-2);letter-spacing:.01em}
+.rep-tgroup-sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.rep-tgroup-sub b{color:var(--ink)}
+.rep-tgroup-val{color:var(--gold-2)!important;font-weight:800}
+.rep-tgroup .scroll{overflow-x:auto}
+.rep-tgroup table{margin:0}
+.rep-soc-badge{display:inline-flex;align-items:center;margin-left:6px;padding:1px 7px;border-radius:4px;background:rgba(242,194,48,.18);border:1px solid rgba(242,194,48,.58);color:var(--gold-2);font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+.rep-was{display:block;font-size:11.5px;color:var(--mute);text-decoration:line-through;font-weight:500}
+.rep-paid{display:block;font-size:14.5px;font-weight:800;color:var(--ink)}
+.rep-paid.is-soc{color:var(--gold-2)}
+.rep-disc{display:block;font-size:11px;color:var(--ok);font-weight:700;margin-top:1px}
+.rep-chk-col{display:none}
+.rep-chk-box{display:inline-block;width:13px;height:13px;border:1.5px solid #0b0c2c;border-radius:2px;vertical-align:middle}
 .rep-print-only{display:none}
 .rep-demo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;margin:14px 0 0;border-radius:var(--r);background:rgba(242,194,48,.11);border:1px dashed rgba(242,194,48,.46);font-size:13.5px;color:var(--ink)}
 .rep-demo-bar b{color:var(--gold-2)}
@@ -606,11 +622,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   .rep-table tfoot tr{background:rgba(242,194,48,.08);border-radius:8px;padding:10px 12px;margin-top:8px}
   .rep-table tfoot th{display:block;border:0;padding:0 0 6px;font-size:13px;color:var(--gold-2);background:transparent}
   .rep-table tfoot td{background:transparent;padding:3px 0 3px 8em}
+  .rep-tgroup-hd{padding:11px 12px}
 }
 @media print{
-  @page{margin:14mm}
+  @page{margin:13mm}
   body::before,body::after,.proto,header,footer,.pghead,.who,.tabs,.rep-controls,.rep-bar,.rep-demo-bar,.toast,.scrim,.drawer,.modal,.qrfocus,.imgzoom,.splash,.confetti-cv,.skip{display:none!important}
-  html,body{background:#fff!important;color:#111!important;padding:0!important;margin:0!important;font-size:12px!important}
+  html,body{background:#fff!important;color:#111!important;padding:0!important;margin:0!important;font-size:11.5px!important}
   .page{display:none!important}#p-diretoria.on{display:block!important}
   .wrap{max-width:none!important;padding:0!important;margin:0!important}
   .rep-print-hd{display:block!important;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid #0b0c2c}
@@ -624,23 +641,34 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   .rep-print-filters{margin-top:10px;padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:11.5px;color:#1e293b}
   .kpis{grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin:12px 0 16px!important}
   .kpi{background:#fff!important;border:1px solid #cbd5e1!important;border-radius:6px!important;padding:10px 12px!important;break-inside:avoid}
-  .kpi span,.kpi.kpi-top small{color:#475569!important;font-size:11px!important}
-  .kpi b,.kpi.pos b,.kpi.kpi-top b{color:#0b0c2c!important;font-size:18px!important}
+  .kpi span,.kpi small,.kpi.kpi-top small{color:#475569!important;font-size:10.5px!important}
+  .kpi b,.kpi.pos b,.kpi.kpi-top b{color:#0b0c2c!important;font-size:17px!important}
   .kpi.kpi-top b{font-size:13px!important}
   .panel{background:#fff!important;border:0!important;padding:0!important;margin:0 0 14px!important;box-shadow:none!important}
-  .panel h3{color:#0b0c2c!important;font-size:15px!important;margin:0 0 6px!important}
-  .panel.scroll{overflow:visible!important}
-  .rep-ord-items{font-size:11px!important;gap:2px!important}
+  .panel h3{color:#0b0c2c!important;font-size:14.5px!important;margin:0 0 6px!important}
+  .panel.scroll,.rep-tgroup .scroll{overflow:visible!important}
+  .rep-tgroups{gap:12px!important}
+  .rep-tgroup{background:#fff!important;border:1.5px solid #0b0c2c!important;border-radius:6px!important;break-inside:auto}
+  .rep-tgroup-hd{background:#f1f5f9!important;border-bottom:1.5px solid #0b0c2c!important;padding:7px 10px!important;break-after:avoid}
+  .rep-tgroup-hd h4{color:#0b0c2c!important;font-size:13.5px!important}
+  .rep-tgroup-sub,.rep-tgroup-sub b,.rep-tgroup-val{color:#0b0c2c!important;font-size:11px!important}
+  .rep-soc-badge{background:#fef3c7!important;border:1px solid #b45309!important;color:#92400e!important;font-size:9px!important;padding:1px 5px!important}
+  .rep-was{color:#64748b!important;font-size:9.5px!important}
+  .rep-paid,.rep-paid.is-soc{color:#0b0c2c!important;font-size:11px!important}
+  .rep-disc{color:#15803d!important;font-size:9.5px!important}
+  .rep-chk-col{display:table-cell!important;width:28px!important;text-align:center!important;vertical-align:middle!important}
+  .rep-ord-items{font-size:10.5px!important;gap:2px!important}
   .rep-ord-items small{color:#475569!important}
-  table{width:100%!important;border-collapse:collapse!important;font-size:11.5px!important}
+  table{width:100%!important;border-collapse:collapse!important;font-size:11px!important}
   .stack thead{display:table-header-group!important}
   .stack tr{display:table-row!important;padding:0!important;border:0!important;break-inside:avoid}
-  .stack td,.stack th{display:table-cell!important;padding:7px 8px!important;border:1px solid #cbd5e1!important;color:#111!important;text-align:left!important}
+  .stack td,.stack th{display:table-cell!important;padding:6px 7px!important;border:1px solid #cbd5e1!important;color:#111!important;text-align:left!important}
   .stack td.n,.stack th.n{text-align:right!important}
+  .stack td.rep-chk-col,.stack th.rep-chk-col{text-align:center!important}
   .stack td::before{display:none!important;content:none!important}
-  .stack th{background:#f1f5f9!important;color:#0b0c2c!important;font-size:10.5px!important}
+  .stack th{background:#f1f5f9!important;color:#0b0c2c!important;font-size:10px!important}
   .rep-table tfoot td,.rep-table tfoot th{background:#f8fafc!important;color:#0b0c2c!important;border-top:2px solid #0b0c2c!important;font-weight:800!important}
-  .st{background:transparent!important;border:1px solid #94a3b8!important;color:#1e293b!important;padding:1px 6px!important;font-size:10px!important}
+  .st{background:transparent!important;border:1px solid #94a3b8!important;color:#1e293b!important;padding:1px 6px!important;font-size:9.5px!important}
   .note{color:#475569!important}
   .rep-print-foot{display:block!important;margin-top:16px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:10.5px;color:#475569;text-align:right}
 }
@@ -1388,8 +1416,15 @@ async function dbItens(){
     }
   }
 }
-const cleanTurma=v=>String(v??'').trim().replace(/\s+/g,' ').slice(0,40);
+const TURMAS=['1º período','2º período','3º período','4º período','5º período','6º período','7º período','8º período','9º período','10º período','11º período','12º período','Não pertenço a nenhuma turma (Externo)'];
+const TURMA_VAZIA='Sem turma informada';
+const cleanTurma=v=>String(v??'').trim().replace(/\s+/g,' ').slice(0,60);
+const isValidTurma=v=>TURMAS.includes(cleanTurma(v));
+const turmaLabel=v=>cleanTurma(v)||TURMA_VAZIA;
+const turmaRank=t=>{const c=cleanTurma(t);if(!c||c===TURMA_VAZIA)return 99;const i=TURMAS.indexOf(c);return i>=0?i:50};
+const turmaOpts=(sel,emptyLbl='Selecione sua turma…')=>{const v=cleanTurma(sel);return `<option value="">${esc(emptyLbl)}</option>`+TURMAS.map(t=>`<option value="${esc(t)}" ${v===t?'selected':''}>${esc(t)}</option>`).join('')};
 const isMissingCol=e=>!!e&&(e.code==='PGRST204'||e.code==='42703'||/column.*turma/i.test(e.message||''));
+let dbTurmaColOk=true;
 async function dbSessao(){
   const {data}=await sb.auth.getSession();sess=data.session;
   S.customers=[];S.me=null;S.user=null;perfil=null;
@@ -1433,13 +1468,13 @@ async function carregar(){
   catch(e){console.error(e);toast('Não consegui falar com o servidor. Confira a internet e recarregue a página.')}
   redesenhar();
 }
-/* depois de entrar (Google ou código): pede o cadastro na primeira vez */
+/* depois de entrar (Google ou código): pede o cadastro na primeira vez ou completa a turma se faltar */
 async function aposEntrar(){
   await carregar();
   if(!sess)return;
-  if(!perfil){
+  if(!perfil||(dbTurmaColOk&&!isValidTurma(perfil.turma))){
     const md=sess.user.user_metadata||{};
-    auth={step:'profile',email:sess.user.email,nome:md.full_name||md.name||''};renderAuth();
+    auth={step:'profile',email:sess.user.email,nome:perfil?.nome||md.full_name||md.name||'',turma:perfil?.turma||'',whats:perfil?.whatsapp||'',waOk:!!perfil?.whatsapp_ok,existing:!!perfil};renderAuth();
     openModal();return;
   }
   loggedIn();
@@ -1447,8 +1482,9 @@ async function aposEntrar(){
 async function iniciarDb(){
   const volta=sessionStorage.getItem('volta');
   await carregar();
-  if(volta){sessionStorage.removeItem('volta');const [h,next]=volta.split('|');if(sess){afterLogin=next||null;if(!perfil)return aposEntrar();loggedIn();if(h&&h!=='#loja'&&location.hash!==h)location.hash=h}}
-  else if(sess&&!perfil)aposEntrar();
+  const faltaCadastro=!perfil||(dbTurmaColOk&&!isValidTurma(perfil.turma));
+  if(volta){sessionStorage.removeItem('volta');const [h,next]=volta.split('|');if(sess){afterLogin=next||null;if(faltaCadastro)return aposEntrar();loggedIn();if(h&&h!=='#loja'&&location.hash!==h)location.hash=h}}
+  else if(sess&&faltaCadastro)aposEntrar();
   sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')setTimeout(carregar,0)});
 }
 async function googleDb(){
@@ -1511,10 +1547,17 @@ async function authSubmitDb(id){
     if(id==='fProfile'){
       const nome=$('#pNome').value.trim().replace(/\s+/g,' '),turma=cleanTurma($('#pTurma')?.value),wa=$('#pWa').value.replace(/\D/g,'');
       if(nome.split(' ').length<2)return err('Escreva nome e sobrenome.');
+      if(!isValidTurma(turma))return err('Selecione sua turma.');
       if(wa&&(wa.length<10||wa.length>11))return err('WhatsApp precisa ter DDD + número, ou deixe em branco.');
-      if(!$('#pLgpd').checked)return err('Para criar a conta, aceite o uso dos dados.');
-      let {error}=await sb.from('perfis').insert({id:sess.user.id,nome,turma:turma||null,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#pWaOk').checked});
-      if(error&&isMissingCol(error))({error}=await sb.from('perfis').insert({id:sess.user.id,nome,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#pWaOk').checked}));
+      if(!auth.existing&&!$('#pLgpd')?.checked)return err('Para criar a conta, aceite o uso dos dados.');
+      let error;
+      if(auth.existing){
+        ({error}=await sb.from('perfis').update({nome,turma,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#pWaOk').checked}).eq('id',sess.user.id));
+        if(error&&isMissingCol(error)){dbTurmaColOk=false;({error}=await sb.from('perfis').update({nome,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#pWaOk').checked}).eq('id',sess.user.id))}
+      }else{
+        ({error}=await sb.from('perfis').insert({id:sess.user.id,nome,turma,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#pWaOk').checked}));
+        if(error&&isMissingCol(error)){dbTurmaColOk=false;({error}=await sb.from('perfis').insert({id:sess.user.id,nome,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#pWaOk').checked}))}
+      }
       if(error)return err(dbErr(error));
       await carregar();loggedIn();
     }
@@ -1529,9 +1572,10 @@ async function excluirDb(){
 async function salvarDadosDb(){
   const nome=$('#dNome').value.trim().replace(/\s+/g,' '),turma=cleanTurma($('#dTurma')?.value),wa=$('#dWa').value.replace(/\D/g,'');
   if(nome.split(' ').length<2)return void($('#dErr').textContent='Escreva nome e sobrenome.');
+  if(!isValidTurma(turma))return void($('#dErr').textContent='Selecione sua turma.');
   if(wa&&(wa.length<10||wa.length>11))return void($('#dErr').textContent='WhatsApp precisa ter DDD + número, ou deixe em branco.');
-  let {error}=await sb.from('perfis').update({nome,turma:turma||null,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#dWaOk').checked}).eq('id',sess.user.id);
-  if(error&&isMissingCol(error))({error}=await sb.from('perfis').update({nome,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#dWaOk').checked}).eq('id',sess.user.id));
+  let {error}=await sb.from('perfis').update({nome,turma,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#dWaOk').checked}).eq('id',sess.user.id);
+  if(error&&isMissingCol(error)){dbTurmaColOk=false;({error}=await sb.from('perfis').update({nome,whatsapp:wa||null,whatsapp_ok:!!wa&&$('#dWaOk').checked}).eq('id',sess.user.id))}
   if(error)return void($('#dErr').textContent=dbErr(error));
   await carregar();toast('Dados salvos.','ok');
 }
@@ -1540,7 +1584,7 @@ async function checkoutDb(){
   await cartSyncQ.catch(()=>{});
   const itens=cartPayload(cart);
   if(!itens.length){renderCart();return}
-  const turma=cleanTurma($('#cTurma')?.value||me()?.turma||'');
+  const turma=cleanTurma(me()?.turma||'');
   const baseArgs={p_itens:itens,p_avisar_whats:!!$('#cWaOk')?.checked};
   let {data,error}=await sb.rpc('criar_pedido',{...baseArgs,...(dbResCapable?{p_sessao:RES_SID}:{}),p_turma:turma||null});
   if(error&&isMissingRpc(error)){
@@ -1548,7 +1592,6 @@ async function checkoutDb(){
     if(error&&isMissingRpc(error)){dbResCapable=false;({data,error}=await sb.rpc('criar_pedido',baseArgs))}
   }
   if(error){await dbItens().catch(()=>{});renderShop();renderCart();if($('#cErr'))$('#cErr').textContent=dbErr(error);return}
-  if(me()&&turma)me().turma=turma;
   cart={};lastSyncedCart={};lastSyncedExp=0;cartHasSyncedOnce=false;cartExp=0;cartExpired=false;try{saveCart()}catch(e){}curOrder=data[0].id;
   await Promise.all([dbConta(),dbItens()]).catch(()=>{});
   renderShop();renderPix();
@@ -1738,20 +1781,20 @@ function renderAuth(){
     <form id="fGoogle"><label for="gEmail">E-mail do Google</label><input id="gEmail" type="email" value="maria.souza@gmail.com"><label for="gNome">Nome no Google</label><input id="gNome" value="Maria Souza"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Continuar</button></form>`;
   if(st==='code')h=`<h2>Digite o código</h2><p>Enviamos um código para <b>${esc(auth.email)}</b>. Pode levar um minuto; olhe também o spam.</p><div class="sim"${sb?' hidden':''}><b>Só no protótipo:</b> o código é <b>${auth.code}</b>. No site real ele chega no seu e-mail.</div>
     <form id="fCode"><label for="aCode">Código do e-mail</label><input id="aCode" class="codebox" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Entrar</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBack">Usar outro e-mail</button>`;
-  if(st==='profile')h=`<h2>Complete seu cadastro</h2><p class="note">É rapidinho e só na primeira vez.</p>
-    <form id="fProfile"><label for="pNome">Nome completo (vai no ingresso)</label><input id="pNome" autocomplete="name" value="${esc(auth.nome||'')}">
-    <label for="pTurma">Turma (ex.: Turma 54)</label><input id="pTurma" maxlength="40" placeholder="Ex.: Turma 54">
-    <label for="pWa">WhatsApp com DDD (opcional)</label><input id="pWa" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999">
-    <label class="chk"><input type="checkbox" id="pWaOk">Quero receber o aviso de compra no WhatsApp</label>
-    <label class="chk"><input type="checkbox" id="pLgpd">Li e aceito que a Atlética use meu nome, e-mail e WhatsApp só para meus pedidos, ingressos e plano sócio (LGPD), e concordo com os <a href="termos.html" target="_blank">Termos de Uso</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label>
-    <p class="err" id="aErr"></p><button class="b-lime" style="width:100%;margin-top:12px">Criar minha conta</button></form>`;
+  if(st==='profile')h=`<h2>${auth.existing?'Informe sua turma':'Complete seu cadastro'}</h2><p class="note">${auth.existing?'Selecione sua turma atual para vinculá-la automaticamente aos seus pedidos.':'É rapidinho e só na primeira vez.'}</p>
+    <form id="fProfile" novalidate><label for="pNome">Nome completo (vai no ingresso)</label><input id="pNome" autocomplete="name" value="${esc(auth.nome||'')}" required>
+    <label for="pTurma">Turma <span style="color:var(--gold)" aria-hidden="true">*</span></label><select id="pTurma" required>${turmaOpts(auth.turma,'Selecione sua turma…')}</select>
+    <label for="pWa">WhatsApp com DDD (opcional)</label><input id="pWa" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999" value="${esc(maskWa(auth.whats||''))}">
+    <label class="chk"><input type="checkbox" id="pWaOk" ${auth.waOk?'checked':''}>Quero receber o aviso de compra no WhatsApp</label>
+    ${auth.existing?'':`<label class="chk"><input type="checkbox" id="pLgpd">Li e aceito que a Atlética use meu nome, e-mail e WhatsApp só para meus pedidos, ingressos e plano sócio (LGPD), e concordo com os <a href="termos.html" target="_blank">Termos de Uso</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label>`}
+    <p class="err" id="aErr"></p><button class="b-lime" style="width:100%;margin-top:12px">${auth.existing?'Salvar e continuar':'Criar minha conta'}</button></form>`;
   $('#mBox').innerHTML=`<div class="authbox">${h}<button class="b-ghost" style="width:100%;margin-top:8px" data-closem>Cancelar</button></div>`;
   if($('#modal').classList.contains('on')){tituloModal();if(!$('#mBox').contains(document.activeElement))$('#mBox').focus({preventScroll:true})}
 }
 function finishLogin(email,nome){
   email=email.trim().toLowerCase();let c=S.customers.find(x=>x.email===email);
-  if(!c&&staffOf(email)){c={id:'C-'+rid(8),email,nome:staffOf(email).nome,turma:'',whats:'',waOk:false,criado:Date.now()};S.customers.push(c)}
-  if(!c){auth={step:'profile',email,nome};return renderAuth()}
+  if(!c&&staffOf(email)){c={id:'C-'+rid(8),email,nome:staffOf(email).nome,turma:'8º período',whats:'',waOk:false,criado:Date.now()};S.customers.push(c)}
+  if(!c||!isValidTurma(c.turma)){auth={step:'profile',email,nome:c?.nome||nome||'',turma:c?.turma||'',whats:c?.whats||'',waOk:!!c?.waOk,existing:!!c,cid:c?.id};return renderAuth()}
   S.me=c.id;save();loggedIn();
 }
 function loggedIn(){closeModal();const u=sb?S.user:staffOf(me().email);if(u&&!sb){S.user=u;save()}renderNav();renderAcctBtn();toast(u?'Olá! Portaria e Diretoria estão no menu.':'Olá, '+me().nome.split(' ')[0]+'!');const n=afterLogin;afterLogin=null;if(n==='cart'){renderCart();openDrawer()}else if(location.hash.slice(1)==='minha-conta')renderConta()}
@@ -1761,10 +1804,12 @@ function authSubmit(id){
   if(id==='fEmail'){const e=$('#aEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return err('Digite um e-mail válido.');auth={step:'code',email:e,code:String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)};renderAuth();$('#aCode').focus()}
   if(id==='fCode'){if($('#aCode').value.replace(/\D/g,'')!==auth.code)return err('Código errado. Confira no e-mail.');finishLogin(auth.email)}
   if(id==='fGoogle'){const e=$('#gEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(e))return err('Digite um e-mail válido.');finishLogin(e,$('#gNome').value.trim())}
-  if(id==='fProfile'){const nome=$('#pNome').value.trim(),turma=cleanTurma($('#pTurma')?.value),wa=$('#pWa').value.replace(/\D/g,'');
+  if(id==='fProfile'){const nome=$('#pNome').value.trim().replace(/\s+/g,' '),turma=cleanTurma($('#pTurma')?.value),wa=$('#pWa').value.replace(/\D/g,'');
     if(nome.split(/\s+/).length<2)return err('Escreva nome e sobrenome.');
+    if(!isValidTurma(turma))return err('Selecione sua turma.');
     if(wa&&(wa.length<10||wa.length>11))return err('WhatsApp precisa ter DDD + número, ou deixe em branco.');
-    if(!$('#pLgpd').checked)return err('Para criar a conta, aceite o uso dos dados.');
+    if(!auth.existing&&!$('#pLgpd')?.checked)return err('Para criar a conta, aceite o uso dos dados.');
+    if(auth.existing&&auth.cid){const c=S.customers.find(x=>x.id===auth.cid);if(c){Object.assign(c,{nome,turma,whats:wa,waOk:!!wa&&$('#pWaOk').checked});S.me=c.id;save();return loggedIn()}}
     const c={id:'C-'+rid(8),email:auth.email,nome,turma,whats:wa,waOk:!!wa&&$('#pWaOk').checked,criado:Date.now()};S.customers.push(c);S.me=c.id;save();loggedIn()}
 }
 
@@ -1847,7 +1892,7 @@ function fireConfetti(){
 function renderConta(){
   const c=me(),el=$('#mc');
   if(!c){$('#mcTitle').textContent='Minha conta';$('#mcSub').textContent='Seus ingressos, sua carteirinha de sócio e seus pedidos ficam aqui.';el.innerHTML=`<div class="panel login" style="text-align:center"><h2 style="font-size:28px">Entre na sua conta</h2><p>Para comprar e ver seus ingressos, entre com Google ou com um código no e-mail.</p><button class="b-royal" style="width:100%" id="loginBtn">Entrar ou criar conta</button></div>`;return}
-  $('#mcTitle').textContent='Olá, '+c.nome.split(' ')[0];$('#mcSub').textContent=c.email;
+  $('#mcTitle').textContent='Olá, '+c.nome.split(' ')[0];$('#mcSub').textContent=c.turma?`${c.email} · ${c.turma}`:c.email;
   const mem=S.members.filter(m=>m.customerId===c.id);
   const ords=S.orders.filter(o=>o.customerId===c.id);
   const tk=S.tickets.filter(t=>ords.some(o=>o.id===t.orderId)).sort((a,b)=>a.usado-b.usado);
@@ -1882,8 +1927,9 @@ function renderConta(){
      <div class="plantao-foot"><p class="note">Plantões fixos: ${esc(pl.frequencia)}. Apresente o QR Code de retirada para a diretoria dar baixa na hora.</p></div>
    </div>
    <h2 class="h3">Meus pedidos</h2><div class="panel">${ords.length?ords.map(o=>`<div class="ord"><div><b>${esc(o.id)}</b> · ${new Date(o.criado).toLocaleDateString('pt-BR')}<br><span class="note">${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join(', ')}${o.brinde?' + Brinde: '+esc(o.brinde):''}</span></div><div><b>${brl(o.total)}</b> <span class="st ${badge[o.status]}">${o.status}</span> ${o.status==='aguardando'?`<button class="mini b-lime" data-pay="${esc(o.id)}">Pagar</button>`:''}</div></div>`).join(''):'<p style="margin:0">Nenhum pedido ainda.</p>'}</div>
-   <h2 class="h3">Meus dados</h2><form class="panel" id="fDados"><label for="dNome">Nome completo</label><input id="dNome" value="${esc(c.nome)}">
-   <label for="dTurma">Turma</label><input id="dTurma" maxlength="40" value="${esc(c.turma||'')}" placeholder="Ex.: Turma 54">
+   <h2 class="h3">Meus dados</h2><form class="panel" id="fDados" novalidate><label for="dNome">Nome completo</label><input id="dNome" value="${esc(c.nome)}" required>
+   <label for="dTurma">Turma</label><select id="dTurma" required>${turmaOpts(c.turma,'Selecione sua turma…')}</select>
+   <p class="note" style="margin:4px 0 0">Atualize aqui na virada de semestre. Sua turma é vinculada automaticamente a todos os pedidos.</p>
    <label for="dWa">WhatsApp com DDD (opcional)</label><input id="dWa" inputmode="tel" value="${esc(maskWa(c.whats||''))}">
    <label class="chk"><input type="checkbox" id="dWaOk" ${c.waOk?'checked':''}>Quero receber o aviso de compra no WhatsApp</label><p class="err" id="dErr"></p>
    <div class="row" style="margin-top:12px"><button class="b-royal">Salvar</button><button type="button" class="b-ghost" id="custOut">Sair</button><button type="button" class="b-ghost" style="color:var(--bad)" id="custDel">Excluir minha conta</button></div>
@@ -2204,8 +2250,7 @@ function renderCart(){
   $('#dBody').innerHTML=list.map(x=>{const i=item(x.id),p=unitPrice(i),disc=soc&&hasSocioPrice(i);return `<div class="line" data-key="${esc(x.id)}"><div class="th">${pic(i)}</div><div><div class="nm">${esc(nomeVar(x.id))}</div><div class="qty"><button class="mini" data-dec="${esc(x.id)}" aria-label="Menos um">−</button><output>${x.qtd}</output><button class="mini" data-inc="${esc(x.id)}" aria-label="Mais um" ${x.qtd>=avail(i,sz(x.id))||i.sec==='socio'?'disabled':''}>+</button></div></div><div>${disc?`<s class="p-was">${brl(x.qtd*i.preco)}</s>`:''}<b>${brl(x.qtd*p)}</b></div></div>`}).join('')+
   (wonGift?`<div class="gift-line"><div class="gift-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></div><div><div class="nm">${esc(REWARD_GIFT)}</div><div class="sm">Brinde automático · meta de ${brl(REWARD_GOAL)} atingida</div></div><span class="gift-free">Grátis</span></div>`:'')+
   (!soc&&economia>0?`<div class="soc-save"><div><b>Economize ${brl(economia)} como Sócio</b><span>O desconto entra na hora neste pedido.</span></div><button type="button" class="mini b-gold" id="goSocioCart">Ver planos</button></div>`:'')+
-  (me()?`<form id="fCheck" novalidate><div class="panel" style="margin:14px 0 0;padding:12px">Comprando como <b>${esc(me().nome)}</b><br><span class="note">${esc(me().email)}</span></div>
-   <label for="cTurma" style="margin-top:10px">Turma (para conferência na retirada)</label><input id="cTurma" maxlength="40" value="${esc(me().turma||'')}" placeholder="Ex.: Turma 54">
+  (me()?`<form id="fCheck" novalidate><div class="panel" style="margin:14px 0 0;padding:12px">Comprando como <b>${esc(me().nome)}</b><br><span class="note">${esc(me().email)}${me().turma?' · '+esc(me().turma):''}</span></div>
    <label class="chk"><input type="checkbox" id="cWaOk" ${me().whats&&me().waOk?'checked':''} ${me().whats?'':'disabled'}>${me().whats?`Avisar também no WhatsApp ${esc(maskWa(me().whats))}`:'Sem WhatsApp cadastrado: o aviso fica só na sua conta'}</label>
    <p class="note">Seus ingressos, passe de retirada e carteirinha ficam em Minha conta assim que o Pix for confirmado.</p><p class="err" id="cErr"></p></form>`:`<div class="panel" style="margin-top:14px;padding:12px"><b>Entre para finalizar.</b><p class="note" style="margin:4px 0 0">A compra fica ligada à sua conta, e é lá que aparecem seus ingressos, retiradas e carteirinha de sócio.</p></div>`);
   $('#dFoot').innerHTML=(soc&&economia>0?`<div class="tot-save"><span>Desconto Sócio Croco</span><span>− ${brl(economia)}</span></div>`:'')+`<div class="tot"><span>Total</span><span>${brl(total)}</span></div>`+(me()?`<button class="b-lime" style="width:100%" form="fCheck" type="submit">Gerar Pix</button><p class="pass-sim" style="text-align:center;margin-top:8px">${sb?'O login é real. Pix e WhatsApp ainda são simulados: nada é cobrado.':'Versão de teste: login, Pix e WhatsApp são simulados.'}</p>`:`<button class="b-gold" style="width:100%" id="loginCart">Entrar ou criar conta</button>`);
@@ -2217,8 +2262,7 @@ function checkout(e){
   if(expireCart())return;
   const c=me();if(!c)return openAuth('cart');
   if(sb)return checkoutDb();
-  const nome=c.nome,turma=cleanTurma($('#cTurma')?.value||c.turma||''),wa=$('#cWaOk')?.checked?c.whats:'';
-  if(turma)c.turma=turma;
+  const nome=c.nome,turma=cleanTurma(c.turma||''),wa=$('#cWaOk')?.checked?c.whats:'';
   expire();
   // reserva "atômica": confere tudo antes de gravar
   for(const id in cart){const i=item(id);if(cart[id]>avail(i,sz(id))){$('#cErr').textContent=`${nomeVar(id)}: só restam ${avail(i,sz(id))}. Ajuste o carrinho.`;renderShop();return}}
@@ -2473,7 +2517,7 @@ function tVenda(){
   const opts=S.items.flatMap(i=>i.tamanhos?Object.keys(i.tamanhos).map(t=>[i.id+':'+t,i,t]):[[i.id,i,'']]).filter(([k,i,t])=>avail(i,t)>0).map(([k,i,t])=>`<option value="${esc(k)}">${esc(nomeVar(k))} · ${brl(i.preco)}${i.estoque!=null?` · ${avail(i,t)} disp.`:''}</option>`).join('');
   $('#tabBody').innerHTML=`<form class="panel" id="fVenda"><h3 style="font-size:24px">Registrar venda presencial ou por WhatsApp</h3>
    <div class="row"><div><label for="vItem">Item</label><select id="vItem">${opts}</select></div><div style="flex:0 1 110px"><label for="vQtd">Qtd.</label><input id="vQtd" type="number" min="1" value="1"></div><div><label for="vForma">Forma de pagamento</label><select id="vForma">${FORMAS.map(f=>`<option>${f}</option>`).join('')}</select></div></div>
-   <div class="row"><div><label for="vNome">Nome do comprador</label><input id="vNome"></div><div style="flex:0 1 160px"><label for="vTurma">Turma (opcional)</label><input id="vTurma" maxlength="40" placeholder="Ex.: Turma 54"></div><div><label for="vWa">WhatsApp (opcional)</label><input id="vWa" inputmode="tel"></div></div>
+   <div class="row"><div><label for="vNome">Nome do comprador</label><input id="vNome"></div><div style="flex:1 1 220px"><label for="vTurma">Turma (opcional)</label><select id="vTurma">${turmaOpts('','Sem turma informada')}</select></div><div><label for="vWa">WhatsApp (opcional)</label><input id="vWa" inputmode="tel"></div></div>
    <label class="chk" style="margin:10px 0 8px"><input type="checkbox" id="vSocio">Aplicar preço de Sócio Croco (quando houver desconto)</label>
    <p class="err" id="vErr"></p><button class="b-lime">Registrar venda</button>
    <p class="note">Desconta o estoque na hora, lança a entrada no financeiro e, se for ingresso, gera o QR.</p></form><div id="vRes"></div>`;
@@ -2522,7 +2566,7 @@ function tPedidos(){
   const badge={pago:'st-ok',aguardando:'st-wait',expirado:'st-out'};
   $('#tabBody').innerHTML=`<div class="kpis"><div class="kpi"><span>Pedidos pagos</span><b>${S.orders.filter(o=>o.status==='pago').length}</b></div><div class="kpi"><span>Prontos p/ retirada</span><b>${pks.filter(p=>p.status!=='retirado').length}</b></div><div class="kpi"><span>Sócios ativos</span><b>${socios.length}</b></div></div>
    <div class="panel scroll"><h3 style="font-size:22px">Retiradas de produtos (Plantão)</h3>${pks.length?`<table class="stack"><thead><tr><th>Passe</th><th>Aluno</th><th>Itens</th><th>Status</th><th></th></tr></thead><tbody>${pks.map(p=>`<tr><td><code>${esc(p.code)}</code><br><span class="note">${esc(p.orderId)}</span></td><td>${esc(p.nome)}</td><td>${p.itens.map(x=>`${x.qtd}× ${esc(x.nome)}${x.brinde?' (Brinde)':''}`).join('<br>')}</td><td><span class="st ${p.status==='retirado'?'st-ok':'st-low'}">${p.status==='retirado'?'Retirado':'Pronto para retirada'}</span></td><td>${p.status==='retirado'?'':`<button class="mini b-lime" data-baixa="${esc(p.code)}">Dar baixa</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum passe de retirada ainda.</p>'}</div>
-   <div class="panel scroll"><h3 style="font-size:22px">Pedidos</h3>${S.orders.length?`<table class="stack"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th class="n">Total</th><th>Origem</th><th>Status</th></tr></thead><tbody>${S.orders.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.nome)}<br><span class="note">${esc(o.email||'')} ${esc(maskWa(o.whats||''))}</span></td><td>${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join('<br>')}${o.brinde?`<br><span class="note">+ Brinde: ${esc(o.brinde)}</span>`:''}</td><td class="n">${brl(o.total)}</td><td>${o.origem==='site'?'Site':'Manual · '+esc(o.forma)}</td><td><span class="st ${badge[o.status]}">${o.status}</span></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum pedido ainda. Faça uma compra na loja para ver aparecer aqui.</p>'}</div>
+   <div class="panel scroll"><h3 style="font-size:22px">Pedidos</h3>${S.orders.length?`<table class="stack"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th class="n">Total</th><th>Origem</th><th>Status</th></tr></thead><tbody>${S.orders.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.nome)}${o.turma?` <span class="note">· ${esc(o.turma)}</span>`:''}<br><span class="note">${esc(o.email||'')} ${esc(maskWa(o.whats||''))}</span></td><td>${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join('<br>')}${o.brinde?`<br><span class="note">+ Brinde: ${esc(o.brinde)}</span>`:''}</td><td class="n">${brl(o.total)}</td><td>${o.origem==='site'?'Site':'Manual · '+esc(o.forma)}</td><td><span class="st ${badge[o.status]}">${o.status}</span></td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum pedido ainda. Faça uma compra na loja para ver aparecer aqui.</p>'}</div>
    <div class="panel scroll"><h3 style="font-size:22px">Sócios ativos</h3>${socios.length?`<table class="stack"><thead><tr><th>Nome</th><th>WhatsApp</th><th>Plano</th><th>Desde</th></tr></thead><tbody>${socios.map(s=>`<tr><td>${esc(s.nome)}</td><td>${esc(maskWa(s.whats||''))}</td><td>${esc(s.plano)}</td><td>${new Date(s.desde).toLocaleDateString('pt-BR')}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum sócio ainda.</p>'}</div>`;
 }
 function tIngressos(){
@@ -2540,7 +2584,7 @@ const ymd=ts=>{if(!ts)return '';const d=new Date(ts);if(isNaN(d))return '';retur
 const shiftDate=days=>{const d=new Date();d.setDate(d.getDate()+days);return ymd(d.getTime())};
 const fmtDateBR=s=>s?s.split('-').reverse().join('/'):'';
 const fmtDateTimeBR=ts=>ts?new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
-const rep={ini:today().slice(0,8)+'01',fim:today(),preset:'mes',pay:'pago',ret:'todos',view:'resumo'};
+const rep={ini:today().slice(0,8)+'01',fim:today(),preset:'mes',pay:'pago',ret:'todos',turma:'todas',view:'turma'};
 const REP_PAY_LBL={pago:'Confirmados',todos:'Todos',aguardando:'Pendentes',cancelado:'Cancelados / Expirados'};
 const REP_RET_LBL={todos:'Todos',retirado:'Retirados',pendente:'A retirar'};
 function setRepPreset(p){
@@ -2561,28 +2605,31 @@ let repDemoOn=(()=>{try{return localStorage.getItem(REP_DEMO_KEY)!=='0'}catch(e)
 function setRepDemo(on){repDemoOn=!!on;try{localStorage.setItem(REP_DEMO_KEY,repDemoOn?'1':'0')}catch(e){}}
 function buildRepDemo(){
   const at=(daysAgo,hr=14,mn=20)=>{const d=new Date();d.setDate(d.getDate()-daysAgo);d.setHours(hr,mn,0,0);return d.getTime()};
-  const pr=(id,soc)=>{const it=item(id);if(!it)return 50;return soc&&it.precoSocio?it.precoSocio:it.preco};
-  const mk=(id,days,hr,mn,nome,status,retirado,origem,itens)=>{
+  const prOrig=id=>{const it=item(id);return it?Number(it.preco):50};
+  const pr=(id,soc)=>{const it=item(id);if(!it)return 50;return soc&&it.precoSocio&&it.precoSocio<it.preco?Number(it.precoSocio):Number(it.preco)};
+  const mk=(id,days,hr,mn,nome,turma,isSoc,status,retirado,origem,itens)=>{
     const ts=at(days,hr,mn);
-    const list=itens.map(([k,qtd,soc])=>({id:k,qtd,preco:pr(k,soc),nome:nomeVar(k)||k}));
+    const list=itens.map(([k,qtd])=>{const orig=prOrig(k),p=pr(k,isSoc);return {id:k,qtd,preco:p,precoOriginal:orig,nome:nomeVar(k)||k}});
     const total=list.reduce((a,x)=>a+x.qtd*x.preco,0);
+    const valorOriginal=list.reduce((a,x)=>a+x.qtd*x.precoOriginal,0);
+    const descontoSocio=Math.max(0,valorOriginal-total);
     return {
-      order:{id,nome,email:'',whats:'',itens:list,total,criado:ts,pagoEm:status==='pago'?ts+120000:undefined,status,origem,forma:origem==='site'?'Pix':'Cartão',demo:true},
+      order:{id,nome,turma,isSocio:!!isSoc,valorOriginal,descontoSocio,email:'',whats:'',itens:list,total,criado:ts,pagoEm:status==='pago'?ts+120000:undefined,status,origem,forma:origem==='site'?'Pix':'Cartão',demo:true},
       pickup:status==='pago'?{code:'RET-'+id.replace(/[^A-Z0-9]/g,''),orderId:id,nome,itens:list,status:retirado?'retirado':'pronto',criadoEm:ts+120000,retiradoEm:retirado?ts+3600000:null,demo:true}:null
     };
   };
   const packs=[
-    mk('P-SIM01',0,10,15,'Beatriz Almeida','pago',false,'site',[['p-camisa:M',2,true],['p-caneca',1,true]]),
-    mk('P-SIM02',0,9,40,'Gabriel Nogueira','pago',true,'manual',[['p-kit',1,false],['p-pin',2,false]]),
-    mk('P-SIM03',0,8,55,'Mariana Duarte','aguardando',false,'site',[['p-sueter:G',1,false],['p-faixa',1,false]]),
-    mk('P-SIM04',2,16,30,'Pedro Henrique Silva','pago',true,'site',[['p-camisa:G',2,false],['p-bermuda:M',1,false]]),
-    mk('P-SIM05',3,19,10,'Lara Vasconcelos','pago',false,'site',[['p-camisa:M',1,true],['p-sueter:M',1,true],['ing-calourada',1,true]]),
-    mk('P-SIM06',4,12,20,'Lucas Martins','expirado',false,'site',[['p-kit',2,false]]),
-    mk('P-SIM07',5,15,45,'Sofia Rezende','pago',true,'site',[['p-camisa:P',1,false],['p-faixa',2,false],['p-pin',3,false]]),
-    mk('P-SIM08',9,18,5,'Matheus Oliveira','pago',true,'manual',[['p-camisa:M',3,false],['p-caneca',2,false]]),
-    mk('P-SIM09',13,11,50,'Camila Ferreira','pago',false,'site',[['p-sueter:M',2,true],['p-caneca',1,true]]),
-    mk('P-SIM10',21,17,15,'Rafael Teixeira','pago',true,'site',[['p-kit',2,false],['p-camisa:GG',1,false]]),
-    mk('P-SIM11',44,14,35,'Júlia Mendonça','pago',true,'site',[['p-camisa:G',1,true],['p-sueter:G',1,true],['p-pin',2,true]])
+    mk('P-SIM01',0,10,15,'Beatriz Almeida','1º período',true,'pago',false,'site',[['p-camisa:M',2],['p-caneca',1]]),
+    mk('P-SIM02',0,9,40,'Gabriel Nogueira','1º período',false,'pago',true,'manual',[['p-kit',1],['p-pin',2]]),
+    mk('P-SIM03',0,8,55,'Mariana Duarte','3º período',false,'aguardando',false,'site',[['p-sueter:G',1],['p-faixa',1]]),
+    mk('P-SIM04',2,16,30,'Pedro Henrique Silva','3º período',false,'pago',true,'site',[['p-camisa:G',2],['p-bermuda:M',1]]),
+    mk('P-SIM05',3,19,10,'Lara Vasconcelos','5º período',true,'pago',false,'site',[['p-camisa:M',1],['p-sueter:M',1],['ing-calourada',1]]),
+    mk('P-SIM06',4,12,20,'Lucas Martins','5º período',false,'expirado',false,'site',[['p-kit',2]]),
+    mk('P-SIM07',5,15,45,'Sofia Rezende','8º período',false,'pago',true,'site',[['p-camisa:P',1],['p-faixa',2],['p-pin',3]]),
+    mk('P-SIM08',9,18,5,'Matheus Oliveira','8º período',true,'pago',true,'manual',[['p-camisa:M',3],['p-caneca',2]]),
+    mk('P-SIM09',13,11,50,'Camila Ferreira','12º período',true,'pago',false,'site',[['p-sueter:M',2],['p-caneca',1]]),
+    mk('P-SIM10',21,17,15,'Rafael Teixeira','Não pertenço a nenhuma turma (Externo)',false,'pago',true,'site',[['p-kit',2],['p-camisa:GG',1]]),
+    mk('P-SIM11',44,14,35,'Júlia Mendonça','',true,'pago',true,'site',[['p-camisa:G',1],['p-sueter:G',1],['p-pin',2]])
   ];
   return {orders:packs.map(p=>p.order),pickups:packs.map(p=>p.pickup).filter(Boolean)};
 }
@@ -2605,8 +2652,8 @@ function calcRelatorioProdutos(){
     if(rep.pay==='cancelado')return st==='expirado'||st==='cancelado';
     return true;
   };
-  const grupos=new Map(),pedidos=[],detalhes=[];
-  let totalUnid=0,totalVal=0;
+  const grupos=new Map(),turmaMap=new Map(),pedidos=[],detalhes=[];
+  let totalUnid=0,totalVal=0,totalOrig=0,totalDesc=0,totalSocios=0;
   for(const o of allOrders){
     if(!matchPay(o.status))continue;
     const prodItens=(o.itens||[]).filter(isProdLine);
@@ -2618,15 +2665,20 @@ function calcRelatorioProdutos(){
     const pk=pkByOrder.get(o.id);
     const retState=o.status!=='pago'?'na':(pk?.status==='retirado'?'retirado':'pendente');
     if(rep.ret!=='todos'&&retState!==rep.ret)continue;
+    const tLbl=turmaLabel(o.turma);
+    if(rep.turma!=='todas'&&tLbl!==rep.turma)continue;
     const ordItens=[];
-    let ordQtd=0,ordVal=0;
+    let ordQtd=0,ordVal=0,ordOrig=0,ordDesc=0;
     for(const x of prodItens){
       const it=item(x.id),tam=sz(x.id),baseId=String(x.id||'').split(':')[0];
       const prodNome=it?it.nome:String(x.nome||baseId).replace(/\s*·\s*Tam\.\s*[^·]+$/i,'').trim();
       const varLbl=tam||'Único';
-      const qtd=Number(x.qtd)||0,unitVal=Number(x.preco ?? it?.preco ?? 0),sub=qtd*unitVal;
-      totalUnid+=qtd;totalVal+=sub;
-      ordQtd+=qtd;ordVal+=sub;
+      const qtd=Number(x.qtd)||0;
+      const unitVal=Number(x.preco ?? it?.preco ?? 0);
+      const unitOrig=Math.max(unitVal,Number(x.precoOriginal ?? it?.preco ?? unitVal));
+      const sub=qtd*unitVal,subOrig=qtd*unitOrig,descItem=Math.max(0,subOrig-sub);
+      totalUnid+=qtd;totalVal+=sub;totalOrig+=subOrig;totalDesc+=descItem;
+      ordQtd+=qtd;ordVal+=sub;ordOrig+=subOrig;ordDesc+=descItem;
       const key=baseId+'|'+tam;
       let g=grupos.get(key);
       if(!g){
@@ -2639,15 +2691,36 @@ function calcRelatorioProdutos(){
         grupos.set(key,g);
       }
       g.qtd+=qtd;g.valor+=sub;
-      ordItens.push({produto:prodNome,tam:varLbl,qtd,unitVal,valor:sub});
-      detalhes.push({ts,pedido:o.id,comprador:o.nome||'—',produto:prodNome,tam:varLbl,qtd,unitVal,valor:sub,status:o.status,retState,retCode:pk?.code||'',origem:o.origem,forma:o.forma||''});
+      ordItens.push({produto:prodNome,tam:varLbl,qtd,unitVal,unitOrig,descItem,valor:sub});
     }
-    pedidos.push({ts,pedido:o.id,comprador:o.nome||'—',origem:o.origem==='site'?'Site':'Manual'+(o.forma?' · '+o.forma:''),itens:ordItens,qtd:ordQtd,valor:ordVal,status:o.status,retState,retCode:pk?.code||''});
+    const ordSocio=!!o.isSocio||ordDesc>0||(Number(o.descontoSocio)||0)>0;
+    if(ordSocio)totalSocios++;
+    const pedObj={
+      ts,pedido:o.id,turma:tLbl,comprador:o.nome||'—',isSocio:ordSocio,
+      origem:o.origem==='site'?'Site':'Manual'+(o.forma?' · '+o.forma:''),
+      itens:ordItens,qtd:ordQtd,valor:ordVal,valorOriginal:ordOrig,desconto:ordDesc,
+      status:o.status,retState,retCode:pk?.code||''
+    };
+    pedidos.push(pedObj);
+    let tg=turmaMap.get(tLbl);
+    if(!tg){tg={turma:tLbl,rank:turmaRank(tLbl),pedidos:[],totalPedidos:0,totalUnid:0,totalVal:0,totalDesc:0};turmaMap.set(tLbl,tg)}
+    tg.pedidos.push(pedObj);tg.totalPedidos++;tg.totalUnid+=ordQtd;tg.totalVal+=ordVal;tg.totalDesc+=ordDesc;
+    for(const it of ordItens){
+      detalhes.push({
+        ts,turma:tLbl,rank:turmaRank(tLbl),pedido:o.id,comprador:o.nome||'—',isSocio:ordSocio,
+        produto:it.produto,tam:it.tam,qtd:it.qtd,unitVal:it.unitVal,unitOrig:it.unitOrig,
+        descItem:it.descItem,valor:it.valor,status:o.status,retState,retCode:pk?.code||'',
+        origem:o.origem,forma:o.forma||''
+      });
+    }
   }
+  const cmpTurma=(a,b)=>a.rank-b.rank||a.turma.localeCompare(b.turma,'pt-BR');
   const rows=[...grupos.values()].sort((a,b)=>b.qtd-a.qtd||b.valor-a.valor||a.nome.localeCompare(b.nome,'pt-BR')||a.tam.localeCompare(b.tam,'pt-BR'));
-  pedidos.sort((a,b)=>(b.ts||0)-(a.ts||0));
-  detalhes.sort((a,b)=>(b.ts||0)-(a.ts||0)||a.pedido.localeCompare(b.pedido,'pt-BR'));
-  return {rows,pedidos,detalhes,totalUnid,totalVal,totalPedidos:pedidos.length,top:rows[0]||null};
+  const turmas=[...turmaMap.values()].sort(cmpTurma);
+  for(const tg of turmas)tg.pedidos.sort((a,b)=>(b.ts||0)-(a.ts||0)||a.pedido.localeCompare(b.pedido,'pt-BR'));
+  pedidos.sort((a,b)=>turmaRank(a.turma)-turmaRank(b.turma)||a.turma.localeCompare(b.turma,'pt-BR')||(b.ts||0)-(a.ts||0));
+  detalhes.sort((a,b)=>cmpTurma(a,b)||(b.ts||0)-(a.ts||0)||a.pedido.localeCompare(b.pedido,'pt-BR'));
+  return {rows,turmas,pedidos,detalhes,totalUnid,totalVal,totalOrig,totalDesc,totalSocios,totalPedidos:pedidos.length,top:rows[0]||null};
 }
 function tRelatorio(){
   const R=calcRelatorioProdutos(),vazio=!R.rows.length;
@@ -2660,27 +2733,49 @@ function tRelatorio(){
   const topTxt=R.top?(R.top.nome+(R.top.tam!=='Único'?` (${R.top.tam})`:'')):'—';
   const topSub=R.top?`${R.top.qtd} ${R.top.qtd===1?'unidade':'unidades'} · ${brl(R.top.valor)}`:'Sem vendas no período';
   const emitidoAgora=fmtDateTimeBR(Date.now());
-  const tblConsolidado=`<div class="panel scroll${rep.view==='resumo'?'':' rep-print-only'}"><h3 style="font-size:22px;margin-bottom:10px">Vendas consolidadas por produto e variação</h3>
+  const turmaFiltroLbl=rep.turma==='todas'?'Todas as turmas':rep.turma;
+  const turmaFiltroOpts=`<option value="todas" ${rep.turma==='todas'?'selected':''}>Todas as turmas</option>`+
+    [...TURMAS,TURMA_VAZIA].map(t=>`<option value="${esc(t)}" ${rep.turma===t?'selected':''}>${esc(t)}</option>`).join('');
+  const renderValorPago=p=>{
+    const temDesc=p.desconto>0.005;
+    return `${temDesc?`<s class="rep-was">${brl(p.valorOriginal)}</s>`:''}<span class="rep-paid${p.isSocio?' is-soc':''}">${brl(p.valor)}</span>${temDesc?`<span class="rep-disc">− ${brl(p.desconto)} sócio</span>`:''}`;
+  };
+  const secTurmas=`<div class="${rep.view==='turma'?'':'rep-print-only'}"><div class="rep-tgroups">${R.turmas.map(tg=>`<section class="rep-tgroup">
+      <div class="rep-tgroup-hd">
+        <h4>${esc(tg.turma)}</h4>
+        <div class="rep-tgroup-sub">
+          <span><b>${tg.totalPedidos}</b> ${tg.totalPedidos===1?'pedido':'pedidos'}</span>
+          <span><b>${tg.totalUnid}</b> ${tg.totalUnid===1?'unidade':'unidades'}</span>
+          <span class="rep-tgroup-val">${brl(tg.totalVal)}</span>
+        </div>
+      </div>
+      <div class="scroll"><table class="stack rep-table">
+        <thead><tr><th class="rep-chk-col" aria-label="Conferência">Conf.</th><th>Pedido / Data</th><th>Comprador</th><th>Itens do pedido</th><th class="n">Valor pago</th><th>Status</th></tr></thead>
+        <tbody>${tg.pedidos.map(p=>`<tr>
+          <td class="rep-chk-col"><span class="rep-chk-box" aria-hidden="true"></span></td>
+          <td data-l="Pedido"><b>${esc(p.pedido)}</b><br><span class="note">${esc(fmtDateTimeBR(p.ts))}</span></td>
+          <td data-l="Comprador"><b>${esc(p.comprador)}</b>${p.isSocio?'<span class="rep-soc-badge">Sócio</span>':''}<br><span class="note">${esc(p.origem)}</span></td>
+          <td data-l="Itens"><ul class="rep-ord-items">${p.itens.map(it=>`<li><span>${it.qtd}× ${esc(it.produto)}${it.tam!=='Único'?` (${esc(it.tam)})`:''}</span><small>${brl(it.unitVal)}/un.</small></li>`).join('')}</ul></td>
+          <td class="n" data-l="Valor pago">${renderValorPago(p)}</td>
+          <td data-l="Status"><span class="rep-st-pair"><span class="st ${stPayCls[p.status]||'st-wait'}">${esc(stPayLbl[p.status]||p.status)}</span>${p.retState!=='na'?`<span class="st ${stRetCls[p.retState]}">${esc(stRetLbl[p.retState])}</span>`:''}</span>${p.retCode?`<br><span class="note">${esc(p.retCode)}</span>`:''}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </section>`).join('')}</div></div>`;
+  const tblConsolidado=`<div class="panel scroll${rep.view==='resumo'?'':' rep-print-only'}"><h3 style="font-size:22px;margin-bottom:10px">Resumo consolidado por produto e variação</h3>
     <table class="stack rep-table">
       <thead><tr><th>Produto</th><th>Tamanho / Variação</th><th class="n">Qtd. vendida</th><th class="n">Valor arrecadado</th><th class="n">Estoque atual</th></tr></thead>
       <tbody>${R.rows.map(r=>`<tr><td><b>${esc(r.nome)}</b></td><td>${esc(r.tam)}</td><td class="n">${r.qtd}</td><td class="n">${brl(r.valor)}</td><td class="n">${estHtml(r.estoque)}</td></tr>`).join('')}</tbody>
       <tfoot><tr><th colspan="2">Total Geral</th><td class="n" data-l="Qtd. vendida">${R.totalUnid}</td><td class="n" data-l="Valor arrecadado">${brl(R.totalVal)}</td><td class="n" data-l="Estoque atual">—</td></tr></tfoot>
     </table></div>`;
-  const tblPedidos=`<div class="panel scroll${rep.view==='detalhe'?'':' rep-print-only'}"><h3 style="font-size:22px;margin-bottom:10px">Pedidos de produtos no período (agrupado por pedido)</h3>
-    <table class="stack rep-table">
-      <thead><tr><th>Pedido / Data</th><th>Comprador</th><th>Produtos do pedido</th><th class="n">Qtd.</th><th class="n">Total</th><th>Status</th></tr></thead>
-      <tbody>${R.pedidos.map(p=>`<tr><td><b>${esc(p.pedido)}</b><br><span class="note">${esc(fmtDateTimeBR(p.ts))}</span></td><td>${esc(p.comprador)}<br><span class="note">${esc(p.origem)}</span></td><td><ul class="rep-ord-items">${p.itens.map(it=>`<li><span>${it.qtd}× ${esc(it.produto)}${it.tam!=='Único'?` (${esc(it.tam)})`:''}</span><small>${brl(it.valor)}</small></li>`).join('')}</ul></td><td class="n">${p.qtd}</td><td class="n"><b>${brl(p.valor)}</b></td><td><span class="rep-st-pair"><span class="st ${stPayCls[p.status]||'st-wait'}">${esc(stPayLbl[p.status]||p.status)}</span>${p.retState!=='na'?`<span class="st ${stRetCls[p.retState]}">${esc(stRetLbl[p.retState])}</span>`:''}</span>${p.retCode?`<br><span class="note">${esc(p.retCode)}</span>`:''}</td></tr>`).join('')}</tbody>
-      <tfoot><tr><th colspan="3">Total Geral (${R.pedidos.length} ${R.pedidos.length===1?'pedido':'pedidos'})</th><td class="n" data-l="Qtd.">${R.totalUnid}</td><td class="n" data-l="Total">${brl(R.totalVal)}</td><td data-l="Status">—</td></tr></tfoot>
-    </table></div>`;
   const corpoTabela=vazio
-    ?`<div class="panel empty" style="max-width:none"><b>Nenhuma venda de produto encontrada neste período</b><p class="note">Ajuste as datas ou os filtros de pagamento e retirada acima para consultar outro intervalo.</p></div>`
-    :(tblConsolidado+tblPedidos);
+    ?`<div class="panel empty" style="max-width:none"><b>Nenhuma venda de produto encontrada neste período</b><p class="note">Ajuste as datas ou os filtros de turma, pagamento e retirada acima para consultar outro intervalo.</p></div>`
+    :(secTurmas+tblConsolidado);
   $('#tabBody').innerHTML=`
     <div class="rep-print-hd" aria-hidden="true">
       <div class="rep-print-top">
         <div class="rep-print-brand">
           <img src="logo.webp" alt="">
-          <div><b>Atlética Medicina Univaço · A.A.A.M.U.</b><span>Relatório Oficial de Vendas de Produtos — Crocs Store</span></div>
+          <div><b>Atlética Medicina Univaço · A.A.A.M.U.</b><span>Relatório Oficial de Vendas de Produtos por Turma — Crocs Store</span></div>
         </div>
         <div class="rep-print-meta">
           <div><b>Período:</b> ${esc(repPeriodoTxt())}</div>
@@ -2689,7 +2784,7 @@ function tRelatorio(){
         </div>
       </div>
       <div class="rep-print-filters">
-        <b>Filtros aplicados:</b> Pagamento: ${esc(REP_PAY_LBL[rep.pay]||rep.pay)} · Retirada: ${esc(REP_RET_LBL[rep.ret]||rep.ret)} · Relatório completo (consolidado + por pedido)
+        <b>Filtros aplicados:</b> Turma: ${esc(turmaFiltroLbl)} · Pagamento: ${esc(REP_PAY_LBL[rep.pay]||rep.pay)} · Retirada: ${esc(REP_RET_LBL[rep.ret]||rep.ret)} · Lista de conferência por Turma + Resumo por Produto
       </div>
     </div>
     <form class="panel rep-controls" id="fRep" novalidate>
@@ -2699,23 +2794,24 @@ function tRelatorio(){
       <div class="row">
         <div><label for="repIni" style="margin-top:0">Data inicial</label><input id="repIni" type="date" value="${esc(rep.ini)}"></div>
         <div><label for="repFim" style="margin-top:0">Data final</label><input id="repFim" type="date" value="${esc(rep.fim)}"></div>
+        <div><label for="repTurma" style="margin-top:0">Turma</label><select id="repTurma">${turmaFiltroOpts}</select></div>
         <div><label for="repPay" style="margin-top:0">Pagamento</label><select id="repPay">${Object.entries(REP_PAY_LBL).map(([k,n])=>`<option value="${k}" ${rep.pay===k?'selected':''}>${n}</option>`).join('')}</select></div>
         <div><label for="repRet" style="margin-top:0">Retirada</label><select id="repRet">${Object.entries(REP_RET_LBL).map(([k,n])=>`<option value="${k}" ${rep.ret===k?'selected':''}>${n}</option>`).join('')}</select></div>
         <button type="submit" class="b-gold">Gerar relatório</button>
       </div>
       <p class="err" id="repErr"></p>
     </form>
-    ${repDemoOn?`<div class="rep-demo-bar"><span><b>Modo teste ativo:</b> incluindo 11 vendas simuladas para testar filtros, CSV e PDF (sem alterar estoque nem banco real).</span><button type="button" class="mini b-ghost" id="repDemoToggle">Desativar simulação</button></div>`:`<div style="display:flex;justify-content:flex-end;margin:-6px 0 4px"><button type="button" class="mini b-ghost" id="repDemoToggle">Simular vendas de teste</button></div>`}
+    ${repDemoOn?`<div class="rep-demo-bar"><span><b>Modo teste ativo:</b> incluindo 11 vendas simuladas por turma para testar filtros, descontos de sócio, CSV e PDF (sem alterar estoque nem banco real).</span><button type="button" class="mini b-ghost" id="repDemoToggle">Desativar simulação</button></div>`:`<div style="display:flex;justify-content:flex-end;margin:-6px 0 4px"><button type="button" class="mini b-ghost" id="repDemoToggle">Simular vendas de teste</button></div>`}
     <div class="kpis">
       <div class="kpi"><span>Unidades vendidas</span><b>${R.totalUnid}</b></div>
-      <div class="kpi pos"><span>Faturamento em produtos</span><b>${brl(R.totalVal)}</b></div>
-      <div class="kpi"><span>Pedidos com produtos</span><b>${R.totalPedidos}</b></div>
+      <div class="kpi pos"><span>Faturamento real recebido</span><b>${brl(R.totalVal)}</b>${R.totalDesc>0?`<small style="display:block;font-size:12px;color:var(--mute);margin-top:3px">Desconto sócio: − ${brl(R.totalDesc)}</small>`:''}</div>
+      <div class="kpi"><span>Pedidos com produtos</span><b>${R.totalPedidos}</b>${R.totalPedidos?`<small style="display:block;font-size:12px;color:var(--mute);margin-top:3px">${R.turmas.length} ${R.turmas.length===1?'turma':'turmas'}${R.totalSocios?` · ${R.totalSocios} sócio${R.totalSocios===1?'':'s'}`:''}</small>`:''}</div>
       <div class="kpi kpi-top"><span>Mais vendido no período</span><b>${esc(topTxt)}</b><small>${esc(topSub)}</small></div>
     </div>
     <div class="rep-bar">
       <div class="rep-views" role="tablist" aria-label="Modo de visualização do relatório">
-        <button type="button" role="tab" data-rep-view="resumo" aria-selected="${rep.view==='resumo'}">Consolidado por produto</button>
-        <button type="button" role="tab" data-rep-view="detalhe" aria-selected="${rep.view==='detalhe'}">Por pedido (${R.pedidos.length})</button>
+        <button type="button" role="tab" data-rep-view="turma" aria-selected="${rep.view==='turma'}">Por Turma / Pedido (${R.totalPedidos})</button>
+        <button type="button" role="tab" data-rep-view="resumo" aria-selected="${rep.view==='resumo'}">Resumo por Produto</button>
       </div>
       <div class="rep-acts">
         <button type="button" class="b-lime" id="repCsv" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Exportar Excel / CSV</button>
@@ -2723,9 +2819,10 @@ function tRelatorio(){
       </div>
     </div>
     ${corpoTabela}
-    <div class="rep-print-foot" aria-hidden="true">Documento gerado automaticamente pelo sistema da Atlética Medicina Univaço (A.A.A.M.U.) · Período: ${esc(repPeriodoTxt())}</div>`;
+    <div class="rep-print-foot" aria-hidden="true">Documento gerado automaticamente pelo sistema da Atlética Medicina Univaço (A.A.A.M.U.) · Período: ${esc(repPeriodoTxt())} · Turma: ${esc(turmaFiltroLbl)}</div>`;
   if($('#repIni'))$('#repIni').value=rep.ini;
   if($('#repFim'))$('#repFim').value=rep.fim;
+  if($('#repTurma'))$('#repTurma').value=rep.turma;
   if($('#repPay'))$('#repPay').value=rep.pay;
   if($('#repRet'))$('#repRet').value=rep.ret;
 }
@@ -2733,13 +2830,14 @@ function aplicarFiltrosRelatorio(){
   const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';
   if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}
   rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom';
+  if($('#repTurma'))rep.turma=$('#repTurma').value;
   if($('#repPay'))rep.pay=$('#repPay').value;
   if($('#repRet'))rep.ret=$('#repRet').value;
   tRelatorio();
 }
 function exportRelatorioCsv(){
   const R=calcRelatorioProdutos();
-  if(!R.rows.length)return toast('Nenhuma venda de produto para exportar neste período.','warn');
+  if(!R.detalhes.length)return toast('Nenhuma venda de produto para exportar neste período.','warn');
   const cell=v=>{
     let s=String(v??'').replace(/[\r\n]+/g,' ');
     if(/^[=+\-@\t]/.test(s))s="'"+s;
@@ -2748,42 +2846,35 @@ function exportRelatorioCsv(){
   const numBR=v=>Number(v||0).toFixed(2).replace('.',',');
   const stPayLbl={pago:'Confirmado',aguardando:'Pendente',expirado:'Expirado',cancelado:'Cancelado'};
   const stRetLbl={retirado:'Retirado',pendente:'A retirar',na:'Não aplicável'};
+  const cabecalho=[
+    'Turma','Código do Pedido','Data','Nome do Comprador','Sócio (Sim/Não)',
+    'Produto','Tamanho/Variação','Quantidade','Valor Unitário',
+    'Desconto Sócio','Valor Pago','Status Pagamento','Status Retirada'
+  ].map(cell);
   const linhas=[
-    [cell('Relatório de Vendas de Produtos — Atlética Medicina Univaço (A.A.A.M.U.)')],
-    [cell('Período'),cell(repPeriodoTxt()),cell('Pagamento'),cell(REP_PAY_LBL[rep.pay]||rep.pay),cell('Retirada'),cell(REP_RET_LBL[rep.ret]||rep.ret)],
-    [cell('Emitido em'),cell(fmtDateTimeBR(Date.now())),cell('Pedidos com produtos'),R.totalPedidos,cell('Unidades vendidas'),R.totalUnid,cell('Faturamento total (R$)'),numBR(R.totalVal)],
-    [],
-    [cell('1. CONSOLIDADO POR PRODUTO E VARIAÇÃO')],
-    ['Produto','Tamanho / Variação','Quantidade vendida','Valor total arrecadado (R$)','Estoque atual restante'].map(cell),
-    ...R.rows.map(r=>[cell(r.nome),cell(r.tam),r.qtd,numBR(r.valor),r.estoque==null?cell('—'):r.estoque]),
-    [cell('TOTAL GERAL'),cell(''),R.totalUnid,numBR(R.totalVal),cell('')],
-    [],
-    [cell('2. PEDIDOS DO PERÍODO (AGRUPADO POR PEDIDO)')],
-    ['Pedido','Data / Hora','Comprador','Origem','Itens do pedido','Qtd. total','Valor em produtos (R$)','Status pagamento','Status retirada','Passe retirada'].map(cell),
-    ...R.pedidos.map(p=>[
-      cell(p.pedido),
-      cell(fmtDateTimeBR(p.ts)),
-      cell(p.comprador),
-      cell(p.origem),
-      cell(p.itens.map(it=>`${it.qtd}x ${it.produto}${it.tam!=='Único'?' ('+it.tam+')':''}`).join(' + ')),
-      p.qtd,
-      numBR(p.valor),
-      cell(stPayLbl[p.status]||p.status),
-      cell(stRetLbl[p.retState]||'—'),
-      cell(p.retCode||'—')
-    ]),
-    [cell('TOTAL GERAL'),cell(`${R.pedidos.length} pedidos`),cell(''),cell(''),cell(''),R.totalUnid,numBR(R.totalVal),cell(''),cell(''),cell('')],
-    [],
-    [cell('3. ITENS DETALHADOS POR PEDIDO')],
-    ['Pedido','Data / Hora','Comprador','Produto','Tamanho / Variação','Quantidade','Valor unitário (R$)','Subtotal (R$)','Status pagamento','Status retirada'].map(cell),
-    ...R.detalhes.map(d=>[cell(d.pedido),cell(fmtDateTimeBR(d.ts)),cell(d.comprador),cell(d.produto),cell(d.tam),d.qtd,numBR(d.unitVal),numBR(d.valor),cell(stPayLbl[d.status]||d.status),cell(stRetLbl[d.retState]||'—')])
+    cabecalho,
+    ...R.detalhes.map(d=>[
+      cell(d.turma),
+      cell(d.pedido),
+      cell(fmtDateTimeBR(d.ts)),
+      cell(d.comprador),
+      cell(d.isSocio?'Sim':'Não'),
+      cell(d.produto),
+      cell(d.tam),
+      d.qtd,
+      numBR(d.unitVal),
+      numBR(d.descItem),
+      numBR(d.valor),
+      cell(stPayLbl[d.status]||d.status),
+      cell(stRetLbl[d.retState]||'—')
+    ])
   ];
   const csvTxt='\uFEFF'+linhas.map(l=>l.join(';')).join('\r\n');
   const slug=(rep.ini&&rep.fim)?`${rep.ini}-a-${rep.fim}`:(rep.ini?`desde-${rep.ini}`:rep.fim?`ate-${rep.fim}`:'todo-periodo');
   const blob=new Blob([csvTxt],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
-  a.href=url;a.download=`relatorio-produtos-${slug}.csv`;
+  a.href=url;a.download=`relatorio-produtos-turmas-${slug}.csv`;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
   toast('Relatório Excel / CSV baixado.','ok');
@@ -2898,7 +2989,7 @@ document.addEventListener('submit',e=>{
   else if(['fEmail','fCode','fGoogle','fProfile','fSenha','fSignup','fForgot','fReset'].includes(id)){e.preventDefault();authSubmit(id)}
   else if(id==='fDados'&&sb){e.preventDefault();salvarDadosDb()}
   else if(id==='fEquipe'&&sb){e.preventDefault();addEquipeDb()}
-  else if(id==='fDados'){e.preventDefault();const c=me(),nome=$('#dNome').value.trim(),turma=cleanTurma($('#dTurma')?.value),wa=$('#dWa').value.replace(/\D/g,'');if(nome.split(/\s+/).length<2)return void($('#dErr').textContent='Escreva nome e sobrenome.');if(wa&&(wa.length<10||wa.length>11))return void($('#dErr').textContent='WhatsApp precisa ter DDD + número, ou deixe em branco.');Object.assign(c,{nome,turma,whats:wa,waOk:!!wa&&$('#dWaOk').checked});save();renderAcctBtn();renderConta();toast('Dados salvos.','ok')}
+  else if(id==='fDados'){e.preventDefault();const c=me(),nome=$('#dNome').value.trim().replace(/\s+/g,' '),turma=cleanTurma($('#dTurma')?.value),wa=$('#dWa').value.replace(/\D/g,'');if(nome.split(/\s+/).length<2)return void($('#dErr').textContent='Escreva nome e sobrenome.');if(!isValidTurma(turma))return void($('#dErr').textContent='Selecione sua turma.');if(wa&&(wa.length<10||wa.length>11))return void($('#dErr').textContent='WhatsApp precisa ter DDD + número, ou deixe em branco.');Object.assign(c,{nome,turma,whats:wa,waOk:!!wa&&$('#dWaOk').checked});save();renderAcctBtn();renderConta();toast('Dados salvos.','ok')}
   else if(id==='fGate'){e.preventDefault();if($('#gCode').value.trim())validate($('#gCode').value)}
   else if(id==='fLogin'){e.preventDefault();const u=USERS.find(x=>x.email===$('#lEmail').value.trim().toLowerCase());if(!u||!$('#lPass').value){$('#lErr').textContent='E-mail ou senha incorretos.';return}S.user=u;save();renderNav();renderAdm()}
   else if(id==='fItem')saveItem(e);
@@ -2907,7 +2998,7 @@ document.addEventListener('submit',e=>{
   else if(id==='fRep'){e.preventDefault();haptic(10);aplicarFiltrosRelatorio()}
 });
 document.addEventListener('input',e=>{if(['pWa','dWa'].includes(e.target.id))e.target.value=maskWa(e.target.value)});
-document.addEventListener('change',e=>{if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
+document.addEventListener('change',e=>{if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
 $('#scrim').onclick=()=>{closeDrawer();closeModal()};
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 $('#qrFocus').onclick=e=>{if(e.target.id==='qrFocus')closeQrFocus()};
