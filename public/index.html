@@ -696,6 +696,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-stopped{overflow:clip}
 .lenis [data-lenis-prevent]{overscroll-behavior:contain}
+
+/* iPhone com o site instalado na tela inicial: nada embaixo do relógio */
+@supports(padding:env(safe-area-inset-top)){
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--navy-2);z-index:45;pointer-events:none}
+body{padding-top:env(safe-area-inset-top)}
+header{top:env(safe-area-inset-top)}
+.drawer .dh{padding-top:calc(14px + env(safe-area-inset-top))}
+.modal{padding-top:env(safe-area-inset-top)}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
