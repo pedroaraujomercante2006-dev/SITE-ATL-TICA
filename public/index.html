@@ -980,23 +980,6 @@ html.lenis,html.lenis body{height:auto}
 .vban-scrim{background:linear-gradient(180deg,var(--bg) 0%,rgba(11,12,44,.5) 8%,rgba(11,12,44,.2) 28%,rgba(11,12,44,.2) 66%,rgba(11,12,44,.68) 85%,var(--bg) 100%),radial-gradient(ellipse 70% 60% at 50% 52%,rgba(11,12,44,.54) 0%,rgba(11,12,44,.22) 65%,rgba(11,12,44,.42) 100%)}
 @media(max-width:480px){.pp{padding:11px 12px}.pp b{font-size:23px}.pp.final b{font-size:29px}.pw-row b{font-size:16px}}
 
-/* loja em abas: Sócios, Ingressos e Produtos, uma de cada vez */
-.shopbar{position:sticky;top:calc(var(--hh,64px) + env(safe-area-inset-top,0px));z-index:15;background:rgba(11,12,44,.9);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding:10px 0}
-@media(prefers-reduced-transparency:reduce){.shopbar{background:var(--navy-2);backdrop-filter:none}}
-.stabs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:520px;margin:0 auto;background:var(--field);border:1px solid var(--line);border-radius:999px;padding:4px}
-.stabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);border-radius:999px;background:var(--gold);box-shadow:0 4px 14px rgba(242,194,48,.25);transition:transform .4s var(--ease);pointer-events:none}
-.stabs:has(button:nth-child(2)[aria-selected=true])::before{transform:translateX(calc(100% + 4px))}
-.stabs:has(button:nth-child(3)[aria-selected=true])::before{transform:translateX(calc(200% + 8px))}
-.stabs button{position:relative;z-index:1;background:transparent;color:var(--mute);min-height:44px;padding:0 8px;border-radius:999px;font-weight:700;font-size:15px;transition:color .25s ease}
-.stabs button[aria-selected=true]{color:var(--navy)}
-@media(hover:hover) and (pointer:fine){.stabs button:not([aria-selected=true]):hover{color:var(--ink)}}
-.shop-panel[hidden]{display:none}
-section.shop-panel{border-top:0;padding-top:44px}
-.mq+.shopbar{border-top:0}
-@media(max-width:560px){.shopbar{padding:8px 0}.stabs button{font-size:14.5px}}
-section.shop-panel#s-ingresso{padding-bottom:28px}
-.shop-panel+.vban{margin-top:0}
-
 /* iPhone com o site instalado na tela inicial: nada embaixo do relógio */
 @supports(padding:env(safe-area-inset-top)){
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);background:var(--navy-2);z-index:45;pointer-events:none}
@@ -1060,20 +1043,7 @@ header{top:env(safe-area-inset-top)}
       </div>
     </div>
   </div>
-  <div class="mq" aria-hidden="true">
-    <div class="mq-track">
-      <div class="mq-group"><b>Crocs Store</b><i></i><span>Coleção oficial 2027</span><i></i><b>Desconto Sócio Croco</b><i></i><span>Tudo no Pix</span><i></i><b>Vista o Crocodilo</b><i></i><span>A.A.A.M.U.</span><i></i></div>
-      <div class="mq-group"><b>Crocs Store</b><i></i><span>Coleção oficial 2027</span><i></i><b>Desconto Sócio Croco</b><i></i><span>Tudo no Pix</span><i></i><b>Vista o Crocodilo</b><i></i><span>A.A.A.M.U.</span><i></i></div>
-    </div>
-  </div>
-  <div class="shopbar" id="shopbar"><div class="wrap">
-    <div class="stabs" role="tablist" aria-label="Categorias da loja">
-      <button type="button" role="tab" id="st-socio" aria-selected="true" aria-controls="s-socio" data-stab="s-socio">Sócios</button>
-      <button type="button" role="tab" id="st-ingresso" aria-selected="false" aria-controls="s-ingresso" data-stab="s-ingresso" tabindex="-1">Ingressos</button>
-      <button type="button" role="tab" id="st-produto" aria-selected="false" aria-controls="s-produto" data-stab="s-produto" tabindex="-1">Produtos</button>
-    </div>
-  </div></div>
-  <section class="sec socio shop-panel" id="s-socio" role="tabpanel" aria-labelledby="st-socio"><div class="wrap">
+  <section class="sec socio" id="s-socio"><div class="wrap">
     <div class="sec-h rv"><h2>Seja sócio</h2><p>Escolha o plano, pague no Pix e a carteirinha digital aparece na sua conta na hora.</p></div>
     <div class="socio-layout">
       <div class="grid rvg" id="g-socio">
@@ -1115,14 +1085,37 @@ header{top:env(safe-area-inset-top)}
       </div>
     </div>
   </div></section>
-  <section class="sec shop-panel" id="s-ingresso" role="tabpanel" aria-labelledby="st-ingresso" hidden><div class="wrap">
+  <section class="vban" id="vban" aria-label="Clima das festas da Atlética">
+    <!-- =================================================================
+         VÍDEO DE FUNDO DAS FESTAS
+         Para trocar o vídeo ou a capa, altere os caminhos abaixo
+         (ex.: src="./video-festa.mp4" e poster="./capa-festa.jpg").
+         ================================================================= -->
+    <video class="vban-vid" id="vbanVid"
+      src="assets/aistudio/SaveClip.App_AQNOfqmnoumZQbp5kcgr9qTAOytveL0QKZg7lUpIaawcMf6NxU5cc7-arzq6RGi3ex2Vk82Vh6eWQFIkq0IUjUyqaSl1h2BOxdmiQv8_ef98c395.mp4"
+      poster="assets/aistudio/DSC_2100_a12c4345.jpg"
+      autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="vban-scrim" aria-hidden="true"></div>
+    <div class="vban-in" id="vbanTxt">
+      <span class="vban-sub">Festas e jogos · A.A.A.M.U.</span>
+      <h2>A energia que só o <em>Crocodilo</em> tem.</h2>
+      <button class="b-gold" data-go="s-ingresso">Ver ingressos</button>
+    </div>
+  </section>
+  <section class="sec" id="s-ingresso"><div class="wrap">
     <div class="sec-h rv"><h2>Ingressos</h2><p>Cada ingresso vira um QR Code no seu nome, guardado na sua conta. Vale uma entrada.</p></div>
     <div class="grid rvg" id="g-ingresso">
       <div class="sk-card sk-pass" aria-hidden="true"><div class="sk-b sk-h"></div><div class="sk-b sk-p"></div><div class="sk-b sk-sm"></div><div class="sk-b sk-btn"></div></div>
       <div class="sk-card sk-pass" aria-hidden="true"><div class="sk-b sk-h"></div><div class="sk-b sk-p"></div><div class="sk-b sk-sm"></div><div class="sk-b sk-btn"></div></div>
     </div>
   </div></section>
-  <section class="sec shop-panel" id="s-produto" role="tabpanel" aria-labelledby="st-produto" hidden><div class="wrap">
+  <div class="mq" aria-hidden="true">
+    <div class="mq-track">
+      <div class="mq-group"><b>Crocs Store</b><i></i><span>Coleção oficial 2027</span><i></i><b>Desconto Sócio Croco</b><i></i><span>Tudo no Pix</span><i></i><b>Vista o Crocodilo</b><i></i><span>A.A.A.M.U.</span><i></i></div>
+      <div class="mq-group"><b>Crocs Store</b><i></i><span>Coleção oficial 2027</span><i></i><b>Desconto Sócio Croco</b><i></i><span>Tudo no Pix</span><i></i><b>Vista o Crocodilo</b><i></i><span>A.A.A.M.U.</span><i></i></div>
+    </div>
+  </div>
+  <section class="sec" id="s-produto"><div class="wrap">
     <div class="sec-h rv"><h2>Produtos oficiais</h2><p>Escolha entre coleções sob encomenda (sem risco de esgotar) ou peças em estoque para pronta entrega.</p></div>
     <div class="pmode-tabs rv" role="tablist" aria-label="Formato de venda dos produtos">
       <button type="button" role="tab" id="pmode-encomenda" aria-selected="true" data-pmode="encomenda">
@@ -1154,23 +1147,6 @@ header{top:env(safe-area-inset-top)}
       <div class="sk-card" aria-hidden="true"><div class="sk-b sk-pic"></div><div class="sk-b sk-h"></div><div class="sk-b sk-sm"></div><div class="sk-b sk-btn"></div></div>
     </div>
   </div></section>
-  <section class="vban" id="vban" aria-label="Clima das festas da Atlética">
-    <!-- =================================================================
-         VÍDEO DE FUNDO DAS FESTAS
-         Para trocar o vídeo ou a capa, altere os caminhos abaixo
-         (ex.: src="./video-festa.mp4" e poster="./capa-festa.jpg").
-         ================================================================= -->
-    <video class="vban-vid" id="vbanVid"
-      src="assets/aistudio/SaveClip.App_AQNOfqmnoumZQbp5kcgr9qTAOytveL0QKZg7lUpIaawcMf6NxU5cc7-arzq6RGi3ex2Vk82Vh6eWQFIkq0IUjUyqaSl1h2BOxdmiQv8_ef98c395.mp4"
-      poster="assets/aistudio/DSC_2100_a12c4345.jpg"
-      autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    <div class="vban-scrim" aria-hidden="true"></div>
-    <div class="vban-in" id="vbanTxt">
-      <span class="vban-sub">Festas e jogos · A.A.A.M.U.</span>
-      <h2>A energia que só o <em>Crocodilo</em> tem.</h2>
-      <button class="b-gold" data-go="s-ingresso">Ver ingressos</button>
-    </div>
-  </section>
   <section class="sec faq"><div class="wrap">
     <div class="sec-h rv"><h2>Como funciona</h2></div>
     <ol class="steps rvg">
@@ -3631,37 +3607,6 @@ const hdrOff=()=>((hdr?.offsetHeight||68)+(parseFloat(getComputedStyle(document.
 function setActiveSec(cur){
   document.querySelectorAll('nav a[data-s]').forEach(a=>a.toggleAttribute('aria-current',curPage==='loja'&&a.dataset.s===cur));
 }
-function shopTop(panel){const bar=$('#shopbar');const st=parseFloat(getComputedStyle(bar).top)||0;return Math.max(0,scrollY+panel.getBoundingClientRect().top-st-bar.offsetHeight)}
-function rolarPara(y){if(Math.abs(scrollY-y)<4)return;if(lenis){lenis.resize();lenis.scrollTo(y,{duration:.9})}else scrollTo({top:y,behavior:BEH()})}
-let shopTm=0;
-function selShop(id,forcar){
-  const next=document.getElementById(id);if(!next)return;
-  const cur=document.querySelector('.shop-panel:not([hidden])');
-  document.querySelectorAll('[data-stab]').forEach(b=>{const on=b.dataset.stab===id;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
-  setActiveSec(id);
-  if(curPage==='loja'&&SECK[id]&&location.hash!=='#'+SECK[id])history.replaceState(null,'','#'+SECK[id]);
-  const fim=()=>{
-    next.querySelectorAll('.rv,.rvg').forEach(x=>x.classList.add('in'));
-    const y=shopTop(next);if(forcar||scrollY>y+2)rolarPara(y);
-  };
-  clearTimeout(shopTm);
-  if(cur===next||!cur||RM()){if(cur&&cur!==next)cur.hidden=true;next.hidden=false;lenis?.resize();fim();return}
-  cur.getAnimations().forEach(a=>a.cancel());
-  const h0=cur.offsetHeight;
-  const out=cur.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(6px)'}],{duration:150,easing:'ease-in',fill:'forwards'});
-  shopTm=setTimeout(()=>{
-    out.cancel();cur.hidden=true;next.hidden=false;
-    next.querySelectorAll('.rv,.rvg').forEach(x=>x.classList.add('in'));
-    const h1=next.offsetHeight;
-    next.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:380,easing:EZ});
-    if(Math.abs(h1-h0)>3)next.animate([{height:h0+'px',overflow:'clip'},{height:h1+'px',overflow:'clip'}],{duration:380,easing:EZ});
-    lenis?.resize();fim();
-  },150);
-}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-stab]');if(!t)return;haptic(10);selShop(t.dataset.stab,false)});
-document.addEventListener('keydown',e=>{const t=e.target.closest?.('[data-stab]');if(!t||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const l=[...document.querySelectorAll('[data-stab]')],i=l.indexOf(t);const n=e.key==='Home'?l[0]:e.key==='End'?l[l.length-1]:l[(i+(e.key==='ArrowRight'?1:-1)+l.length)%l.length];n.focus();selShop(n.dataset.stab,false)});
-addEventListener('hashchange',route);
-if(sb){$('#protoTxt').textContent='o login é real; o Pix e o WhatsApp ainda são simulados (nada é cobrado).';iniciarDb();setInterval(()=>{if(!document.hidden&&curPage==='loja'&&!$('#modal').classList.contains('on'))dbItens().then(()=>{renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart()},()=>{})},20000)}
 function goSec(id){
   if(curPage!=='loja'){
     const h=SECK[id]||'loja';
@@ -3670,7 +3615,6 @@ function goSec(id){
     return;
   }
   const el=document.getElementById(id);if(!el)return;
-  if(el.classList.contains('shop-panel'))return selShop(id,true);
   el.querySelectorAll('.rv,.rvg').forEach(x=>x.classList.add('in'));
   setActiveSec(id);
   if(lenis){lenis.resize();lenis.scrollTo(el,{offset:-hdrOff(),duration:1.0})}
@@ -3873,7 +3817,6 @@ function markSec(){
   if(!$('#p-loja').classList.contains('on'))return;
   const lim=hdrOff()+76;
   let cur='';
-  const aba=document.querySelector('.shop-panel:not([hidden])');if(aba)return setActiveSec(aba.id);
   for(const id of SHOP_SECS){
     const el=document.getElementById(id);
     if(el&&el.getBoundingClientRect().top<=lim)cur=id;
