@@ -10,7 +10,7 @@
    - "precoSocio" (opcional em ingressos e produtos): valor com desconto
      para quem é Sócio Croco.
    - estoque: quantas unidades existem. 0 = esgotado.
-     null = sem limite (usado nos planos de sócio).
+     null = sem limite (usado nos planos de sócio e itens sob encomenda).
    - Cada item fica entre { } e termina com uma vírgula. Vírgula
      sobrando no fim não tem problema; faltando, o site quebra.
    - "id" é o nome interno do item: sem espaço nem acento, e não pode
@@ -18,7 +18,7 @@
    - "foto": caminho de uma foto dentro da pasta fotos/, por exemplo
      "fotos/camisa-2027.jpg". Deixe null para mostrar uma etiqueta com o nome do item.
    - "desenho" (tipo do item, aparece quando não há foto): card, ticket, shirt, sweater,
-     pants, shorts, mug, band, pin, kit.
+     pants, shorts, skirt, top, body, mug, band, bag, pouch, bandana, pin, kit.
    - "custo" só aparece para a diretoria (para calcular o lucro).
    - Roupas: use "tamanhos" no lugar de "estoque", com a quantidade de
      cada tamanho, por exemplo  tamanhos: { P: 5, M: 8, G: 8, GG: 4 }
@@ -77,9 +77,9 @@ window.DADOS = {
   colecoes: [
     {
       id: "colecao-2027",
-      titulo: "Coleção Oficial 2027 · Pré-venda",
+      titulo: "Coleção Oficial · Sob Encomenda",
       subtitulo: "Sob encomenda · Quantidade ilimitada",
-      descricao: "Peças oficiais da temporada 2027 produzidas sob demanda. Escolha seu tamanho sem risco de esgotar — a retirada é liberada nos plantões assim que o lote chegar da confecção.",
+      descricao: "Peças oficiais da Atlética produzidas sob pedido. Escolha seu tamanho sem risco de esgotar — a retirada é liberada nos plantões assim que o lote chegar da confecção.",
       capa: "assets/aistudio/DSC_2100_a12c4345.jpg",
       prazo: "Produção sob demanda · Retirada nos plantões após chegada do lote"
     },
@@ -90,20 +90,31 @@ window.DADOS = {
   // tipoVenda: "encomenda" (coleção, ilimitado) ou "estoque" (pronta entrega)
   // ------------------------------------------------------------------
   produtos: [
-    // COLEÇÃO OFICIAL 2027 (Sob encomenda · quantidade ilimitada)
-    { id: "c27-camisa", nome: "Camisa Oficial 2027",        descricao: "Dry fit azul-marinho da nova coleção com escudo do Croco.",          categoria: "vestimentas", genero: "unissex", tipoVenda: "encomenda", colecao: "colecao-2027", preco: 90,  precoSocio: 75,  custo: 42, tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "shirt" },
-    { id: "c27-sueter", nome: "Moletom / Suéter 2027",      descricao: "Quarter zip azul-marinho flanelado com bordado oficial da atlética.", categoria: "vestimentas", genero: "unissex", tipoVenda: "encomenda", colecao: "colecao-2027", preco: 160, precoSocio: 135, custo: 88, tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "sweater" },
-    { id: "c27-samba",  nome: "Shorts / Samba-canção 2027", descricao: "Tecido leve com estampa exclusiva do Crocodilo e elástico macio.",     categoria: "vestimentas", genero: "unissex", tipoVenda: "encomenda", colecao: "colecao-2027", preco: 65,  precoSocio: 52,  custo: 28, tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "shorts" },
+    // COLEÇÃO OFICIAL (Sob encomenda · quantidade ilimitada)
+    { id: "c27-top-faixa",       nome: "Top faixa de amarração no moline",     descricao: "Medida 3,70 × 20 cm, tecido moline com amarração versátil.",              categoria: "vestimentas", genero: "feminino", tipoVenda: "encomenda", colecao: "colecao-2027", preco: 95,    custo: 72.90,  estoque: null, foto: null, desenho: "top" },
+    { id: "c27-saia",            nome: "Saia de suplex com cauda no tule",     descricao: "Tecido suplex com detalhe em cauda no tule.",                             categoria: "vestimentas", genero: "feminino", tipoVenda: "encomenda", colecao: "colecao-2027", preco: 105,   custo: 79.90,  tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "skirt" },
+    { id: "c27-calca-sarja",     nome: "Calça cargo na sarja com dois bolsos", descricao: "Modelagem cargo em sarja resistente com dois bolsos.",                    categoria: "vestimentas", genero: "unissex",  tipoVenda: "encomenda", colecao: "colecao-2027", preco: 230,   custo: 189.90, tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "pants" },
+    { id: "c27-top-tube",        nome: "Top tube no suplex",                   descricao: "Modelo tomara que caia em suplex com ótimo caimento.",                    categoria: "vestimentas", genero: "feminino", tipoVenda: "encomenda", colecao: "colecao-2027", preco: 80,    custo: 59.90,  tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "top" },
+    { id: "c27-body",            nome: "Body no suplex",                       descricao: "Body feminino em suplex confortável.",                                    categoria: "vestimentas", genero: "feminino", tipoVenda: "encomenda", colecao: "colecao-2027", preco: 120,   custo: 89.90,  tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "body" },
+    { id: "c27-blusa-algodao",   nome: "Blusa no fio 30 100% algodão",         descricao: "Camiseta em malha fio 30, 100% algodão.",                                 categoria: "vestimentas", genero: "unissex",  tipoVenda: "encomenda", colecao: "colecao-2027", preco: 80,    custo: 59.90,  tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "shirt" },
+    { id: "c27-camisa-jogador",  nome: "Camisa jogador / goleiro",             descricao: "Camisa oficial de jogo para jogador ou goleiro.",                         categoria: "vestimentas", genero: "unissex",  tipoVenda: "encomenda", colecao: "colecao-2027", preco: 143,   custo: 109.90, tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "shirt" },
+    { id: "c27-calcao-jogador",  nome: "Calção jogador / goleiro",             descricao: "Calção oficial de jogo para jogador ou goleiro.",                         categoria: "vestimentas", genero: "unissex",  tipoVenda: "encomenda", colecao: "colecao-2027", preco: 90,    custo: 69.90,  tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "shorts" },
+    { id: "c27-kit-jogador",     nome: "Kit jogador (Camisa + Calção)",        descricao: "Conjunto com camisa e calção jogador / goleiro com valor promocional.",   categoria: "produtos",                      tipoVenda: "encomenda", colecao: "colecao-2027", preco: 209.7, custo: 179.80, tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "kit" },
+    { id: "c27-quarter-zip",     nome: "Quarter zip",                          descricao: "Suéter quarter zip oficial da Atlética.",                                 categoria: "vestimentas", genero: "unissex",  tipoVenda: "encomenda", colecao: "colecao-2027", preco: 160,   custo: 119.90, tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "sweater" },
+    { id: "c27-calca-moletom",   nome: "Calça de moletom",                     descricao: "Calça em moletom confortável oficial da Atlética.",                       categoria: "vestimentas", genero: "unissex",  tipoVenda: "encomenda", colecao: "colecao-2027", preco: 155,   custo: 115.90, tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "pants" },
+    { id: "c27-bermuda-moletom", nome: "Bermuda de moletom com bolso",         descricao: "Bermuda em moletom com bolsos laterais.",                                 categoria: "vestimentas", genero: "unissex",  tipoVenda: "encomenda", colecao: "colecao-2027", preco: 85,    custo: 64.90,  tamanhosDisp: ["P","M","G","GG","XG"], estoque: null, foto: null, desenho: "shorts" },
+    { id: "c27-faixa-cabelo",    nome: "Faixa de cabelo dupla face",           descricao: "Faixa de cabeça dupla face oficial da Atlética.",                         categoria: "acessorios",                    tipoVenda: "encomenda", colecao: "colecao-2027", preco: 55,    custo: 39.90,  estoque: null, foto: null, desenho: "band" },
 
-    // ESTOQUE (Pronta entrega · sobras de coleções anteriores e itens disponíveis na Atlética)
-    { id: "p-camisa",  nome: "Camisa Coleção 2026 (Sobra)",     descricao: "Dry fit azul-marinho da temporada anterior. Pronta entrega.",  categoria: "vestimentas", genero: "unissex",   tipoVenda: "estoque", preco: 85,  precoSocio: 70,  custo: 42, tamanhos: { P: 2, M: 3, G: 5, GG: 0, XG: 1 }, foto: null, desenho: "shirt" },
-    { id: "p-sueter",  nome: "Suéter quarter zip (Sobra)",      descricao: "Azul-marinho, bordado da atlética. Últimas peças em estoque.", categoria: "vestimentas", genero: "unissex",   tipoVenda: "estoque", preco: 155, precoSocio: 130, custo: 88, tamanhos: { P: 1, M: 3, G: 0, GG: 2, XG: 0 }, foto: null, desenho: "sweater" },
-    { id: "p-calca",   nome: "Calça de moletom unissex",        descricao: "Moletom flanelado com bolsos.",                                categoria: "vestimentas", genero: "unissex",   tipoVenda: "estoque", preco: 155, precoSocio: 130, custo: 80, tamanhos: { P: 0, M: 0, G: 0, GG: 0, XG: 0 }, foto: null, desenho: "pants" },
-    { id: "p-bermuda", nome: "Bermuda de moletom",              descricao: "Masculina, com bolso. Última unidade disponível.",             categoria: "vestimentas", genero: "masculino", tipoVenda: "estoque", preco: 85,  precoSocio: 70,  custo: 44, tamanhos: { P: 0, M: 1, G: 0, GG: 0, XG: 0 }, foto: null, desenho: "shorts" },
-    { id: "p-faixa",   nome: "Faixa de cabelo",                 descricao: "\"Medicina Univaço\", azul-marinho ou branca.",                categoria: "acessorios",                     tipoVenda: "estoque", preco: 55,  precoSocio: 45,  custo: 22, estoque: 8,  foto: null, desenho: "band" },
-    { id: "p-pin",     nome: "Pin Crocs Univaço",               descricao: "Escudo ou cabeça do crocodilo.",                               categoria: "acessorios",                     tipoVenda: "estoque", preco: 20,  precoSocio: 15,  custo: 6,  estoque: 30, foto: null, desenho: "pin" },
-    { id: "p-caneca",  nome: "Caneca do Croco",                 descricao: "Porcelana 325 ml.",                                            categoria: "produtos",                       tipoVenda: "estoque", preco: 45,  precoSocio: 35,  custo: 18, estoque: 4,  foto: null, desenho: "mug" },
-    { id: "p-kit",     nome: "Kit Calouro",                     descricao: "Camisa, caneca e pin com desconto.",                           categoria: "produtos",                       tipoVenda: "estoque", preco: 140, precoSocio: 115, custo: 66, estoque: 5,  foto: null, desenho: "kit" },
+    // ESTOQUE REAL (Pronta entrega · itens disponíveis na Atlética)
+    { id: "p-saia",          nome: "Saia de suplex com cauda no tule",     descricao: "Tecido suplex com detalhe em cauda no tule. Pronta entrega.",  categoria: "vestimentas", genero: "feminino",  tipoVenda: "estoque", preco: 105, custo: 79.90,  tamanhos: { P: 5, M: 0, G: 0, GG: 0, XG: 0 }, foto: null, desenho: "skirt" },
+    { id: "p-camisa-branca", nome: "Camisa branca algodão",                descricao: "Blusa branca no fio 30, 100% algodão. Pronta entrega.",        categoria: "vestimentas", genero: "unissex",   tipoVenda: "estoque", preco: 80,  custo: 59.90,  tamanhos: { P: 0, M: 0, G: 2, GG: 0, XG: 0 }, foto: null, desenho: "shirt" },
+    { id: "p-calca-sarja",   nome: "Calça cargo na sarja com dois bolsos", descricao: "Modelagem cargo em sarja com dois bolsos. Pronta entrega.",    categoria: "vestimentas", genero: "unissex",   tipoVenda: "estoque", preco: 230, custo: 189.90, tamanhos: { P: 2, M: 0, G: 0, GG: 0, XG: 0 }, foto: null, desenho: "pants" },
+    { id: "p-body",          nome: "Body no suplex",                       descricao: "Body feminino no suplex. Pronta entrega.",                     categoria: "vestimentas", genero: "feminino",  tipoVenda: "estoque", preco: 120, custo: 89.90,  tamanhos: { P: 0, M: 4, G: 0, GG: 0, XG: 0 }, foto: null, desenho: "body" },
+    { id: "p-bermuda",       nome: "Bermuda de moletom com bolso",         descricao: "Bermuda de moletom com bolsos. Pronta entrega.",               categoria: "vestimentas", genero: "masculino", tipoVenda: "estoque", preco: 85,  custo: 64.90,  tamanhos: { P: 0, M: 2, G: 0, GG: 0, XG: 0 }, foto: null, desenho: "shorts" },
+    { id: "p-faixa",         nome: "Faixa de cabeça dupla face",           descricao: "Faixa de cabelo dupla face oficial. Pronta entrega.",          categoria: "acessorios",                     tipoVenda: "estoque", preco: 55,  custo: 39.90,  estoque: 3, foto: null, desenho: "band" },
+    { id: "p-sacochila",     nome: "Sacochila",                            descricao: "Sacochila oficial da Atlética. Pronta entrega.",               categoria: "acessorios",                     tipoVenda: "estoque", preco: 10,  custo: 0,      estoque: 1, foto: null, desenho: "bag" },
+    { id: "p-pochete",       nome: "Pochete",                              descricao: "Pochete oficial da Atlética. Pronta entrega.",                 categoria: "acessorios",                     tipoVenda: "estoque", preco: 25,  custo: 0,      estoque: 8, foto: null, desenho: "pouch" },
+    { id: "p-bandana",       nome: "Bandana",                              descricao: "Bandana oficial da Atlética. Pronta entrega.",                 categoria: "acessorios",                     tipoVenda: "estoque", preco: 50,  custo: 0,      estoque: 5, foto: null, desenho: "bandana" },
   ],
 
 };

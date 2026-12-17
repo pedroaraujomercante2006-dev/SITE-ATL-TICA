@@ -221,9 +221,7 @@ section.sec{padding:clamp(54px,6.5vw,76px) 0;border-top:1px solid var(--line);sc
 .vtag.enc{background:rgba(96,165,250,.16);border:1px solid rgba(96,165,250,.42);color:#bfdbfe}
 .vtag.est{background:rgba(60,207,110,.14);border:1px solid rgba(60,207,110,.38);color:#a7f3c0}
 .vtag.mix{background:rgba(242,194,48,.16);border:1px solid rgba(242,194,48,.44);color:var(--gold-2)}
-.pic-vtag{position:absolute;left:8px;top:8px;z-index:2;padding:4px 8px;border-radius:6px;background:rgba(11,12,44,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
-.pic-vtag.enc{border:1px solid rgba(96,165,250,.5);color:#bfdbfe}
-.pic-vtag.est{border:1px solid rgba(60,207,110,.46);color:#a7f3c0}
+.card-vtag{display:flex;align-items:center;margin-bottom:2px}
 
 .prod-tabs{margin:0 0 24px;padding-top:0;gap:4px}
 .prod-tabs button{padding:0 18px;font-size:16px;font-weight:700}
@@ -264,8 +262,8 @@ section.sec{padding:clamp(54px,6.5vw,76px) 0;border-top:1px solid var(--line);sc
 .ph b{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,6.5vw,40px);line-height:.95;color:var(--ink);letter-spacing:.01em}
 .ph>div{display:flex;flex-direction:column;gap:6px}
 .ph i{font-style:normal;font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
-.ph.k-shirt,.ph.k-sweater,.ph.k-pants,.ph.k-shorts{background:linear-gradient(160deg,#22308f,#151a5c 70%)}
-.ph.k-mug,.ph.k-band,.ph.k-pin,.ph.k-kit{background:linear-gradient(160deg,#1b1e5c,#121445 70%)}
+.ph.k-shirt,.ph.k-sweater,.ph.k-pants,.ph.k-shorts,.ph.k-skirt,.ph.k-top,.ph.k-body{background:linear-gradient(160deg,#22308f,#151a5c 70%)}
+.ph.k-mug,.ph.k-band,.ph.k-bag,.ph.k-pouch,.ph.k-bandana,.ph.k-pin,.ph.k-kit{background:linear-gradient(160deg,#1b1e5c,#121445 70%)}
 .ph.k-kit b{color:var(--gold)}
 
 .qty{display:flex;align-items:center;gap:6px}
@@ -1131,7 +1129,8 @@ header{top:env(safe-area-inset-top)}
     <div id="prodColBar" class="col-bar" hidden></div>
     <div id="prodStockFilters" hidden>
       <div class="tabs prod-tabs rv" role="tablist" aria-label="Categoria dos produtos">
-        <button type="button" role="tab" id="ctab-vestimentas" aria-selected="true" aria-controls="g-produto" data-ctab="vestimentas">Vestimentas</button>
+        <button type="button" role="tab" id="ctab-todos" aria-selected="true" aria-controls="g-produto" data-ctab="todos">Todos</button>
+        <button type="button" role="tab" id="ctab-vestimentas" aria-selected="false" aria-controls="g-produto" data-ctab="vestimentas">Vestimentas</button>
         <button type="button" role="tab" id="ctab-acessorios" aria-selected="false" aria-controls="g-produto" data-ctab="acessorios">Acessórios</button>
         <button type="button" role="tab" id="ctab-produtos" aria-selected="false" aria-controls="g-produto" data-ctab="produtos">Canecas e Kits</button>
       </div>
@@ -1454,9 +1453,9 @@ const TEST_TICKETS=[
   {code:'ING-HDXDH6WHL9R5D6M9',orderId:'P-TESTE',nome:'Rafael Costa',evento:'Calourada 2027/1 · 1º lote',usado:true,usadoEm:Date.now()-3600000,teste:true}
 ];
 const TEST_PICKUPS=[
-  {code:'RET-CROCO2027PLANT',orderId:'P-TESTE1',nome:'Maria Clara Mendes',turma:'3º período',itens:[{id:'p-camisa:M',qtd:2,nome:'Camisa Coleção 2026 (Sobra) · Tam. M',tipoVenda:'estoque'},{id:'brinde',qtd:1,nome:REWARD_GIFT,brinde:true,tipoVenda:'estoque'}],status:'pronto',criadoEm:Date.now()-7200000,retiradoEm:null,teste:true},
-  {code:'RET-CROCO2027PLNT2',orderId:'P-TESTE2',nome:'João Pedro Carvalho',turma:'5º período',itens:[{id:'p-camisa:M',qtd:1,nome:'Camisa Coleção 2026 (Sobra) · Tam. M',tipoVenda:'estoque'},{id:'p-bermuda:M',qtd:1,nome:'Bermuda de moletom · Tam. M',tipoVenda:'estoque'}],status:'pronto',criadoEm:Date.now()-5400000,retiradoEm:null,teste:true},
-  {code:'RET-CROCO2027PLNT3',orderId:'P-TESTE3',nome:'Fernanda Ribeiro',turma:'8º período',itens:[{id:'p-caneca',qtd:2,nome:'Caneca do Croco',tipoVenda:'estoque'},{id:'p-sueter:G',qtd:1,nome:'Suéter quarter zip (Sobra) · Tam. G',tipoVenda:'estoque'}],status:'pronto',criadoEm:Date.now()-3600000,retiradoEm:null,teste:true}
+  {code:'RET-CROCO2027PLANT',orderId:'P-TESTE1',nome:'Maria Clara Mendes',turma:'3º período',itens:[{id:'p-saia:P',qtd:1,nome:'Saia de suplex com cauda no tule · Tam. P',tipoVenda:'estoque'},{id:'p-faixa',qtd:1,nome:'Faixa de cabeça dupla face',tipoVenda:'estoque'}],status:'pronto',criadoEm:Date.now()-7200000,retiradoEm:null,teste:true},
+  {code:'RET-CROCO2027PLNT2',orderId:'P-TESTE2',nome:'João Pedro Carvalho',turma:'5º período',itens:[{id:'p-camisa-branca:G',qtd:1,nome:'Camisa branca algodão · Tam. G',tipoVenda:'estoque'},{id:'p-bermuda:M',qtd:1,nome:'Bermuda de moletom com bolso · Tam. M',tipoVenda:'estoque'}],status:'pronto',criadoEm:Date.now()-5400000,retiradoEm:null,teste:true},
+  {code:'RET-CROCO2027PLNT3',orderId:'P-TESTE3',nome:'Fernanda Ribeiro',turma:'8º período',itens:[{id:'p-body:M',qtd:1,nome:'Body no suplex · Tam. M',tipoVenda:'estoque'},{id:'p-calca-sarja:P',qtd:1,nome:'Calça cargo na sarja com dois bolsos · Tam. P',tipoVenda:'estoque'}],status:'pronto',criadoEm:Date.now()-3600000,retiradoEm:null,teste:true}
 ];
 function addTestTickets(reset){
   S.tickets=S.tickets.filter(t=>!t.teste);
@@ -1930,7 +1929,7 @@ async function removerEquipeDb(email){
 }
 
 /* arte padrão quando o item não tem foto: etiqueta com o tipo de item */
-const KIND={shirt:'Camisa',sweater:'Suéter',pants:'Calça',shorts:'Bermuda',mug:'Caneca',band:'Faixa',pin:'Pin',kit:'Kit',ticket:'Ingresso',card:'Sócio'};
+const KIND={shirt:'Camisa',sweater:'Quarter Zip',pants:'Calça',shorts:'Bermuda',skirt:'Saia',top:'Top',body:'Body',mug:'Caneca',band:'Faixa',bag:'Sacochila',pouch:'Pochete',bandana:'Bandana',pin:'Pin',kit:'Kit',ticket:'Ingresso',card:'Sócio'};
 function art(kind){return `<div class="ph k-${esc(kind)}" aria-hidden="true"><img src="logo.webp" alt=""><div><i>Crocs Store</i><b>${KIND[kind]||'Croco'}</b></div></div>`}
 const pic=i=>i.img?`<img src="${esc(String(i.img).replace(/^\/+/,''))}" alt="${esc(i.nome)}" loading="lazy" onload="this.closest('.img-sk')?.classList.add('loaded')" onerror="this.closest('.img-sk')?.classList.add('loaded')">`:art(i.art);
 
@@ -2214,9 +2213,9 @@ function renderConta(){
 }
 
 /* loja */
-let prodMode='encomenda',activeCol='',prodCat='vestimentas',prodGen='masculino';
+let prodMode='encomenda',activeCol='',prodCat='todos',prodGen='masculino';
 const prodCatOf=i=>i.categoria||(i.tamanhos?'vestimentas':'produtos');
-const matchProd=i=>!isEncomenda(i)&&prodCatOf(i)===prodCat&&(prodCat!=='vestimentas'||!i.genero||i.genero==='unissex'||i.genero===prodGen);
+const matchProd=i=>!isEncomenda(i)&&(prodCat==='todos'||(prodCatOf(i)===prodCat&&(prodCat!=='vestimentas'||!i.genero||i.genero==='unissex'||i.genero===prodGen)));
 function getColecoes(){
   const encItems=S.items.filter(isEncomenda);
   const metaMap=new Map((D.colecoes||[]).map(c=>[c.id,{...c}]));
@@ -2249,10 +2248,11 @@ const colTitleOf=cid=>{
   return m?m.titulo:cid;
 };
 const brlc=v=>brl(v).replace(/,00$/,'');
+const hasPrice=i=>Number(i?.preco)>0;
 const hasSocioPrice=i=>!!(i&&i.sec!=='socio'&&Number(i.precoSocio)>0&&Number(i.precoSocio)<i.preco);
 const isSocio=()=>!!(me()&&S.members.some(m=>m.customerId===me().id))||Object.keys(cart).some(k=>item(k)?.sec==='socio');
 const unitPrice=i=>(isSocio()&&hasSocioPrice(i))?i.precoSocio:i.preco;
-const priceHtml=i=>hasSocioPrice(i)?`<div class="price price-cmp"><s class="p-old">${brl(i.preco)}</s><span class="p-row"><strong class="p-soc">${brl(i.precoSocio)}</strong><span class="p-lbl">Sócio</span></span></div>`:`<div class="price">${brl(i.preco)}</div>`;
+const priceHtml=i=>!hasPrice(i)?`<div class="price" style="font-size:19px;color:var(--mute)">Valor a definir</div>`:hasSocioPrice(i)?`<div class="price price-cmp"><s class="p-old">${brl(i.preco)}</s><span class="p-row"><strong class="p-soc">${brl(i.precoSocio)}</strong><span class="p-lbl">Sócio</span></span></div>`:`<div class="price">${brl(i.preco)}</div>`;
 let sheetProdId='',prodSkelTm=0;
 function sizeLowMsg(i,sel){
   if(!sel||!i.tamanhos||isEncomenda(i))return '';
@@ -2268,9 +2268,11 @@ function sizeChipsHtml(i,sel){
 function openProductSheet(id){
   const i=item(id);if(!i)return;
   sheetProdId=id;
-  const enc=isEncomenda(i),a=avail(i),sold=!enc&&a<=0,maxQ=enc?20:a;
+  const enc=isEncomenda(i),a=avail(i),sold=!enc&&a<=0,noPrice=!hasPrice(i),maxQ=enc?20:a;
   let body='';
-  if(i.tamanhos){
+  if(noPrice){
+    body=`<button disabled style="width:100%">Valor a definir</button>`;
+  }else if(i.tamanhos){
     const livres=Object.keys(i.tamanhos).filter(t=>enc||avail(i,t)>0);
     const sel=pickSize[i.id]&&(enc||avail(i,pickSize[i.id])>0)?pickSize[i.id]:(livres.length===1&&pickSize[i.id]!==''?livres[0]:'');
     const noCart=Object.keys(cart).filter(k=>item(k)===i).reduce((n,k)=>n+cart[k],0);
@@ -2442,21 +2444,21 @@ function renderShop(){
       ?(prodMode==='encomenda'?curCol.itens:S.items.filter(i=>i.sec==='produto'&&matchProd(i)))
       :S.items.filter(i=>i.sec===s&&!(s==='ingresso'&&avail(i)<=0));
     $('#g-'+s).innerHTML=lista.length?lista.map(i=>{
-      const enc=isEncomenda(i),a=avail(i),sold=!enc&&a<=0,maxQ=enc?20:a;
-      const picVtag=s==='produto'?`<span class="pic-vtag ${enc?'enc':'est'}">${enc?'Sob encomenda':'Pronta entrega'}</span>`:'';
+      const enc=isEncomenda(i),a=avail(i),sold=!enc&&a<=0,noPrice=s==='produto'&&!hasPrice(i),maxQ=enc?20:a;
+      const bodyVtag=s==='produto'?`<div class="card-vtag">${vendaTagHtml(enc)}</div>`:'';
       if(i.tamanhos){
         const livres=Object.keys(i.tamanhos).filter(t=>enc||avail(i,t)>0);
         const sel=pickSize[i.id]&&(enc||avail(i,pickSize[i.id])>0)?pickSize[i.id]:(livres.length===1&&pickSize[i.id]!==''?livres[0]:'');
         const noCart=Object.keys(cart).filter(k=>item(k)===i).reduce((n,k)=>n+cart[k],0);
         const chips=sizeChipsHtml(i,sel);
         return `<article class="card${sold?' sold':''}" data-key="${esc(i.id)}">
-        <div class="pic${i.img?' img-sk':''}" data-prod="${esc(i.id)}">${pic(i)}${picVtag}${stockTag(i)}<span class="pic-qv">Detalhes</span><button type="button" class="pic-zoom" data-zoom="${esc(i.id)}" aria-label="Ampliar foto de ${esc(i.nome)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></button></div>
-        <div class="body"><h3 data-prod="${esc(i.id)}">${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p>
+        <div class="pic${i.img?' img-sk':''}" data-prod="${esc(i.id)}">${pic(i)}${stockTag(i)}<span class="pic-qv">Detalhes</span><button type="button" class="pic-zoom" data-zoom="${esc(i.id)}" aria-label="Ampliar foto de ${esc(i.nome)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></button></div>
+        <div class="body">${bodyVtag}<h3 data-prod="${esc(i.id)}">${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p>
         ${priceHtml(i)}
-        ${sold?`<button disabled>Esgotado</button>`:chips+`<button class="b-ghost" ${sel?`data-inc="${esc(i.id)}:${esc(sel)}"`:'disabled'}>${sel?'Adicionar '+esc(sel):'Adicionar'}</button><span class="note incart">${noCart?noCart+' no carrinho':''}</span>`}
+        ${sold?`<button disabled>Esgotado</button>`:noPrice?`<button disabled>Valor a definir</button>`:chips+`<button class="b-ghost" ${sel?`data-inc="${esc(i.id)}:${esc(sel)}"`:'disabled'}>${sel?'Adicionar '+esc(sel):'Adicionar'}</button><span class="note incart">${noCart?noCart+' no carrinho':''}</span>`}
         </div></article>`}
       const inCart=cart[i.id]||0;
-      const btn=sold?`<button disabled>Esgotado</button>`:inCart?`<div class="qty"><button data-dec="${esc(i.id)}" aria-label="Menos um">−</button><output>${inCart}</output><button data-inc="${esc(i.id)}" aria-label="Mais um" ${inCart>=maxQ||i.sec==='socio'?'disabled':''}>+</button><span class="note">no carrinho</span></div>`:`<button class="${s==='produto'?'b-ghost':'b-gold'}" data-inc="${esc(i.id)}">${s==='socio'?'Escolher plano':s==='ingresso'?'Garantir meu ingresso':'Adicionar'}</button>`;
+      const btn=sold?`<button disabled>Esgotado</button>`:noPrice?`<button disabled>Valor a definir</button>`:inCart?`<div class="qty"><button data-dec="${esc(i.id)}" aria-label="Menos um">−</button><output>${inCart}</output><button data-inc="${esc(i.id)}" aria-label="Mais um" ${inCart>=maxQ||i.sec==='socio'?'disabled':''}>+</button><span class="note">no carrinho</span></div>`:`<button class="${s==='produto'?'b-ghost':'b-gold'}" data-inc="${esc(i.id)}">${s==='socio'?'Escolher plano':s==='ingresso'?'Garantir meu ingresso':'Adicionar'}</button>`;
       if(s==='socio'){const isAnual=i.id==='socio-anual'||/anual/i.test(i.nome);return `<article class="card${isAnual?' featured':''}" data-key="${esc(i.id)}"><div class="body">${isAnual?'<span class="plan-badge">Mais vantajoso</span>':''}<h3>${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p><div class="price">${brl(i.preco)}</div>${i.beneficios?`<ul>${i.beneficios.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${btn}</div></article>`}
       if(s==='ingresso'){
         const dp=passDateParts(i),lot=lotInfo(i),dtTxt=[dp?dp.full:'',i.hora||''].filter(Boolean).join(' · ')||'Data a definir',locTxt=i.local||'Local a confirmar';const semLocal=!i.local||/a (confirmar|definir)/i.test(i.local),socFinal=isSocio();
@@ -2484,8 +2486,8 @@ function renderShop(){
         </article>`;
       }
       return `<article class="card${sold?' sold':''}" data-key="${esc(i.id)}">
-        <div class="pic${i.img?' img-sk':''}" data-prod="${esc(i.id)}">${pic(i)}${picVtag}${stockTag(i)}<span class="pic-qv">Detalhes</span><button type="button" class="pic-zoom" data-zoom="${esc(i.id)}" aria-label="Ampliar foto de ${esc(i.nome)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></button></div>
-        <div class="body"><h3 data-prod="${esc(i.id)}">${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p>
+        <div class="pic${i.img?' img-sk':''}" data-prod="${esc(i.id)}">${pic(i)}${stockTag(i)}<span class="pic-qv">Detalhes</span><button type="button" class="pic-zoom" data-zoom="${esc(i.id)}" aria-label="Ampliar foto de ${esc(i.nome)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg></button></div>
+        <div class="body">${bodyVtag}<h3 data-prod="${esc(i.id)}">${esc(i.nome)}</h3><p class="desc">${esc(i.desc)}</p>
         ${priceHtml(i)}
         ${btn}
         </div></article>`}).join(''):(s==='ingresso'?'<div class="panel empty"><b>Nenhum ingresso à venda agora.</b><p class="note">Os próximos lotes são anunciados no Instagram @atleticamedunivaco.</p></div>':s==='produto'?'<div class="panel empty"><b>Nenhum produto nesta aba agora.</b></div>':'');
@@ -2498,6 +2500,7 @@ const cartSubtotal=()=>Object.keys(cart).reduce((a,k)=>{const it=item(k);return 
 function add(id,d){
   expireCart(false);
   const i=item(id);if(!i)return;
+  if(d>0&&!hasPrice(i)){haptic([12,30,12]);toast('O valor deste produto ainda será definido pela diretoria.','warn');return}
   const enc=isEncomenda(i);
   const hadStock=hasStockedItems(cart);
   const prevTot=cartSubtotal();
@@ -2882,7 +2885,7 @@ function tProdutos(){
      <div class="pl-preview"><small>Como aparece para o cliente:</small>${esc(pl.resumo)}</div>
    </form>
    <div class="row" style="margin:16px 0"><button class="b-lime" data-edit="">+ Novo item</button></div>
-   <div class="panel scroll"><table class="stack"><thead><tr><th>Foto</th><th>Item</th><th>Tipo / Seção</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Estoque</th><th></th></tr></thead><tbody>${S.items.map(i=>{const cat=prodCatOf(i),enc=isEncomenda(i);const secInfo=i.sec==='produto'?`${vendaTagHtml(enc)}${enc&&i.colecao?`<br><span class="note">${esc(colTitleOf(i.colecao))}</span>`:`<br><span class="note">${PCAT[cat]||cat}${cat==='vestimentas'&&i.genero?' · '+(GEN[i.genero]||i.genero):''}</span>`}`:SEC[i.sec];return `<tr><td><div class="thumb">${pic(i)}</div></td><td>${esc(i.nome)}</td><td>${secInfo}</td><td class="n">${brl(i.preco)}</td><td class="n">${brl(i.custo)}</td><td class="n">${enc?'<span class="vtag enc">Ilimitado</span>':(i.estoque??'sem limite')}</td><td><button class="mini b-royal" data-edit="${esc(i.id)}">Editar</button></td></tr>`}).join('')}</tbody></table></div>`;
+   <div class="panel scroll"><table class="stack"><thead><tr><th>Foto</th><th>Item</th><th>Tipo / Seção</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Estoque</th><th></th></tr></thead><tbody>${S.items.map(i=>{const cat=prodCatOf(i),enc=isEncomenda(i);const secInfo=i.sec==='produto'?`${vendaTagHtml(enc)}${enc&&i.colecao?`<br><span class="note">${esc(colTitleOf(i.colecao))}</span>`:`<br><span class="note">${PCAT[cat]||cat}${cat==='vestimentas'&&i.genero?' · '+(GEN[i.genero]||i.genero):''}</span>`}`:SEC[i.sec];return `<tr><td><div class="thumb">${pic(i)}</div></td><td>${esc(i.nome)}</td><td>${secInfo}</td><td class="n">${hasPrice(i)?brl(i.preco):'<span class="st st-wait">A definir</span>'}</td><td class="n">${brl(i.custo)}</td><td class="n">${enc?'<span class="vtag enc">Ilimitado</span>':(i.estoque??'sem limite')}</td><td><button class="mini b-royal" data-edit="${esc(i.id)}">Editar</button></td></tr>`}).join('')}</tbody></table></div>`;
 }
 async function salvarPlantaoForm(clear=false){
   const cfg=clear?{data:'',horario:'',local:''}:{
@@ -2990,7 +2993,7 @@ function saveItem(e){
 }
 function closeModal(){const on=$('#modal').classList.contains('on');sheetProdId='';$('#mSheet').style.transform='';$('#mSheet').classList.remove('dragging');$('#modal').classList.remove('on');if(!$('#drawer').classList.contains('on')){$('#scrim').classList.remove('on');if(!$('#qrFocus').classList.contains('on'))lenis?.start()}if(on)fecharCamada();else camadas()}
 function tVenda(){
-  const opts=S.items.flatMap(i=>i.tamanhos?Object.keys(i.tamanhos).map(t=>[i.id+':'+t,i,t]):[[i.id,i,'']]).filter(([k,i,t])=>avail(i,t)>0).map(([k,i,t])=>`<option value="${esc(k)}">${esc(nomeVar(k))} · ${brl(i.preco)}${isEncomenda(i)?' · Sob encomenda (ilimitado)':i.estoque!=null?` · ${avail(i,t)} disp.`:''}</option>`).join('');
+  const opts=S.items.filter(hasPrice).flatMap(i=>i.tamanhos?Object.keys(i.tamanhos).map(t=>[i.id+':'+t,i,t]):[[i.id,i,'']]).filter(([k,i,t])=>avail(i,t)>0).map(([k,i,t])=>`<option value="${esc(k)}">${esc(nomeVar(k))} · ${brl(i.preco)}${isEncomenda(i)?' · Sob encomenda (ilimitado)':i.estoque!=null?` · ${avail(i,t)} disp.`:''}</option>`).join('');
   $('#tabBody').innerHTML=`<form class="panel" id="fVenda"><h3 style="font-size:24px">Registrar venda presencial ou por WhatsApp</h3>
    <div class="row"><div><label for="vItem">Item</label><select id="vItem">${opts}</select></div><div style="flex:0 1 110px"><label for="vQtd">Qtd.</label><input id="vQtd" type="number" min="1" value="1"></div><div><label for="vForma">Forma de pagamento</label><select id="vForma">${FORMAS.map(f=>`<option>${f}</option>`).join('')}</select></div></div>
    <div class="row"><div><label for="vNome">Nome do comprador</label><input id="vNome"></div><div style="flex:1 1 220px"><label for="vTurma">Turma (opcional)</label><select id="vTurma">${turmaOpts('','Sem turma informada')}</select></div><div><label for="vWa">WhatsApp (opcional)</label><input id="vWa" inputmode="tel"></div></div>
@@ -3045,19 +3048,17 @@ function resetEntDemo(){entDemoState={};saveEntDemoState()}
 function buildEntDemoPickups(){
   const now=Date.now(),hr=3600000;
   const base=[
-    {code:'RET-SIM01',orderId:'SIM-201',nome:'Ana Clara Souza',turma:'1º período',criadoEm:now-28*hr,itens:[{id:'p-camisa:M',qtd:1,nome:'Camisa Coleção 2026 (Sobra) · Tam. M',tipoVenda:'estoque'},{id:'p-caneca',qtd:1,nome:'Caneca do Croco',tipoVenda:'estoque'}]},
-    {code:'RET-SIM02',orderId:'SIM-202',nome:'Lucas Henrique Lima',turma:'3º período',criadoEm:now-24*hr,itens:[{id:'p-camisa:G',qtd:2,nome:'Camisa Coleção 2026 (Sobra) · Tam. G',tipoVenda:'estoque'},{id:'brinde',qtd:1,nome:REWARD_GIFT,brinde:true,tipoVenda:'estoque'}]},
-    {code:'RET-SIM03',orderId:'SIM-203',nome:'Beatriz Mendes Rocha',turma:'5º período',criadoEm:now-20*hr,itens:[{id:'p-sueter:M',qtd:1,nome:'Suéter quarter zip (Sobra) · Tam. M',tipoVenda:'estoque'},{id:'p-faixa',qtd:1,nome:'Faixa de cabelo',tipoVenda:'estoque'},{id:'brinde',qtd:1,nome:REWARD_GIFT,brinde:true,tipoVenda:'estoque'}]},
-    {code:'RET-SIM04',orderId:'SIM-204',nome:'Gabriel Almeida Costa',turma:'6º período',criadoEm:now-18*hr,itens:[{id:'p-camisa:M',qtd:2,nome:'Camisa Coleção 2026 (Sobra) · Tam. M',tipoVenda:'estoque'},{id:'p-pin',qtd:1,nome:'Pin Crocs Univaço',tipoVenda:'estoque'}]},
-    {code:'RET-SIM05',orderId:'SIM-205',nome:'Mariana Oliveira Prado',turma:'8º período',criadoEm:now-15*hr,itens:[{id:'p-kit',qtd:1,nome:'Kit Calouro',tipoVenda:'estoque'},{id:'p-pin',qtd:1,nome:'Pin Crocs Univaço',tipoVenda:'estoque'}]},
-    {code:'RET-SIM06',orderId:'SIM-206',nome:'Rafael Augusto Ferreira',turma:'5º período',criadoEm:now-11*hr,itens:[{id:'p-bermuda:M',qtd:1,nome:'Bermuda de moletom · Tam. M',tipoVenda:'estoque'},{id:'p-camisa:M',qtd:1,nome:'Camisa Coleção 2026 (Sobra) · Tam. M',tipoVenda:'estoque'}]},
-    {code:'RET-SIM07',orderId:'SIM-207',nome:'Juliana Ribeiro Santos',turma:'10º período',criadoEm:now-7*hr,itens:[{id:'p-sueter:M',qtd:1,nome:'Suéter quarter zip (Sobra) · Tam. M',tipoVenda:'estoque'},{id:'p-caneca',qtd:1,nome:'Caneca do Croco',tipoVenda:'estoque'}]},
-    {code:'RET-SIM08',orderId:'SIM-208',nome:'Pedro Henrique Duarte',turma:'Não pertenço a nenhuma turma (Externo)',criadoEm:now-4*hr,itens:[{id:'p-camisa:P',qtd:1,nome:'Camisa Coleção 2026 (Sobra) · Tam. P',tipoVenda:'estoque'}]},
-    {code:'RET-SIM11',orderId:'SIM-211',nome:'Isabela Duarte Martins',turma:'2º período',criadoEm:now-6*hr,itens:[{id:'c27-camisa:M',qtd:1,nome:'Camisa Oficial 2027 · Tam. M',tipoVenda:'encomenda'},{id:'c27-sueter:G',qtd:1,nome:'Moletom / Suéter 2027 · Tam. G',tipoVenda:'encomenda'}]},
-    {code:'RET-SIM12',orderId:'SIM-212',nome:'Matheus Vinícius Rocha',turma:'9º período',criadoEm:now-3*hr,itens:[{id:'c27-samba:G',qtd:2,nome:'Shorts / Samba-canção 2027 · Tam. G',tipoVenda:'encomenda'}]},
-    {code:'RET-SIM13',orderId:'SIM-213',nome:'Sofia Vasconcelos',turma:'4º período',criadoEm:now-2*hr,itens:[{id:'c27-camisa:P',qtd:1,nome:'Camisa Oficial 2027 · Tam. P',tipoVenda:'encomenda'},{id:'p-caneca',qtd:1,nome:'Caneca do Croco',tipoVenda:'estoque'}]},
-    {code:'RET-SIM09',orderId:'SIM-209',nome:'Camila Nogueira Dias',turma:'4º período',criadoEm:now-48*hr,status:'retirado',retiradoEm:now-3*hr,itens:[{id:'p-camisa:P',qtd:1,nome:'Camisa Coleção 2026 (Sobra) · Tam. P',tipoVenda:'estoque'},{id:'p-pin',qtd:2,nome:'Pin Crocs Univaço',tipoVenda:'estoque'}]},
-    {code:'RET-SIM10',orderId:'SIM-210',nome:'Thiago Martins Cunha',turma:'7º período',criadoEm:now-54*hr,status:'retirado',retiradoEm:now-6*hr,itens:[{id:'p-caneca',qtd:1,nome:'Caneca do Croco',tipoVenda:'estoque'}]}
+    {code:'RET-SIM01',orderId:'SIM-201',nome:'Ana Clara Souza',turma:'1º período',criadoEm:now-28*hr,itens:[{id:'p-saia:P',qtd:1,nome:'Saia de suplex com cauda no tule · Tam. P',tipoVenda:'estoque'},{id:'p-faixa',qtd:1,nome:'Faixa de cabeça dupla face',tipoVenda:'estoque'}]},
+    {code:'RET-SIM02',orderId:'SIM-202',nome:'Lucas Henrique Lima',turma:'3º período',criadoEm:now-24*hr,itens:[{id:'p-camisa-branca:G',qtd:1,nome:'Camisa branca algodão · Tam. G',tipoVenda:'estoque'},{id:'p-bermuda:M',qtd:1,nome:'Bermuda de moletom com bolso · Tam. M',tipoVenda:'estoque'}]},
+    {code:'RET-SIM03',orderId:'SIM-203',nome:'Beatriz Mendes Rocha',turma:'5º período',criadoEm:now-20*hr,itens:[{id:'p-body:M',qtd:1,nome:'Body no suplex · Tam. M',tipoVenda:'estoque'},{id:'p-faixa',qtd:1,nome:'Faixa de cabeça dupla face',tipoVenda:'estoque'}]},
+    {code:'RET-SIM04',orderId:'SIM-204',nome:'Gabriel Almeida Costa',turma:'6º período',criadoEm:now-18*hr,itens:[{id:'p-calca-sarja:P',qtd:1,nome:'Calça cargo na sarja com dois bolsos · Tam. P',tipoVenda:'estoque'},{id:'brinde',qtd:1,nome:REWARD_GIFT,brinde:true,tipoVenda:'estoque'}]},
+    {code:'RET-SIM05',orderId:'SIM-205',nome:'Mariana Oliveira Prado',turma:'8º período',criadoEm:now-15*hr,itens:[{id:'p-saia:P',qtd:1,nome:'Saia de suplex com cauda no tule · Tam. P',tipoVenda:'estoque'},{id:'p-body:M',qtd:1,nome:'Body no suplex · Tam. M',tipoVenda:'estoque'}]},
+    {code:'RET-SIM06',orderId:'SIM-206',nome:'Rafael Augusto Ferreira',turma:'5º período',criadoEm:now-11*hr,itens:[{id:'p-bermuda:M',qtd:1,nome:'Bermuda de moletom com bolso · Tam. M',tipoVenda:'estoque'}]},
+    {code:'RET-SIM11',orderId:'SIM-211',nome:'Isabela Duarte Martins',turma:'2º período',criadoEm:now-6*hr,itens:[{id:'c27-quarter-zip:M',qtd:1,nome:'Quarter zip · Tam. M',tipoVenda:'encomenda'},{id:'c27-calca-moletom:M',qtd:1,nome:'Calça de moletom · Tam. M',tipoVenda:'encomenda'}]},
+    {code:'RET-SIM12',orderId:'SIM-212',nome:'Matheus Vinícius Rocha',turma:'9º período',criadoEm:now-3*hr,itens:[{id:'c27-kit-jogador:G',qtd:1,nome:'Kit jogador (Camisa + Calção) · Tam. G',tipoVenda:'encomenda'}]},
+    {code:'RET-SIM13',orderId:'SIM-213',nome:'Sofia Vasconcelos',turma:'4º período',criadoEm:now-2*hr,itens:[{id:'c27-top-faixa',qtd:1,nome:'Top faixa de amarração no moline',tipoVenda:'encomenda'},{id:'p-faixa',qtd:1,nome:'Faixa de cabeça dupla face',tipoVenda:'estoque'}]},
+    {code:'RET-SIM09',orderId:'SIM-209',nome:'Camila Nogueira Dias',turma:'4º período',criadoEm:now-48*hr,status:'retirado',retiradoEm:now-3*hr,itens:[{id:'p-body:M',qtd:1,nome:'Body no suplex · Tam. M',tipoVenda:'estoque'}]},
+    {code:'RET-SIM10',orderId:'SIM-210',nome:'Thiago Martins Cunha',turma:'7º período',criadoEm:now-54*hr,status:'retirado',retiradoEm:now-6*hr,itens:[{id:'p-camisa-branca:G',qtd:1,nome:'Camisa branca algodão · Tam. G',tipoVenda:'estoque'}]}
   ];
   return base.map(p=>{
     const ov=entDemoState[p.code];
@@ -3324,17 +3325,17 @@ function buildRepDemo(){
     };
   };
   const packs=[
-    mk('P-SIM01',0,10,15,'Beatriz Almeida','1º período',true,'pago',false,'site',[['p-camisa:M',2],['p-caneca',1]]),
-    mk('P-SIM02',0,9,40,'Gabriel Nogueira','1º período',false,'pago',true,'manual',[['p-kit',1],['p-pin',2]]),
-    mk('P-SIM03',0,8,55,'Mariana Duarte','3º período',false,'aguardando',false,'site',[['p-sueter:G',1],['p-faixa',1]]),
-    mk('P-SIM04',2,16,30,'Pedro Henrique Silva','3º período',false,'pago',true,'site',[['p-camisa:G',2],['p-bermuda:M',1]]),
-    mk('P-SIM05',3,19,10,'Lara Vasconcelos','5º período',true,'pago',false,'site',[['p-camisa:M',1],['p-sueter:M',1],['ing-calourada',1]]),
-    mk('P-SIM06',4,12,20,'Lucas Martins','5º período',false,'expirado',false,'site',[['p-kit',2]]),
-    mk('P-SIM07',5,15,45,'Sofia Rezende','8º período',false,'pago',true,'site',[['p-camisa:P',1],['p-faixa',2],['p-pin',3]]),
-    mk('P-SIM08',9,18,5,'Matheus Oliveira','8º período',true,'pago',true,'manual',[['p-camisa:M',3],['p-caneca',2]]),
-    mk('P-SIM09',13,11,50,'Camila Ferreira','12º período',true,'pago',false,'site',[['p-sueter:M',2],['p-caneca',1]]),
-    mk('P-SIM10',21,17,15,'Rafael Teixeira','Não pertenço a nenhuma turma (Externo)',false,'pago',true,'site',[['p-kit',2],['p-camisa:GG',1]]),
-    mk('P-SIM11',44,14,35,'Júlia Mendonça','',true,'pago',true,'site',[['p-camisa:G',1],['p-sueter:G',1],['p-pin',2]])
+    mk('P-SIM01',0,10,15,'Beatriz Almeida','1º período',true,'pago',false,'site',[['p-saia:P',1],['p-faixa',1]]),
+    mk('P-SIM02',0,9,40,'Gabriel Nogueira','1º período',false,'pago',true,'manual',[['c27-kit-jogador:G',1]]),
+    mk('P-SIM03',0,8,55,'Mariana Duarte','3º período',false,'aguardando',false,'site',[['c27-quarter-zip:M',1],['p-faixa',1]]),
+    mk('P-SIM04',2,16,30,'Pedro Henrique Silva','3º período',false,'pago',true,'site',[['p-camisa-branca:G',1],['p-bermuda:M',1]]),
+    mk('P-SIM05',3,19,10,'Lara Vasconcelos','5º período',true,'pago',false,'site',[['p-body:M',1],['c27-quarter-zip:M',1],['ing-calourada',1]]),
+    mk('P-SIM06',4,12,20,'Lucas Martins','5º período',false,'expirado',false,'site',[['c27-camisa-jogador:G',1]]),
+    mk('P-SIM07',5,15,45,'Sofia Rezende','8º período',false,'pago',true,'site',[['p-calca-sarja:P',1],['p-faixa',1]]),
+    mk('P-SIM08',9,18,5,'Matheus Oliveira','8º período',true,'pago',true,'manual',[['c27-calca-moletom:G',1],['c27-blusa-algodao:G',2]]),
+    mk('P-SIM09',13,11,50,'Camila Ferreira','12º período',true,'pago',false,'site',[['c27-top-tube:P',1],['c27-top-faixa',1]]),
+    mk('P-SIM10',21,17,15,'Rafael Teixeira','Não pertenço a nenhuma turma (Externo)',false,'pago',true,'site',[['c27-kit-jogador:GG',1]]),
+    mk('P-SIM11',44,14,35,'Júlia Mendonça','',true,'pago',true,'site',[['p-saia:P',1],['p-body:M',1]])
   ];
   return {orders:packs.map(p=>p.order),pickups:packs.map(p=>p.pickup).filter(Boolean)};
 }
