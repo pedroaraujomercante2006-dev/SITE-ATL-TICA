@@ -157,6 +157,17 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
 @keyframes mqScroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .mq+.sec{border-top:0}
 
+/* grito da atlética */
+.grito{position:relative;overflow:hidden;isolation:isolate;padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line);background:radial-gradient(120% 90% at 50% 110%,rgba(159,210,44,.13),transparent 60%),linear-gradient(180deg,var(--navy-2),var(--navy) 85%);text-align:center}
+.grito-logo{position:absolute;z-index:-1;right:-4%;top:50%;width:min(60vw,440px);aspect-ratio:1;border-radius:50%;clip-path:circle(47% at 50% 50%);transform:translateY(-50%) rotate(-8deg);opacity:.07;pointer-events:none}
+.grito-sub{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:20px}
+.grito-txt{margin:0 auto;padding-top:.12em;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08;letter-spacing:.01em;font-size:clamp(36px,10.4vw,88px);color:var(--ink)}
+.grito-txt span{display:block}
+.grito-txt span:nth-child(2){color:rgba(236,238,255,.72)}
+.grito-txt .grito-fim{color:var(--gold);margin-top:.06em;white-space:nowrap;text-shadow:0 8px 40px rgba(242,194,48,.25)}
+.grito-tag{margin:26px 0 0;font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.grito-tag b{color:var(--lime);font-weight:800}
+
 /* skeleton loaders no carregamento */
 .sk-card{display:flex;flex-direction:column;gap:10px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);padding:14px;overflow:hidden}
 .sk-b{border-radius:6px;background:linear-gradient(100deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.11) 50%,rgba(255,255,255,.04) 75%);background-size:220% 100%;animation:skPulse 1.35s ease-in-out infinite}
@@ -1195,6 +1206,17 @@ header{top:env(safe-area-inset-top)}
         <div class="acpanel" id="faq-5"><div><p>Não precisa imprimir nada. Basta abrir a aba Minha conta no celular, tocar no ingresso para abrir o Modo Foco no QR Code em tela cheia e mostrar na portaria com um documento com foto.</p></div></div>
       </div>
     </div>
+  </div></section>
+  <section class="grito" id="s-grito" aria-labelledby="gritoSub"><div class="wrap">
+    <img class="grito-logo" src="logo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <span class="grito-sub rv" id="gritoSub">O grito do Crocodilo</span>
+    <p class="grito-txt rvg">
+      <span>É o bixo,</span>
+      <span>é o bixo,</span>
+      <span>eu vou te pegar,</span>
+      <span class="grito-fim">Crocodilo eu sou!</span>
+    </p>
+    <p class="grito-tag rv"><b>#TerrorDoPântano</b> · Grita junto na arquibancada</p>
   </div></section>
 </div>
 
