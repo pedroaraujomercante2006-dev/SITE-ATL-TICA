@@ -127,7 +127,7 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .hero .ctas button{min-height:52px;padding:0 22px;font-size:16px}
 .hero .ctas .b-ghost{background:rgba(11,12,44,.54);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(243,244,252,.36);color:#fff}
-.hero .ctas .b-ghost:hover{background:rgba(11,12,44,.76);border-color:var(--gold)}
+@media(hover:hover){.hero .ctas .b-ghost:hover{background:rgba(11,12,44,.76);border-color:var(--gold)}}
 @media(max-width:760px){
   .hero-bg img{object-position:center 24%}
   .hero-scrim{background:linear-gradient(180deg,rgba(11,12,44,.38) 0%,rgba(11,12,44,.68) 44%,rgba(16,17,61,.95) 84%,var(--navy) 100%)}
@@ -854,7 +854,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 
 /* zoom de alta definição nos produtos (lightbox + pinça) */
 .pic-zoom{position:absolute;right:6px;bottom:6px;z-index:2;min-height:44px;width:44px;height:44px;padding:0;border-radius:8px;display:grid;place-items:center;background:rgba(11,12,44,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(214,218,255,.28);color:var(--ink)}
-.pic-zoom:hover{border-color:var(--gold);color:var(--gold)}
+@media(hover:hover){.pic-zoom:hover{border-color:var(--gold);color:var(--gold)}}
 .pdetail-pic{position:relative;cursor:zoom-in}
 .pdetail-ztag{position:absolute;right:6px;bottom:6px;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:rgba(11,12,44,.82);border:1px solid rgba(242,194,48,.42);color:var(--gold);pointer-events:none}
 .imgzoom{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;background:rgba(4,5,20,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s;user-select:none}
@@ -997,6 +997,30 @@ header{top:env(safe-area-inset-top)}
 .drawer .dh{padding-top:calc(14px + env(safe-area-inset-top))}
 .modal{padding-top:env(safe-area-inset-top)}
 }
+
+/* celular: correções do teste em iPhone e Android (dez/2026) */
+@media(pointer:coarse),(max-width:1020px){html.scroll-lock,html.scroll-lock body{overflow:hidden}}
+.scrim,.qrfocus{touch-action:none}
+.modal .box,.drawer .db,#dBody,.iz-stage{overscroll-behavior:contain}
+@supports(height:1dvh){
+  .modal .box{max-height:92dvh}
+  #cam video{max-height:60dvh}
+  .iz-wrap{max-height:76dvh}.iz-wrap img{max-height:74dvh}
+  @media(max-width:680px){.modal .box{max-height:88dvh}}
+}
+.hero .ctas button{white-space:nowrap}
+@media(max-width:400px){.hero .ctas button{padding:0 12px}}
+@media(max-width:340px){.hero .ctas{grid-template-columns:1fr}}
+@media(pointer:coarse){
+  footer a[href*="instagram.com"]{display:inline-block;padding-block:13px;margin-block:-13px}
+  .pp-link{min-height:44px}
+}
+@media(max-width:430px){
+  .pic-qv{display:none}
+  .pic .tag{white-space:nowrap;font-size:11px;padding:3px 8px;right:6px;top:6px}
+  .vtag{white-space:normal;max-width:100%;font-size:10px;letter-spacing:.02em;padding:2px 6px}
+}
+@media(max-width:360px){#g-produto .vtag{font-size:9.5px;letter-spacing:0;padding:2px 5px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1405,7 +1429,7 @@ const sb=CFG.url&&CFG.chave&&window.supabase?window.supabase.createClient(CFG.ur
 const KEY='aamu-proto-v1', RES_MIN=D.reservaMinutos||15, RES_MS=RES_MIN*60000;
 const REWARD_GOAL=Number(D.brindeMeta)||100, REWARD_GIFT=D.brindeNome||'Adesivo + Tirante exclusivo A.A.A.M.U.';
 const haptic=(p=10)=>{try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}};
-const brl=v=>'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const brl=v=>'R$\u00a0'+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -2221,10 +2245,10 @@ function renderConta(){
      :`<div class="plantao-foot" style="margin-top:4px;border-top:0;padding-top:0"><p class="note" style="font-size:14px;color:var(--ink)">${esc(PLANTAO_DEFAULT_MSG)}</p><p class="note" style="margin-top:6px">Assim que a diretoria definir a próxima data, horário e local, eles aparecem aqui automaticamente.</p></div>`}
    </div>
    <h2 class="h3">Meus pedidos</h2><div class="panel">${ords.length?ords.map(o=>`<div class="ord"><div><b>${esc(o.id)}</b> · ${new Date(o.criado).toLocaleDateString('pt-BR')}<br><span class="note">${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join(', ')}${o.brinde?' + Brinde: '+esc(o.brinde):''}</span></div><div><b>${brl(o.total)}</b> <span class="st ${badge[o.status]}">${o.status}</span> ${o.status==='aguardando'?`<button class="mini b-lime" data-pay="${esc(o.id)}">Pagar</button>`:''}</div></div>`).join(''):'<p style="margin:0">Nenhum pedido ainda.</p>'}</div>
-   <h2 class="h3">Meus dados</h2><form class="panel" id="fDados" novalidate><label for="dNome">Nome completo</label><input id="dNome" value="${esc(c.nome)}" required>
+   <h2 class="h3">Meus dados</h2><form class="panel" id="fDados" novalidate><label for="dNome">Nome completo</label><input id="dNome" autocomplete="name" value="${esc(c.nome)}" required>
    <label for="dTurma">Turma</label><select id="dTurma" required>${turmaOpts(c.turma,'Selecione sua turma…')}</select>
    <p class="note" style="margin:4px 0 0">Atualize aqui na virada de semestre. Sua turma é vinculada automaticamente a todos os pedidos.</p>
-   <label for="dWa">WhatsApp com DDD (opcional)</label><input id="dWa" inputmode="tel" value="${esc(maskWa(c.whats||''))}">
+   <label for="dWa">WhatsApp com DDD (opcional)</label><input id="dWa" inputmode="tel" autocomplete="tel" value="${esc(maskWa(c.whats||''))}">
    <label class="chk"><input type="checkbox" id="dWaOk" ${c.waOk?'checked':''}>Quero receber o aviso de compra no WhatsApp</label><p class="err" id="dErr"></p>
    <div class="row" style="margin-top:12px"><button class="b-royal">Salvar</button><button type="button" class="b-ghost" id="custOut">Sair</button><button type="button" class="b-ghost" style="color:var(--bad)" id="custDel">Excluir minha conta</button></div>
    <p class="note">Excluir apaga seus dados pessoais. Os registros de venda ficam sem nome, como pede a LGPD para a contabilidade.</p></form>`;
@@ -2431,7 +2455,7 @@ function renderShop(){
                   ${c.minPreco?`<span>A partir de <b>${brlc(c.minPreco)}</b></span>`:''}
                 </div>
                 <div class="col-act">
-                  <button type="button" class="b-gold" data-col-open="${esc(c.id)}">Ver produtos da coleção →</button>
+                  <button type="button" class="b-gold" data-col-open="${esc(c.id)}">Ver produtos da coleção&nbsp;→</button>
                 </div>
               </div>
             </article>`).join('')}</div>`
@@ -2610,7 +2634,7 @@ function syncResBar(){
 /* gaveta e janela: o foco vai para dentro, o resto da página fica inativo e, ao fechar, o foco volta para onde estava */
 const focoPilha=[];
 function camadas(){const dOn=$('#drawer').classList.contains('on'),mOn=$('#modal').classList.contains('on'),qOn=$('#qrFocus').classList.contains('on'),zOn=$('#imgZoom').classList.contains('on');
-  document.querySelectorAll('body>.proto,body>header,body>main,body>footer,body>.skip').forEach(x=>x.inert=dOn||mOn||qOn||zOn);$('#drawer').inert=mOn||qOn||zOn||!dOn;$('#modal').inert=qOn||zOn||!mOn}
+  document.querySelectorAll('body>.proto,body>header,body>main,body>footer,body>.skip').forEach(x=>x.inert=dOn||mOn||qOn||zOn);document.documentElement.classList.toggle('scroll-lock',dOn||mOn||qOn||zOn);$('#drawer').inert=mOn||qOn||zOn||!dOn;$('#modal').inert=qOn||zOn||!mOn}
 function abrirCamada(el){focoPilha.push(document.activeElement);camadas();requestAnimationFrame(()=>el.focus({preventScroll:true}))}
 function fecharCamada(){camadas();const f=focoPilha.pop();if(f&&f.isConnected&&!f.closest('[inert]'))f.focus({preventScroll:true})}
 function tituloModal(){const m=$('#modal'),h=$('#mBox h2');if(h){h.id='mTitle';m.setAttribute('aria-labelledby','mTitle')}else m.removeAttribute('aria-labelledby')}
@@ -3714,7 +3738,7 @@ document.addEventListener('click',e=>{
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
   else if(d.go){haptic(10);goSec(d.go)}
   else if(b.id==='openCart'){haptic(10);renderCart();openDrawer();if(sb)dbItens().then(()=>{if(curPage==='loja')renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart()},()=>{})}
-  else if(b.id==='closeCart'||b.id==='keep'){haptic(10);closeDrawer();location.hash='loja'}
+  else if(b.id==='closeCart'||b.id==='keep'){haptic(10);closeDrawer();if(curPage!=='loja')location.hash='loja'}
   else if(b.id==='goSocioCart'){haptic(10);closeDrawer();goSec('s-socio')}
   else if(b.id==='copyPix'){haptic(10);navigator.clipboard?.writeText($('#pixCode').value).then(()=>toast('Código Pix copiado.','ok'),()=>{$('#pixCode').select();toast('Selecione e copie o código.','warn')})}
   else if(b.id==='simPay'&&sb){simPayDb()}
