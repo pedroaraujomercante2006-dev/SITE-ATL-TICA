@@ -1058,12 +1058,6 @@ header{top:env(safe-area-inset-top)}
 .ft-capa-prev{display:flex;align-items:center;gap:10px;margin-top:8px}
 .ft-capa-prev img{width:76px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
 
-/* ===== TESTE (dez/2026): crocodilo em profundidade no topo ===== */
-.hero-croc{position:absolute;z-index:1;pointer-events:none;right:max(-40px,calc((100vw - 1180px)/2 - 20px));top:50%;margin-top:calc(clamp(300px,38vw,520px) / -2);width:clamp(300px,38vw,520px);height:auto;opacity:.2;clip-path:circle(49% at 50% 50%);filter:saturate(.9);transform-origin:50% 60%}
-@media(max-width:760px){.hero-croc{top:76px;margin-top:0;right:-22vw;width:74vw;opacity:.13}}
-@media(prefers-reduced-motion:no-preference){.hero-croc{will-change:transform}}
-@media(prefers-reduced-motion:reduce){.hero-croc{opacity:.12}}
-
 /* ===== TESTE (dez/2026): efeito vidro estilo Apple, só em barras e botões =====
    versão para site do expo-glass-effect (que é só para app): fundo translúcido,
    desfoque forte com saturação, brilho na borda de cima e sombra suave */
@@ -1080,15 +1074,13 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
   .b-ghost:hover,button:not([class]):hover{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),var(--glass-bg);border-color:rgba(255,255,255,.34)}
 }
 .close{border-radius:99px}
-/* celular: barra de baixo vira uma pílula de vidro flutuando, como no iOS */
+/* celular: barra de baixo de vidro, presa embaixo (sem vão), cantos de cima arredondados */
 @media(max-width:760px){
-  .mbar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:26px;border:1px solid var(--glass-edge);
-    background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02)),rgba(11,12,44,.5);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-    box-shadow:var(--glass-hi),0 14px 36px rgba(2,3,16,.5)}
-  .mbar a{border-radius:20px;min-height:50px}
-  .mbar a[aria-current]{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.08)}
-  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
-  .toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .mbar{left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;border:1px solid var(--glass-edge);border-bottom:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 60%),rgba(11,12,44,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 -10px 30px rgba(2,3,16,.45)}
+  .mbar a{border-radius:14px;min-height:48px}
+  .mbar a[aria-current]{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
 }
 @media(prefers-reduced-transparency:reduce){
   header,.mbar,.b-ghost,button:not([class]),.close,.hero .ctas .b-ghost{background:var(--navy-2);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -1141,7 +1133,6 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
       <img src="assets/aistudio/foto00008-M_1852ce01.jpg" alt="" loading="lazy" decoding="async">
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
-    <img class="hero-croc" id="heroCroc" src="logo.webp" alt="" aria-hidden="true" width="560" height="560" decoding="async">
     <div class="wrap">
       <div id="heroTxt">
         <div class="live-tag"><span class="live-dot" aria-hidden="true"></span><span id="liveStatusTxt">Lote aberto · Crocs Store</span></div>
@@ -4144,12 +4135,10 @@ syncResBar();
   document.querySelectorAll('.rv,.rvg').forEach(el=>io.observe(el));
   /* parallax leve no topo + alternância sutil das fotos da torcida */
   const bg=$('#heroBg'),txt=$('#heroTxt'),hero=$('.hero');let raf=0;
-  /* teste dez/2026: profundidade em 3 camadas (foto, crocodilo, texto) conforme a rolagem */
-  const croc=$('#heroCroc');
+  /* teste dez/2026: profundidade ao rolar (foto desce e aproxima, texto sobe e some) */
   const par=()=>{raf=0;if(!$('#p-loja').classList.contains('on'))return;const y=Math.max(0,scrollY),h=hero.offsetHeight;if(y>h*1.1)return;
     const p=Math.min(1,y/h);
     if(bg)bg.style.transform=`translate3d(0,${(y*.32).toFixed(1)}px,0) scale(${(1+p*.1).toFixed(3)})`;
-    if(croc)croc.style.transform=`translate3d(0,${(y*-.22).toFixed(1)}px,0) rotate(${(p*-14).toFixed(2)}deg) scale(${(1+p*.18).toFixed(3)})`;
     if(txt){txt.style.transform=`translate3d(0,${(y*-.12).toFixed(1)}px,0)`;txt.style.opacity=(1-p*.85).toFixed(3)}};
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(par)},{passive:true});
   const slides=bg?[...bg.querySelectorAll('img')]:[];
