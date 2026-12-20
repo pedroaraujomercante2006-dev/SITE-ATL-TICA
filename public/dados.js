@@ -117,4 +117,13 @@ window.DADOS = {
     { id: "p-bandana",       nome: "Bandana",                              descricao: "Bandana oficial da Atlética. Pronta entrega.",                 categoria: "acessorios",                     tipoVenda: "estoque", preco: 50,  custo: 0,      estoque: 5, foto: null, desenho: "bandana" },
   ],
 
+  // ------------------------------------------------------------------
+  // FOTOS DOS EVENTOS (links externos: Google Drive, Google Fotos, etc.)
+  // Também pode ser gerenciado direto na Área da Diretoria > Produtos.
+  // Exemplo:
+  // { id: "calourada-2027", titulo: "Calourada 2027/1", data: "Março 2027",
+  //   descricao: "Fotos oficiais da festa.", url: "https://drive.google.com/...", capa: "" }
+  // ------------------------------------------------------------------
+  fotosEventos: [],
+
 };

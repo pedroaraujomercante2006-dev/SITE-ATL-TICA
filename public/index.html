@@ -1021,6 +1021,40 @@ header{top:env(safe-area-inset-top)}
   .vtag{white-space:normal;max-width:100%;font-size:10px;letter-spacing:.02em;padding:2px 6px}
 }
 @media(max-width:360px){#g-produto .vtag{font-size:9.5px;letter-spacing:0;padding:2px 5px}}
+
+/* fotos dos eventos (abaixo de Produtos oficiais) */
+.fotos-sec{background:radial-gradient(ellipse 70% 55% at 85% 10%,rgba(242,194,48,.07),transparent 65%),linear-gradient(180deg,rgba(15,17,58,.45),transparent)}
+.fotos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px}
+.foto-card{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .28s var(--ease),border-color .22s ease,box-shadow .28s var(--ease)}
+@media(hover:hover){.foto-card:hover{transform:translateY(-4px);border-color:rgba(242,194,48,.52);box-shadow:0 16px 36px rgba(0,0,0,.35)}}
+.foto-cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--navy-2)}
+.foto-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease)}
+@media(hover:hover){.foto-card:hover .foto-cover img{transform:scale(1.04)}}
+.foto-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,44,.12) 0%,rgba(11,12,44,.18) 45%,rgba(11,12,44,.82) 100%);pointer-events:none}
+.foto-badges{position:absolute;left:10px;right:10px;top:10px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.foto-date{padding:4px 9px;border-radius:6px;background:rgba(11,12,44,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(242,194,48,.38);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2)}
+.foto-host{padding:4px 8px;border-radius:6px;background:rgba(11,12,44,.76);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(214,218,255,.22);font-size:11px;font-weight:700;color:var(--ink)}
+.foto-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1}
+.foto-body h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:23px;line-height:1.08;letter-spacing:.01em;margin:0;color:var(--ink)}
+.foto-body p{margin:0;font-size:14px;line-height:1.45;color:var(--mute);flex:1}
+.foto-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;font-weight:800;color:var(--gold)}
+.foto-cta svg{flex:none;transition:transform .22s var(--ease)}
+@media(hover:hover){.foto-card:hover .foto-cta svg{transform:translate(3px,-3px)}}
+.fotos-empty{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:var(--card);padding:26px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.fotos-empty-in{display:flex;align-items:flex-start;gap:14px;max-width:600px}
+.fotos-empty-ico{width:44px;height:44px;border-radius:10px;flex:none;display:grid;place-items:center;background:rgba(242,194,48,.14);border:1px solid rgba(242,194,48,.32);color:var(--gold)}
+.fotos-empty h3{font-family:Archivo,sans-serif;font-weight:800;text-transform:none;font-size:17px;margin:0 0 4px;color:var(--ink)}
+.fotos-empty p{margin:0;font-size:14px;color:var(--mute);line-height:1.45}
+.fotos-adm-list{display:grid;gap:10px;margin-top:14px}
+.fotos-adm-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r);background:var(--field);border:1px solid var(--line);flex-wrap:wrap}
+.fotos-adm-thumb{width:64px;height:44px;border-radius:6px;overflow:hidden;background:var(--navy-2);flex:none}
+.fotos-adm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos-adm-info{flex:1 1 200px;min-width:0}
+.fotos-adm-info b{display:block;font-size:14.5px;color:var(--ink);line-height:1.25}
+.fotos-adm-info small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fotos-adm-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ft-capa-prev{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ft-capa-prev img{width:76px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1044,6 +1078,7 @@ header{top:env(safe-area-inset-top)}
           <a href="#socios" data-r="loja" data-s="s-socio">Sócios</a>
           <a href="#ingressos" data-r="loja" data-s="s-ingresso">Ingressos</a>
           <a href="#produtos" data-r="loja" data-s="s-produto">Produtos</a>
+          <a href="#fotos" data-r="loja" data-s="s-fotos">Fotos</a>
         </div>
       </div>
       <a href="#minha-conta" data-r="minha-conta">Minha conta</a>
@@ -1180,6 +1215,10 @@ header{top:env(safe-area-inset-top)}
       <div class="sk-card" aria-hidden="true"><div class="sk-b sk-pic"></div><div class="sk-b sk-h"></div><div class="sk-b sk-sm"></div><div class="sk-b sk-btn"></div></div>
       <div class="sk-card" aria-hidden="true"><div class="sk-b sk-pic"></div><div class="sk-b sk-h"></div><div class="sk-b sk-sm"></div><div class="sk-b sk-btn"></div></div>
     </div>
+  </div></section>
+  <section class="sec fotos-sec" id="s-fotos"><div class="wrap">
+    <div class="sec-h rv"><h2>Fotos dos eventos</h2><p>Reviva as festas, jogos e rolês da A.A.A.M.U. Acesse os álbuns oficiais abaixo.</p></div>
+    <div id="g-fotos" class="rv"></div>
   </div></section>
   <section class="sec faq"><div class="wrap">
     <div class="sec-h rv"><h2>Como funciona</h2></div>
@@ -1490,7 +1529,7 @@ function seed(){
     {id:rid(6),tipo:'saida',cat:'Marketing',forma:'Pix',valor:220,data:m+'08',desc:'Impulsionamento Instagram (exemplo)'},
     {id:rid(6),tipo:'saida',cat:'Outros',forma:'Dinheiro',valor:90,data:m+'09',desc:'Material da portaria (exemplo)'}
   ];
-  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''}};
+  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''},fotos:Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[]};
 }
 const TEST_TICKETS=[
   {code:'ING-MJUQU9V3DC4CC9U6',orderId:'P-TESTE',nome:'Ana Beatriz Lima',evento:'Calourada 2027/1 · 1º lote',usado:false,teste:true},
@@ -1516,7 +1555,7 @@ if(sb||!S||!S.items)S=seed();
 if(sb)S.fin=[];
 // se o arquivo dados.js mudou, os itens da loja passam a seguir o arquivo
 if(S.dadosAssin!==ASSIN){S.items=seed().items;S.dadosAssin=ASSIN}
-S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;S.plantao??={data:'',horario:'',local:''};
+S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;S.plantao??={data:'',horario:'',local:''};if(!Array.isArray(S.fotos))S.fotos=Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[];
 let cart={};
 const save=()=>{if(sb)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não deu para salvar neste navegador (memória cheia?).')}};
 if(!sb&&(!S.tickets.some(t=>t.teste)||!S.pickups.some(p=>p.teste)))addTestTickets();
@@ -1691,13 +1730,63 @@ async function dbPlantao(){
     }
   }catch(e){}
 }
+const FOTO_CAPAS_PADRAO=['assets/aistudio/DSC_1653_05b22cad.jpg','assets/aistudio/DSC_2100_a12c4345.jpg','assets/aistudio/foto00008-M_1852ce01.jpg'];
+function safeFotoUrl(u){
+  let s=String(u||'').trim();
+  if(!s)return '';
+  if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s))s='https://'+s;
+  try{const p=new URL(s);if(p.protocol==='http:'||p.protocol==='https:')return p.href}catch(e){}
+  return '';
+}
+function safeFotoCapa(c){
+  const s=String(c||'').trim();
+  if(!s)return '';
+  if(/^assets\/[A-Za-z0-9_./-]+$/.test(s))return s;
+  if(/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)&&s.length<=220000)return s;
+  try{const p=new URL(s);if(p.protocol==='http:'||p.protocol==='https:')return p.href}catch(e){}
+  return '';
+}
+function normFotoAlbum(x,idx=0){
+  const url=safeFotoUrl(x?.url);
+  const titulo=String(x?.titulo||'').trim().replace(/\s+/g,' ').slice(0,100);
+  if(!titulo||!url)return null;
+  return {
+    id:String(x?.id||'ft-'+(idx+1)).replace(/[^A-Za-z0-9_-]/g,'').slice(0,32)||('ft-'+(idx+1)),
+    titulo,
+    url,
+    data:String(x?.data||'').trim().replace(/\s+/g,' ').slice(0,40),
+    descricao:String(x?.descricao||'').trim().replace(/\s+/g,' ').slice(0,220),
+    capa:safeFotoCapa(x?.capa||'')
+  };
+}
+function fotoHostLabel(url){
+  try{
+    const h=new URL(url).hostname.replace(/^www\./,'').toLowerCase();
+    if(h==='drive.google.com')return 'Google Drive';
+    if(h==='photos.google.com'||h==='photos.app.goo.gl')return 'Google Fotos';
+    if(h.includes('dropbox.com'))return 'Dropbox';
+    if(h.includes('onedrive.live.com')||h==='1drv.ms')return 'OneDrive';
+    if(h.includes('instagram.com'))return 'Instagram';
+    return h;
+  }catch(e){return 'Álbum externo'}
+}
+async function dbFotos(){
+  try{
+    const {data,error}=await sb.from('configuracoes').select('valor').eq('chave','fotos_eventos').maybeSingle();
+    if(!error&&Array.isArray(data?.valor)){
+      S.fotos=data.valor.map((x,k)=>normFotoAlbum(x,k)).filter(Boolean);
+    }else if(!error&&!data){
+      S.fotos=(Array.isArray(D.fotosEventos)?D.fotosEventos:[]).map((x,k)=>normFotoAlbum(x,k)).filter(Boolean);
+    }
+  }catch(e){}
+}
 function redesenhar(){
   renderNav();renderAcctBtn();
   if(curPage==='loja')renderShop();else if(curPage==='minha-conta')renderConta();else if(curPage==='portaria')renderGate();else if(curPage==='diretoria')renderAdm();
   if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
 }
 async function carregar(){
-  try{await Promise.all([dbSessao(),dbPlantao()]);await dbItens();await dbConta()}
+  try{await Promise.all([dbSessao(),dbPlantao(),dbFotos()]);await dbItens();await dbConta()}
   catch(e){console.error(e);toast('Não consegui falar com o servidor. Confira a internet e recarregue a página.')}
   redesenhar();
 }
@@ -1889,6 +1978,15 @@ async function salvarPlantaoDb(cfg){
     return {ok:false,msg:dbErr(error)};
   }
   S.plantao={data:String(data?.data||'').slice(0,10),horario:String(data?.horario||'').slice(0,60),local:String(data?.local||'').slice(0,120)};
+  return {ok:true};
+}
+async function salvarFotosDb(list){
+  const {data,error}=await sb.rpc('salvar_fotos_eventos',{p_albuns:list});
+  if(error){
+    if(isMissingRpc(error))return {ok:false,msg:'Execute a migração SQL de Fotos dos Eventos no Supabase para salvar no servidor.'};
+    return {ok:false,msg:dbErr(error)};
+  }
+  S.fotos=Array.isArray(data)?data.map((x,k)=>normFotoAlbum(x,k)).filter(Boolean):list;
   return {ok:true};
 }
 async function saveItemDb(){
@@ -2537,9 +2635,45 @@ function renderShop(){
         ${btn}
         </div></article>`}).join(''):(s==='ingresso'?'<div class="panel empty"><b>Nenhum ingresso à venda agora.</b><p class="note">Os próximos lotes são anunciados no Instagram @atleticamedunivaco.</p></div>':s==='produto'?'<div class="panel empty"><b>Nenhum produto nesta aba agora.</b></div>':'');
   }
+  renderFotos();
   const qtd=Object.values(cart).reduce((a,b)=>a+b,0);
   {const c=$('#cartCount'),old=+c.textContent||0;c.textContent=qtd;if(qtd>old){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}$('#cartCount').hidden=!qtd;$('#openCart').setAttribute('aria-label',qtd?`Abrir carrinho, ${qtd} ${qtd===1?'item':'itens'}`:'Abrir carrinho');
   saveCart();
+}
+function renderFotos(){
+  const el=$('#g-fotos');if(!el)return;
+  const list=(S.fotos||[]).map((x,k)=>normFotoAlbum(x,k)).filter(Boolean);
+  const canManage=can('produtos')||can('pedidos')||can('usuarios');
+  if(!list.length){
+    el.innerHTML=`<div class="fotos-empty">
+      <div class="fotos-empty-in">
+        <span class="fotos-empty-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+        <div>
+          <h3>Álbuns oficiais dos eventos em breve</h3>
+          <p>Assim que as fotos das festas e jogos forem liberadas pela diretoria, os links oficiais (Google Drive / Google Fotos) aparecem aqui.</p>
+        </div>
+      </div>
+      ${canManage?`<button type="button" class="b-gold" id="goAdmFotos">Adicionar link de fotos</button>`:''}
+    </div>`;
+    return;
+  }
+  el.innerHTML=`<div class="fotos-grid">${list.map((a,k)=>{
+    const capa=a.capa||FOTO_CAPAS_PADRAO[k%FOTO_CAPAS_PADRAO.length];
+    return `<a class="foto-card" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir fotos de ${esc(a.titulo)} (nova aba)">
+      <div class="foto-cover">
+        <img src="${esc(capa)}" alt="${esc(a.titulo)}" loading="lazy">
+        <div class="foto-badges">
+          ${a.data?`<span class="foto-date">${esc(a.data)}</span>`:'<span></span>'}
+          <span class="foto-host">${esc(fotoHostLabel(a.url))}</span>
+        </div>
+      </div>
+      <div class="foto-body">
+        <h3>${esc(a.titulo)}</h3>
+        ${a.descricao?`<p>${esc(a.descricao)}</p>`:'<p>Clique para abrir a galeria completa de fotos deste evento.</p>'}
+        <span class="foto-cta"><span>Acessar fotos do evento</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </div>
+    </a>`;
+  }).join('')}</div>`;
 }
 const cartSubtotal=()=>Object.keys(cart).reduce((a,k)=>{const it=item(k);return a+(it?cart[k]*unitPrice(it):0)},0);
 function add(id,d){
@@ -2912,8 +3046,13 @@ function tEstoque(){
    <h3 style="font-size:24px;margin:8px 0">Alertas</h3><ul class="alerts">${al.length?al.map(i=>`<li><span class="st ${status(i)[1]}">${status(i)[0]}</span> ${esc(i.nome)}: ${i.estoque<=0?'zerado, aparece como Esgotado na loja':`${i.estoque} ${unit(i,i.estoque)} restantes`}</li>`).join(''):'<li>Nenhum item acabando.</li>'}</ul>
    <div class="panel scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">Estoque</th><th class="n">Reservado</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Margem</th><th class="n">Lucro potencial</th><th>Status</th></tr></thead><tbody>${st.map(i=>{const m=i.preco?Math.round((i.preco-i.custo)/i.preco*100):0;return `<tr><td>${esc(i.nome)}</td><td class="n">${i.estoque}</td><td class="n">${reserved(i.id)}</td><td class="n">${brl(i.preco)}</td><td class="n">${brl(i.custo)}</td><td class="n">${m}%</td><td class="n">${brl(i.estoque*(i.preco-i.custo))}</td><td><span class="st ${status(i)[1]}">${status(i)[0]}</span></td></tr>`}).join('')}</tbody></table></div>`;
 }
+let fotoEditId='',fotoDraftCapa='';
 function tProdutos(){
   const cfg=getPlantaoCfg(),pl=nextPlantao();
+  const fotos=(S.fotos||[]).map((x,k)=>normFotoAlbum(x,k)).filter(Boolean);
+  const ed=fotoEditId?fotos.find(x=>x.id===fotoEditId):null;
+  if(fotoEditId&&!ed){fotoEditId='';fotoDraftCapa=''}
+  const capaVal=fotoDraftCapa==='__CLEAR__'?'':(fotoDraftCapa||(ed?.capa||''));
   $('#tabBody').innerHTML=`<form class="panel pl-cfg" id="fPlantao" novalidate>
      <div class="pl-cfg-hd"><h3>Próximo Plantão de Entrega</h3><span class="st ${pl.configured?'st-ok':'st-wait'}">${pl.configured?'Data definida':'Data a confirmar'}</span></div>
      <p class="note" style="margin:0 0 12px">Configure a data, o horário e o local do próximo plantão. O aviso aparece automaticamente no carrinho, na confirmação do pedido e em Minha conta para quem comprar produtos em <b>Estoque (Pronta Entrega)</b>.</p>
@@ -2929,8 +3068,80 @@ function tProdutos(){
      </div>
      <div class="pl-preview"><small>Como aparece para o cliente:</small>${esc(pl.resumo)}</div>
    </form>
+   <form class="panel pl-cfg" id="fFoto" novalidate style="margin-top:14px">
+     <div class="pl-cfg-hd"><h3>Fotos dos Eventos (Links para visitantes)</h3><span class="st ${fotos.length?'st-ok':'st-wait'}">${fotos.length} ${fotos.length===1?'álbum':'álbuns'}</span></div>
+     <p class="note" style="margin:0 0 12px">Adicione links de Google Drive, Google Fotos ou Dropbox. Os álbuns aparecem automaticamente na página inicial, logo abaixo de <b>Produtos oficiais</b>.</p>
+     <div class="row">
+       <div><label for="ftTitulo" style="margin-top:0">Nome do evento</label><input id="ftTitulo" maxlength="100" placeholder="Ex.: Calourada 2027/1" value="${esc(ed?.titulo||'')}" required></div>
+       <div><label for="ftData" style="margin-top:0">Data / Edição (opcional)</label><input id="ftData" maxlength="40" placeholder="Ex.: Março 2027" value="${esc(ed?.data||'')}"></div>
+     </div>
+     <div class="row">
+       <div style="flex:2 1 280px"><label for="ftUrl">Link do álbum (Drive, Google Fotos, etc.)</label><input id="ftUrl" type="url" maxlength="600" placeholder="https://drive.google.com/..." value="${esc(ed?.url||'')}" required></div>
+       <div style="flex:1 1 220px"><label for="ftDesc">Descrição curta (opcional)</label><input id="ftDesc" maxlength="220" placeholder="Ex.: Fotos oficiais da festa e da torcida" value="${esc(ed?.descricao||'')}"></div>
+     </div>
+     <div class="row" style="align-items:flex-end">
+       <div><label for="ftCapaFile">Foto de capa (opcional)</label><input id="ftCapaFile" type="file" accept="image/*"></div>
+       ${capaVal?`<div class="ft-capa-prev"><img src="${esc(capaVal)}" alt=""><button type="button" class="mini b-ghost" id="ftCapaClear">Usar capa padrão</button></div>`:''}
+     </div>
+     <p class="err" id="ftErr"></p>
+     <div class="row" style="margin-top:10px;align-items:center">
+       <button type="submit" class="b-gold">${ed?'Salvar alterações':'Adicionar álbum'}</button>
+       ${ed?'<button type="button" class="b-ghost" id="fotoCancel">Cancelar edição</button>':''}
+     </div>
+     ${fotos.length?`<div class="fotos-adm-list">${fotos.map((a,k)=>{
+       const th=a.capa||FOTO_CAPAS_PADRAO[k%FOTO_CAPAS_PADRAO.length];
+       return `<div class="fotos-adm-row">
+         <div class="fotos-adm-thumb"><img src="${esc(th)}" alt=""></div>
+         <div class="fotos-adm-info"><b>${esc(a.titulo)}${a.data?` <span class="note">· ${esc(a.data)}</span>`:''}</b><small>${esc(fotoHostLabel(a.url))} · ${esc(a.url)}</small></div>
+         <div class="fotos-adm-acts">
+           <a class="mini b-ghost" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Abrir ↗</a>
+           <button type="button" class="mini b-royal" data-foto-edit="${esc(a.id)}">Editar</button>
+           <button type="button" class="mini b-ghost" style="color:var(--bad)" data-foto-del="${esc(a.id)}">Remover</button>
+         </div>
+       </div>`;
+     }).join('')}</div>`:'<p class="note" style="margin:12px 0 0">Nenhum álbum publicado ainda. Preencha os campos acima para adicionar o primeiro link.</p>'}
+   </form>
    <div class="row" style="margin:16px 0"><button class="b-lime" data-edit="">+ Novo item</button></div>
    <div class="panel scroll"><table class="stack"><thead><tr><th>Foto</th><th>Item</th><th>Tipo / Seção</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Estoque</th><th></th></tr></thead><tbody>${S.items.map(i=>{const cat=prodCatOf(i),enc=isEncomenda(i);const secInfo=i.sec==='produto'?`${vendaTagHtml(enc)}${enc&&i.colecao?`<br><span class="note">${esc(colTitleOf(i.colecao))}</span>`:`<br><span class="note">${PCAT[cat]||cat}${cat==='vestimentas'&&i.genero?' · '+(GEN[i.genero]||i.genero):''}</span>`}`:SEC[i.sec];return `<tr><td><div class="thumb">${pic(i)}</div></td><td>${esc(i.nome)}</td><td>${secInfo}</td><td class="n">${hasPrice(i)?brl(i.preco):'<span class="st st-wait">A definir</span>'}</td><td class="n">${brl(i.custo)}</td><td class="n">${enc?'<span class="vtag enc">Ilimitado</span>':(i.estoque??'sem limite')}</td><td><button class="mini b-royal" data-edit="${esc(i.id)}">Editar</button></td></tr>`}).join('')}</tbody></table></div>`;
+}
+async function salvarFotoForm(){
+  const titulo=String($('#ftTitulo')?.value||'').trim().replace(/\s+/g,' ').slice(0,100);
+  const url=safeFotoUrl($('#ftUrl')?.value||'');
+  const data=String($('#ftData')?.value||'').trim().replace(/\s+/g,' ').slice(0,40);
+  const descricao=String($('#ftDesc')?.value||'').trim().replace(/\s+/g,' ').slice(0,220);
+  if(!titulo){if($('#ftErr'))$('#ftErr').textContent='Informe o nome do evento.';return}
+  if(!url){if($('#ftErr'))$('#ftErr').textContent='Informe um link válido (ex.: https://drive.google.com/...).';return}
+  if($('#ftErr'))$('#ftErr').textContent='';
+  const cur=(S.fotos||[]).map((x,k)=>normFotoAlbum(x,k)).filter(Boolean);
+  const prev=fotoEditId?cur.find(x=>x.id===fotoEditId):null;
+  const capa=fotoDraftCapa==='__CLEAR__'?'':(fotoDraftCapa||(prev?.capa||''));
+  const entry={id:prev?prev.id:'ft-'+rid(6).toLowerCase(),titulo,url,data,descricao,capa};
+  const next=prev?cur.map(x=>x.id===prev.id?entry:x):[entry,...cur];
+  if(sb){
+    const btn=$('#fFoto button[type="submit"]');if(btn)btn.disabled=true;
+    const res=await salvarFotosDb(next);
+    if(btn&&document.body.contains(btn))btn.disabled=false;
+    if(!res.ok){if($('#ftErr'))$('#ftErr').textContent=res.msg;return}
+  }else{
+    S.fotos=next;save();
+  }
+  const wasEdit=!!prev;
+  fotoEditId='';fotoDraftCapa='';
+  renderAdm();renderFotos();
+  toast(wasEdit?'Álbum atualizado na página inicial.':'Álbum publicado abaixo de Produtos!','ok');
+}
+async function removerFotoAlbum(id){
+  const cur=(S.fotos||[]).map((x,k)=>normFotoAlbum(x,k)).filter(Boolean);
+  const next=cur.filter(x=>x.id!==id);
+  if(sb){
+    const res=await salvarFotosDb(next);
+    if(!res.ok)return toast(res.msg,'warn');
+  }else{
+    S.fotos=next;save();
+  }
+  if(fotoEditId===id){fotoEditId='';fotoDraftCapa=''}
+  renderAdm();renderFotos();
+  toast('Álbum removido.');
 }
 async function salvarPlantaoForm(clear=false){
   const cfg=clear?{data:'',horario:'',local:''}:{
@@ -3640,9 +3851,9 @@ function printRelatorio(){
 
 /* rotas */
 const ROUTES=['loja','minha-conta','portaria','diretoria'];
-const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto'};
+const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto',fotos:'s-fotos'};
 const SECK=Object.fromEntries(Object.entries(SECS).map(([k,v])=>[v,k]));
-const SHOP_SECS=['s-socio','s-ingresso','s-produto'];
+const SHOP_SECS=['s-socio','s-ingresso','s-produto','s-fotos'];
 const BEH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 let lenis=null;
 const hdr=document.querySelector('header');
@@ -3734,6 +3945,11 @@ document.addEventListener('click',e=>{
   if(b.id==='entDemoToggle'){haptic(10);setEntDemo(!entDemoOn);tPedidos();toast(entDemoOn?'Pedidos simulados ativados na fila de entregas.':'Simulação desativada. Exibindo apenas entregas reais.',entDemoOn?'ok':undefined);return}
   if(b.id==='entDemoReset'){haptic(10);resetEntDemo();entTab='pendentes';entTipo='todos';tPedidos();toast('Fila de entregas simuladas restaurada.','ok');return}
   if(b.id==='plClear'){haptic(10);salvarPlantaoForm(true);return}
+  if(b.id==='goAdmFotos'){haptic(10);tab='produtos';location.hash='diretoria';setTimeout(()=>$('#fFoto')?.scrollIntoView({behavior:BEH(),block:'center'}),160);return}
+  if(b.id==='fotoCancel'){haptic(10);fotoEditId='';fotoDraftCapa='';tProdutos();return}
+  if(b.id==='ftCapaClear'){haptic(10);fotoDraftCapa='__CLEAR__';const inp=$('#ftCapaFile');if(inp)inp.value='';b.closest('.ft-capa-prev')?.remove();return}
+  if(d.fotoEdit){haptic(10);fotoEditId=d.fotoEdit;fotoDraftCapa='';tProdutos();$('#fFoto')?.scrollIntoView({behavior:BEH(),block:'nearest'});return}
+  if(d.fotoDel){haptic(10);removerFotoAlbum(d.fotoDel);return}
   if(d.baixa){confirmarEntregaUI(d.baixa,'',b);return}
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
   else if(d.go){haptic(10);goSec(d.go)}
@@ -3797,6 +4013,7 @@ document.addEventListener('submit',e=>{
   else if(id==='fLogin'){e.preventDefault();const u=USERS.find(x=>x.email===$('#lEmail').value.trim().toLowerCase());if(!u||!$('#lPass').value){$('#lErr').textContent='E-mail ou senha incorretos.';return}S.user=u;save();renderNav();renderAdm()}
   else if(id==='fItem')saveItem(e);
   else if(id==='fPlantao'){e.preventDefault();haptic(10);salvarPlantaoForm(false)}
+  else if(id==='fFoto'){e.preventDefault();haptic(10);salvarFotoForm()}
   else if(id==='fVenda')doVenda(e);
   else if(id==='fFin')saveFin(e);
   else if(id==='fRep'){e.preventDefault();haptic(10);aplicarFiltrosRelatorio()}
@@ -3805,7 +4022,7 @@ document.addEventListener('input',e=>{
   if(['pWa','dWa'].includes(e.target.id))e.target.value=maskWa(e.target.value);
   if(e.target.id==='entBusca'){entBusca=e.target.value;const el=$('#entList');if(el)el.innerHTML=renderEntregasList(buildEntregasQueue())}
 });
-document.addEventListener('change',e=>{if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
+document.addEventListener('change',e=>{if(e.target.id==='ftCapaFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fotoDraftCapa=c.toDataURL('image/jpeg',.78);const prev=document.querySelector('#fFoto .ft-capa-prev img');if(prev)prev.src=fotoDraftCapa;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ft-capa-prev';d.innerHTML=`<img src="${esc(fotoDraftCapa)}" alt=""><button type="button" class="mini b-ghost" id="ftCapaClear">Usar capa padrão</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
 $('#scrim').onclick=()=>{closeDrawer();closeModal()};
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 $('#qrFocus').onclick=e=>{if(e.target.id==='qrFocus')closeQrFocus()};
