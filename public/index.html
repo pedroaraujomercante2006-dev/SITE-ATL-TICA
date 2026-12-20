@@ -55,6 +55,8 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .skip{position:fixed;left:12px;top:-60px;z-index:80;background:var(--gold);color:var(--navy);padding:12px 16px;border-radius:var(--r);font-weight:700;text-decoration:none}.skip:focus{top:12px}
 main:focus{outline:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.steps:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:var(--r)}
 .proto{background:var(--navy-2);color:var(--mute);font-size:12.5px;text-align:center;padding:7px 16px;border-bottom:1px solid var(--line)}
 .proto b{color:var(--gold);font-weight:700}
 
@@ -1055,6 +1057,38 @@ header{top:env(safe-area-inset-top)}
 .fotos-adm-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ft-capa-prev{display:flex;align-items:center;gap:10px;margin-top:8px}
 .ft-capa-prev img{width:76px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+
+/* ===== TESTE (dez/2026): efeito vidro estilo Apple, só em barras e botões =====
+   versão para site do expo-glass-effect (que é só para app): fundo translúcido,
+   desfoque forte com saturação, brilho na borda de cima e sombra suave */
+:root{--glass-bg:rgba(20,22,74,.42);--glass-blur:blur(22px) saturate(1.9) brightness(1.06);--glass-edge:rgba(255,255,255,.22);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.05)}
+header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 70%),rgba(11,12,44,.5);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-bottom:1px solid var(--glass-edge);box-shadow:inset 0 -1px 0 rgba(255,255,255,.05),0 10px 30px rgba(2,3,16,.28)}
+/* botões */
+.b-ghost,button:not([class]),.close{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--glass-edge);box-shadow:var(--glass-hi),0 6px 18px rgba(2,3,16,.22)}
+.hero .ctas .b-ghost{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),rgba(11,12,44,.34);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border-color:rgba(255,255,255,.3)}
+.b-gold,.b-lime{background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.06) 48%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#f8cf45,#ecb81f);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(150,105,0,.28),0 8px 22px rgba(242,194,48,.22),0 2px 6px rgba(2,3,16,.3);border:1px solid rgba(255,236,170,.55)}
+.b-royal{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(228,231,250,.9));box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(20,22,74,.12),0 8px 22px rgba(2,3,16,.25);border:1px solid rgba(255,255,255,.7)}
+@media(hover:hover) and (pointer:fine){
+  .b-gold:hover,.b-lime:hover{background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.1) 48%,rgba(255,255,255,0) 52%),linear-gradient(180deg,#ffd95a,#f4c22c)}
+  .b-ghost:hover,button:not([class]):hover{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),var(--glass-bg);border-color:rgba(255,255,255,.34)}
+}
+.close{border-radius:99px}
+/* celular: barra de baixo de vidro, presa embaixo (sem vão), cantos de cima arredondados */
+@media(max-width:760px){
+  .mbar{left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;border:1px solid var(--glass-edge);border-bottom:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 60%),rgba(11,12,44,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 -10px 30px rgba(2,3,16,.45)}
+  .mbar a{border-radius:14px;min-height:48px}
+  .mbar a[aria-current]{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+}
+@media(prefers-reduced-transparency:reduce){
+  header,.mbar,.b-ghost,button:not([class]),.close,.hero .ctas .b-ghost{background:var(--navy-2);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header,.mbar{background:rgba(11,12,44,.96)}
+  .b-ghost,button:not([class]),.close{background:var(--card-2)}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1067,7 +1101,7 @@ header{top:env(safe-area-inset-top)}
 </div>
 <script>(function(){var el=document.getElementById('splash');if(!el)return;var red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;var seen=false;try{seen=sessionStorage.getItem('aamu_splash_v1')==='1'}catch(e){}if(seen||red){el.classList.add('gone');return}try{sessionStorage.setItem('aamu_splash_v1','1')}catch(e){}setTimeout(function(){el.classList.add('out');setTimeout(function(){el.classList.add('gone')},320)},680)})();</script>
 <a class="skip" href="#p-loja" data-skip>Pular para o conteúdo</a>
-<div class="proto"><b>Versão de teste.</b> Preços e eventos são de exemplo; <span id="protoTxt">Pix, WhatsApp e login são simulados.</span></div>
+<div class="proto" role="region" aria-label="Aviso da versão de teste"><b>Versão de teste.</b> Preços e eventos são de exemplo; <span id="protoTxt">Pix, WhatsApp e login são simulados.</span></div>
 <header>
   <div class="wrap">
     <a class="brand" href="#loja"><img src="logo.webp" alt="Logo da Atlética Medicina Univaço"><span>Atlética Medicina<small>Univaço · Crocs Store</small></span></a>
@@ -1222,7 +1256,7 @@ header{top:env(safe-area-inset-top)}
   </div></section>
   <section class="sec faq"><div class="wrap">
     <div class="sec-h rv"><h2>Como funciona</h2></div>
-    <ol class="steps rvg">
+    <ol class="steps rvg" tabindex="0" aria-label="Como funciona, passo a passo">
       <li>
         <div class="step-head"><span class="step-n">1</span><span class="step-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="step-arr" aria-hidden="true"></span></div>
         <h3>Reserva de 15 min</h3>
@@ -1303,7 +1337,7 @@ header{top:env(safe-area-inset-top)}
       <div id="gateRes"></div>
       <details class="panel"><summary>Digitar o código à mão</summary>
       <form class="row" id="fGate" style="margin-top:10px">
-        <div><label for="gCode">Código do ingresso ou retirada</label><input id="gCode" autocomplete="off" placeholder="ING-... ou RET-..."></div>
+        <div><label for="gCode">Código do ingresso ou retirada</label><input id="gCode" autocomplete="off" placeholder="ING-… ou RET-…"></div>
         <button class="b-royal" type="submit">Validar</button>
       </form></details>
       <div class="panel"><h3 style="font-size:22px;margin-bottom:8px">Retiradas no plantão (QR Code)</h3><p class="note">Escaneie o passe de retirada do aluno no plantão ou toque em "Simular leitura" para dar baixa na entrega na hora.</p><div class="scroll" id="gatePickups"></div></div>
@@ -2056,7 +2090,7 @@ async function saveFinDb(){
 function tEquipeDb(){
   const L=S.equipe||[];
   $('#tabBody').innerHTML=`<div class="panel scroll"><p>Cada pessoa da diretoria entra com o próprio e-mail (Google ou código). Cadastre o e-mail aqui antes, com o nível certo.</p><table class="stack"><thead><tr><th>Pessoa</th><th>E-mail</th><th>Nível</th><th>Pode</th><th></th></tr></thead><tbody>${L.map(u=>`<tr><td>${esc(u.nome)}</td><td>${esc(u.email)}</td><td>${esc(ROLES[u.papel]?.nome||u.papel)}</td><td>${(ROLES[u.papel]?.pode||[]).join(', ')}</td><td>${u.email===S.user.email?'<span class="note">você</span>':`<button class="mini b-ghost" style="color:#d62839" data-del-eq="${esc(u.email)}">Remover</button>`}</td></tr>`).join('')}</tbody></table></div>
-   <form class="panel" id="fEquipe"><h3 style="font-size:22px">Adicionar pessoa</h3><div class="row"><div><label for="eNome">Nome</label><input id="eNome"></div><div><label for="eEmail">E-mail</label><input id="eEmail" type="email"></div><div><label for="ePapel">Nível</label><select id="ePapel">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}">${r.nome}</option>`).join('')}</select></div></div><p class="err" id="eErr"></p><button class="b-lime">Adicionar</button></form>`;
+   <form class="panel" id="fEquipe"><h3 style="font-size:22px">Adicionar pessoa</h3><div class="row"><div><label for="eNome">Nome</label><input id="eNome" name="nome" autocomplete="off"></div><div><label for="eEmail">E-mail</label><input id="eEmail" name="email" type="email" spellcheck="false" autocapitalize="none" autocomplete="off"></div><div><label for="ePapel">Nível</label><select id="ePapel">${Object.entries(ROLES).map(([k,r])=>`<option value="${k}">${r.nome}</option>`).join('')}</select></div></div><p class="err" id="eErr"></p><button class="b-lime">Adicionar</button></form>`;
 }
 async function addEquipeDb(){
   const email=$('#eEmail').value.trim().toLowerCase(),nome=$('#eNome').value.trim();
@@ -2137,17 +2171,17 @@ function authDb(st){
   const tab=auth.tab||'entrar';
   if(st==='start')return `<h2>${tab==='criar'?'Crie sua conta':'Entre na sua conta'}</h2><p class="note">Sua conta guarda seus ingressos, sua carteirinha de sócio e seus pedidos.</p>
     <div class="atabs" role="tablist" aria-label="Entrar ou criar conta"><button type="button" role="tab" aria-selected="${tab==='entrar'}" data-atab="entrar">Entrar</button><button type="button" role="tab" aria-selected="${tab==='criar'}" data-atab="criar">Criar conta</button></div>${G}`+
-    (tab==='entrar'?`<form id="fSenha"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com" value="${esc(auth.email||'')}">
+    (tab==='entrar'?`<form id="fSenha"><label for="aEmail">E-mail</label><input id="aEmail" type="email" spellcheck="false" autocapitalize="none" autocomplete="email" placeholder="voce@email.com" value="${esc(auth.email||'')}">
     <label for="aPass">Senha</label><input id="aPass" type="password" autocomplete="current-password"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Entrar</button></form>
     <div class="alinks"><button type="button" id="aForgot">Esqueci a senha</button><button type="button" id="aCodeLogin">Entrar com código no e-mail</button></div>`
-    :`<form id="fSignup"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com" value="${esc(auth.email||'')}">
+    :`<form id="fSignup"><label for="aEmail">E-mail</label><input id="aEmail" type="email" spellcheck="false" autocapitalize="none" autocomplete="email" placeholder="voce@email.com" value="${esc(auth.email||'')}">
     <label for="aPass">Crie uma senha</label><input id="aPass" type="password" autocomplete="new-password" aria-describedby="aPassH"><p class="note" id="aPassH" style="margin:4px 0 0">Pelo menos 8 caracteres, com letras e números.</p>
     <label for="aPass2">Repita a senha</label><input id="aPass2" type="password" autocomplete="new-password"><p class="err" id="aErr"></p><button class="b-lime" style="width:100%">Criar conta</button></form>
     <p class="note">Vamos mandar um código para o seu e-mail para confirmar que ele é seu.</p>`);
   if(st==='codeLogin')return `<h2>Entrar com código</h2><p class="note">Sem senha: você recebe um código no e-mail.</p>
-    <form id="fEmail"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com" value="${esc(auth.email||'')}"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Receber código por e-mail</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBackStart">Voltar</button>`;
+    <form id="fEmail"><label for="aEmail">E-mail</label><input id="aEmail" type="email" spellcheck="false" autocapitalize="none" autocomplete="email" placeholder="voce@email.com" value="${esc(auth.email||'')}"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Receber código por e-mail</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBackStart">Voltar</button>`;
   if(st==='forgot')return `<h2>Esqueci a senha</h2><p class="note">Vamos mandar um código para você criar uma senha nova. Serve também para quem sempre entrou com código ou Google e quer ter uma senha.</p>
-    <form id="fForgot"><label for="aEmail">E-mail da sua conta</label><input id="aEmail" type="email" autocomplete="email" value="${esc(auth.email||'')}"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Enviar código</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBackStart">Voltar</button>`;
+    <form id="fForgot"><label for="aEmail">E-mail da sua conta</label><input id="aEmail" type="email" spellcheck="false" autocapitalize="none" autocomplete="email" value="${esc(auth.email||'')}"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Enviar código</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBackStart">Voltar</button>`;
   if(st==='resetCode')return `<h2>Crie a senha nova</h2><p>Enviamos um código para <b>${esc(auth.email)}</b>. Pode levar um minuto; olhe também o spam.</p>
     <form id="fReset"><label for="aCode">Código do e-mail</label><input id="aCode" class="codebox" inputmode="numeric" maxlength="8" autocomplete="one-time-code">
     <label for="aPass">Senha nova</label><input id="aPass" type="password" autocomplete="new-password"><label for="aPass2">Repita a senha nova</label><input id="aPass2" type="password" autocomplete="new-password"><p class="err" id="aErr"></p><button class="b-lime" style="width:100%">Salvar senha e entrar</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBackStart">Voltar</button>`;
@@ -2158,10 +2192,10 @@ function renderAuth(){
   if(!sb&&st==='start')h=`<h2>Entre para comprar</h2><p class="note">Sua conta guarda seus ingressos, sua carteirinha de sócio e seus pedidos.</p>
     <button class="gbtn" id="aGoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2 5.1-4.4 6.7v5.6h7.1C42.6 36.9 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.6c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>Continuar com Google</button>
     <div class="or">ou</div>
-    <form id="fEmail"><label for="aEmail">E-mail</label><input id="aEmail" type="email" autocomplete="email" placeholder="voce@email.com"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Receber código por e-mail</button></form>
+    <form id="fEmail"><label for="aEmail">E-mail</label><input id="aEmail" type="email" spellcheck="false" autocapitalize="none" autocomplete="email" placeholder="voce@email.com"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Receber código por e-mail</button></form>
     <p class="note">Sem senha para decorar: você recebe um código de 6 números no e-mail.</p><div class="sim"${sb?' hidden':''}><b>Só no protótipo:</b> para ver Portaria e Diretoria, entre com um e-mail da equipe, como presidencia@atletica.exemplo ou portaria@atletica.exemplo.</div>`;
   if(st==='google')h=`<h2>Simulação do Google</h2><p class="note">No site real abre a tela do Google para escolher a conta. Aqui, digite o e-mail que o Google devolveria.</p>
-    <form id="fGoogle"><label for="gEmail">E-mail do Google</label><input id="gEmail" type="email" value="maria.souza@gmail.com"><label for="gNome">Nome no Google</label><input id="gNome" value="Maria Souza"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Continuar</button></form>`;
+    <form id="fGoogle"><label for="gEmail">E-mail do Google</label><input id="gEmail" type="email" spellcheck="false" autocapitalize="none" value="maria.souza@gmail.com"><label for="gNome">Nome no Google</label><input id="gNome" value="Maria Souza"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Continuar</button></form>`;
   if(st==='code')h=`<h2>Digite o código</h2><p>Enviamos um código para <b>${esc(auth.email)}</b>. Pode levar um minuto; olhe também o spam.</p><div class="sim"${sb?' hidden':''}><b>Só no protótipo:</b> o código é <b>${auth.code}</b>. No site real ele chega no seu e-mail.</div>
     <form id="fCode"><label for="aCode">Código do e-mail</label><input id="aCode" class="codebox" inputmode="numeric" maxlength="8" autocomplete="one-time-code"><p class="err" id="aErr"></p><button class="b-royal" style="width:100%">Entrar</button></form><button class="b-ghost" style="width:100%;margin-top:8px" id="aBack">Usar outro e-mail</button>`;
   if(st==='profile')h=`<h2>${auth.existing?'Informe sua turma':'Complete seu cadastro'}</h2><p class="note">${auth.existing?'Selecione sua turma atual para vinculá-la automaticamente aos seus pedidos.':'É rapidinho e só na primeira vez.'}</p>
@@ -2540,7 +2574,7 @@ function renderShop(){
         colsWrap.classList.add('in');
         colsWrap.innerHTML=cols.length
           ?`<div class="col-grid${cols.length>1?' multi':''}">${cols.map(c=>`
-            <article class="col-card" data-col-open="${esc(c.id)}" role="button" tabindex="0" aria-label="Abrir ${esc(c.titulo)}">
+            <article class="col-card" data-col-open="${esc(c.id)}">
               <div class="col-cover">
                 ${c.capa?`<img src="${esc(String(c.capa).replace(/^\/+/,''))}" alt="${esc(c.titulo)}" loading="lazy">`:art('shirt')}
                 <span class="col-cover-kicker">Sob encomenda · Ilimitado</span>
@@ -3022,7 +3056,7 @@ function renderAdm(){
   if(!S.user&&sb){el.innerHTML=me()?`<div class="panel login"><h2 style="font-size:28px">Área da equipe</h2><p>Sua conta (<b>${esc(me().email)}</b>) não está na equipe. Peça à Presidência para cadastrar este e-mail em Diretoria › Equipe.</p></div>`:`<div class="panel login" style="text-align:center"><h2 style="font-size:28px">Área da equipe</h2><p>Entre com o e-mail que a Presidência cadastrou.</p><button class="b-royal" style="width:100%" id="loginBtn">Entrar</button></div>`;return}
   if(!S.user){
     el.innerHTML=`<form class="panel login" id="fLogin"><h2 style="font-size:28px">Entrar</h2>
-      <label for="lEmail">E-mail</label><input id="lEmail" type="email" autocomplete="username">
+      <label for="lEmail">E-mail</label><input id="lEmail" type="email" spellcheck="false" autocapitalize="none" autocomplete="username">
       <label for="lPass">Senha</label><input id="lPass" type="password" autocomplete="current-password">
       <p class="err" id="lErr"></p><button class="b-royal" style="width:100%">Entrar</button>
       <p class="note">Protótipo: use uma conta de teste abaixo (qualquer senha). No site real, cada diretor tem e-mail e senha próprios.</p>
@@ -3076,7 +3110,7 @@ function tProdutos(){
        <div><label for="ftData" style="margin-top:0">Data / Edição (opcional)</label><input id="ftData" maxlength="40" placeholder="Ex.: Março 2027" value="${esc(ed?.data||'')}"></div>
      </div>
      <div class="row">
-       <div style="flex:2 1 280px"><label for="ftUrl">Link do álbum (Drive, Google Fotos, etc.)</label><input id="ftUrl" type="url" maxlength="600" placeholder="https://drive.google.com/..." value="${esc(ed?.url||'')}" required></div>
+       <div style="flex:2 1 280px"><label for="ftUrl">Link do álbum (Drive, Google Fotos, etc.)</label><input id="ftUrl" type="url" maxlength="600" placeholder="https://drive.google.com/…" value="${esc(ed?.url||'')}" required></div>
        <div style="flex:1 1 220px"><label for="ftDesc">Descrição curta (opcional)</label><input id="ftDesc" maxlength="220" placeholder="Ex.: Fotos oficiais da festa e da torcida" value="${esc(ed?.descricao||'')}"></div>
      </div>
      <div class="row" style="align-items:flex-end">
@@ -4101,8 +4135,11 @@ syncResBar();
   document.querySelectorAll('.rv,.rvg').forEach(el=>io.observe(el));
   /* parallax leve no topo + alternância sutil das fotos da torcida */
   const bg=$('#heroBg'),txt=$('#heroTxt'),hero=$('.hero');let raf=0;
-  const par=()=>{raf=0;if(!$('#p-loja').classList.contains('on'))return;const y=scrollY,h=hero.offsetHeight;if(y>h)return;
-    if(bg)bg.style.transform=`translate3d(0,${(y*.24).toFixed(1)}px,0)`;if(txt)txt.style.transform=`translate3d(0,${(y*-.06).toFixed(1)}px,0)`};
+  /* teste dez/2026: profundidade ao rolar (foto desce e aproxima, texto sobe e some) */
+  const par=()=>{raf=0;if(!$('#p-loja').classList.contains('on'))return;const y=Math.max(0,scrollY),h=hero.offsetHeight;if(y>h*1.1)return;
+    const p=Math.min(1,y/h);
+    if(bg)bg.style.transform=`translate3d(0,${(y*.32).toFixed(1)}px,0) scale(${(1+p*.1).toFixed(3)})`;
+    if(txt){txt.style.transform=`translate3d(0,${(y*-.12).toFixed(1)}px,0)`;txt.style.opacity=(1-p*.85).toFixed(3)}};
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(par)},{passive:true});
   const slides=bg?[...bg.querySelectorAll('img')]:[];
   if(slides.length>1){let si=0;setInterval(()=>{if(document.hidden||!$('#p-loja').classList.contains('on'))return;slides[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on')},6500)}
