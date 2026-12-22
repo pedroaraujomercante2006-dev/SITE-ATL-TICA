@@ -1063,6 +1063,40 @@ header{top:env(safe-area-inset-top)}
 .tr-adm-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 @media(max-width:520px){.tr-grid{grid-template-columns:1fr}.tr-slot{flex-direction:column;gap:2px}.tr-slot-time{text-align:left}}
 
+/* contatos das áreas da atlética (cartões quadrados com foto e função) */
+.contatos-sec{background:radial-gradient(ellipse 68% 54% at 50% 0%,rgba(242,194,48,.07),transparent 68%),linear-gradient(180deg,rgba(15,17,58,.48),rgba(11,12,44,.15));border-top:1px solid var(--line)}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.ct-card{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .22s var(--ease),border-color .2s ease,box-shadow .22s var(--ease)}
+@media(hover:hover){.ct-card:hover{transform:translateY(-3px);border-color:rgba(242,194,48,.48);box-shadow:0 14px 32px rgba(0,0,0,.32)}}
+.ct-photo{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;background:radial-gradient(circle at 50% 34%,rgba(242,194,48,.14),rgba(15,17,58,.96) 72%);border-bottom:1px solid var(--line)}
+.ct-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;transition:transform .45s var(--ease)}
+@media(hover:hover){.ct-card:hover .ct-photo img{transform:scale(1.03)}}
+.ct-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(11,12,44,.52) 100%);pointer-events:none}
+.ct-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:var(--gold-2)}
+.ct-ph-ini{width:68px;height:68px;border-radius:14px;display:grid;place-items:center;background:rgba(242,194,48,.12);border:1px solid rgba(242,194,48,.28);font-family:Anton,Impact,sans-serif;font-size:28px;letter-spacing:.04em;color:var(--gold)}
+.ct-ph span{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.ct-body{display:flex;flex-direction:column;gap:8px;padding:16px;flex:1}
+.ct-top{display:flex;flex-direction:column;gap:3px}
+.ct-area{font-size:12px;font-weight:700;color:var(--gold-2);letter-spacing:.02em}
+.ct-card h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.08;letter-spacing:.01em;margin:0;color:var(--ink);text-wrap:balance}
+.ct-card h3.ct-mute{color:var(--mute)}
+.ct-role{margin:0;font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
+.ct-role.ct-mute{color:var(--mute);font-weight:600}
+.ct-phone{font-size:14.5px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.01em;margin:2px 0 0}
+.ct-phone.ct-mute{font-size:13px;font-weight:600;color:var(--mute)}
+.ct-obs{margin:0;font-size:13px;line-height:1.45;color:var(--mute);flex:1}
+.ct-acts{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ct-wa{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;color:var(--gold);text-decoration:none;min-height:36px;transition:color .18s ease}
+.ct-wa svg{flex:none;transition:transform .2s var(--ease)}
+@media(hover:hover){.ct-wa:hover{color:var(--gold-2)}.ct-wa:hover svg{transform:translate(2px,-2px)}}
+.ct-pending{font-size:12.5px;color:var(--mute)}
+.ct-foto-prev{display:flex;align-items:center;gap:12px;margin-top:8px}
+.ct-foto-prev img{width:68px;height:68px;object-fit:cover;object-position:center 20%;border-radius:10px;border:1px solid var(--line)}
+.ct-adm-thumb{width:54px;height:54px;border-radius:10px;overflow:hidden;flex:none;background:var(--navy-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-family:Anton,Impact,sans-serif;font-size:20px}
+.ct-adm-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+@media(max-width:520px){.ct-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ct-body{padding:12px}.ct-card h3{font-size:19px}.ct-role{font-size:13px}.ct-phone{font-size:13px}.ct-acts{flex-direction:column;align-items:stretch}.ct-acts .mini{width:100%}}
+@media(max-width:360px){.ct-grid{grid-template-columns:1fr}}
+
 /* fotos dos eventos (abaixo de Produtos oficiais) */
 .fotos-sec{background:radial-gradient(ellipse 70% 55% at 85% 10%,rgba(242,194,48,.07),transparent 65%),linear-gradient(180deg,rgba(15,17,58,.45),transparent)}
 .fotos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px}
@@ -1153,6 +1187,7 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
           <a href="#produtos" data-r="loja" data-s="s-produto">Produtos</a>
           <a href="#treinos" data-r="loja" data-s="s-treinos">Treinos</a>
           <a href="#fotos" data-r="loja" data-s="s-fotos">Fotos</a>
+          <a href="#contatos" data-r="loja" data-s="s-contatos">Contatos</a>
         </div>
       </div>
       <a href="#minha-conta" data-r="minha-conta">Minha conta</a>
@@ -1351,6 +1386,13 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
         <div class="acpanel" id="faq-5"><div><p>Não precisa imprimir nada. Basta abrir a aba Minha conta no celular, tocar no ingresso para abrir o Modo Foco no QR Code em tela cheia e mostrar na portaria com um documento com foto.</p></div></div>
       </div>
     </div>
+  </div></section>
+  <section class="sec contatos-sec" id="s-contatos"><div class="wrap">
+    <div class="sec-h rv treinos-head">
+      <div><h2>Contatos da Atlética</h2><p>Fale diretamente com a pessoa responsável por cada área da A.A.A.M.U.</p></div>
+      <div id="ctAdmAct"></div>
+    </div>
+    <div id="g-contatos" class="rv"></div>
   </div></section>
   <section class="grito" id="s-grito" aria-label="Grito da atlética"><div class="wrap">
     <img class="grito-logo" src="logo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -1611,7 +1653,7 @@ function seed(){
     {id:rid(6),tipo:'saida',cat:'Marketing',forma:'Pix',valor:220,data:m+'08',desc:'Impulsionamento Instagram (exemplo)'},
     {id:rid(6),tipo:'saida',cat:'Outros',forma:'Dinheiro',valor:90,data:m+'09',desc:'Material da portaria (exemplo)'}
   ];
-  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''},fotos:Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[],treinos:Array.isArray(D.treinos)?D.treinos.map(x=>({...x,horarios:Array.isArray(x.horarios)?x.horarios.map(h=>({...h})):[]})):[]};
+  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''},fotos:Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[],treinos:Array.isArray(D.treinos)?D.treinos.map(x=>({...x,horarios:Array.isArray(x.horarios)?x.horarios.map(h=>({...h})):[]})):[],contatos:Array.isArray(D.contatos)?D.contatos.map(x=>({...x})):[]};
 }
 const TEST_TICKETS=[
   {code:'ING-MJUQU9V3DC4CC9U6',orderId:'P-TESTE',nome:'Ana Beatriz Lima',evento:'Calourada 2027/1 · 1º lote',usado:false,teste:true},
@@ -1637,7 +1679,7 @@ if(sb||!S||!S.items)S=seed();
 if(sb)S.fin=[];
 // se o arquivo dados.js mudou, os itens da loja passam a seguir o arquivo
 if(S.dadosAssin!==ASSIN){S.items=seed().items;S.dadosAssin=ASSIN}
-S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;S.plantao??={data:'',horario:'',local:''};if(!Array.isArray(S.fotos))S.fotos=Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[];if(!Array.isArray(S.treinos))S.treinos=Array.isArray(D.treinos)?D.treinos.map(x=>({...x,horarios:Array.isArray(x.horarios)?x.horarios.map(h=>({...h})):[]})):[];
+S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;S.plantao??={data:'',horario:'',local:''};if(!Array.isArray(S.fotos))S.fotos=Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[];if(!Array.isArray(S.treinos))S.treinos=Array.isArray(D.treinos)?D.treinos.map(x=>({...x,horarios:Array.isArray(x.horarios)?x.horarios.map(h=>({...h})):[]})):[];if(!Array.isArray(S.contatos))S.contatos=Array.isArray(D.contatos)?D.contatos.map(x=>({...x})):[];
 let cart={};
 const save=()=>{if(sb)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não deu para salvar neste navegador (memória cheia?).')}};
 if(!sb&&(!S.tickets.some(t=>t.teste)||!S.pickups.some(p=>p.teste)))addTestTickets();
@@ -1895,13 +1937,47 @@ async function dbTreinos(){
     }
   }catch(e){}
 }
+function normContato(x,idx=0){
+  const area=String(x?.area||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const funcao=String(x?.funcao||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const nome=String(x?.nome||'').trim().replace(/\s+/g,' ').slice(0,80);
+  if(!nome&&!funcao&&!area)return null;
+  const rawId=String(x?.id||'').trim().replace(/[^A-Za-z0-9_-]/g,'').slice(0,36);
+  const tel=String(x?.telefone||'').replace(/\D/g,'').slice(0,11);
+  return {
+    id:rawId||('ct-'+(idx+1)),
+    area,
+    funcao,
+    nome,
+    telefone:(tel.length>=10&&tel.length<=11)?tel:'',
+    obs:String(x?.obs||'').trim().replace(/\s+/g,' ').slice(0,180),
+    foto:safeFotoCapa(x?.foto||'')
+  };
+}
+function ctInitials(c){
+  const src=(c.nome||c.funcao||c.area||'').trim();
+  const parts=src.split(/\s+/).filter(Boolean);
+  if(!parts.length)return '';
+  if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
+async function dbContatos(){
+  try{
+    const {data,error}=await sb.from('configuracoes').select('valor').eq('chave','contatos_atletica').maybeSingle();
+    if(!error&&Array.isArray(data?.valor)){
+      S.contatos=data.valor.map((x,k)=>normContato(x,k)).filter(Boolean);
+    }else if(!error&&!data){
+      S.contatos=(Array.isArray(D.contatos)?D.contatos:[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+    }
+  }catch(e){}
+}
 function redesenhar(){
   renderNav();renderAcctBtn();
   if(curPage==='loja')renderShop();else if(curPage==='minha-conta')renderConta();else if(curPage==='portaria')renderGate();else if(curPage==='diretoria')renderAdm();
   if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
 }
 async function carregar(){
-  try{await Promise.all([dbSessao(),dbPlantao(),dbFotos(),dbTreinos()]);await dbItens();await dbConta()}
+  try{await Promise.all([dbSessao(),dbPlantao(),dbFotos(),dbTreinos(),dbContatos()]);await dbItens();await dbConta()}
   catch(e){console.error(e);toast('Não consegui falar com o servidor. Confira a internet e recarregue a página.')}
   redesenhar();
 }
@@ -2111,6 +2187,15 @@ async function salvarTreinosDb(list){
     return {ok:false,msg:dbErr(error)};
   }
   S.treinos=Array.isArray(data)?data.map((x,k)=>normTreino(x,k)).filter(Boolean):list;
+  return {ok:true};
+}
+async function salvarContatosDb(list){
+  const {data,error}=await sb.rpc('salvar_contatos',{p_contatos:list});
+  if(error){
+    if(isMissingRpc(error))return {ok:false,msg:'Execute o código SQL de Contatos no Supabase para salvar no servidor.'};
+    return {ok:false,msg:dbErr(error)};
+  }
+  S.contatos=Array.isArray(data)?data.map((x,k)=>normContato(x,k)).filter(Boolean):list;
   return {ok:true};
 }
 async function saveItemDb(){
@@ -2761,6 +2846,7 @@ function renderShop(){
   }
   renderTreinos();
   renderFotos();
+  renderContatos();
   const qtd=Object.values(cart).reduce((a,b)=>a+b,0);
   {const c=$('#cartCount'),old=+c.textContent||0;c.textContent=qtd;if(qtd>old){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}$('#cartCount').hidden=!qtd;$('#openCart').setAttribute('aria-label',qtd?`Abrir carrinho, ${qtd} ${qtd===1?'item':'itens'}`:'Abrir carrinho');
   saveCart();
@@ -2842,6 +2928,54 @@ function renderFotos(){
         <span class="foto-cta"><span>Acessar fotos do evento</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </div>
     </a>`;
+  }).join('')}</div>`;
+}
+function renderContatos(){
+  const el=$('#g-contatos'),actEl=$('#ctAdmAct');if(!el)return;
+  const list=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const canManage=can('produtos')||can('pedidos')||can('usuarios');
+  if(actEl)actEl.innerHTML=canManage?`<button type="button" class="mini b-ghost" data-go-adm-contatos>Gerenciar contatos</button>`:'';
+  if(!list.length){
+    el.innerHTML=`<div class="fotos-empty">
+      <div class="fotos-empty-in">
+        <span class="fotos-empty-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div>
+          <h3>Equipe e contatos em breve</h3>
+          <p>Assim que os integrantes e números de cada área forem cadastrados pela diretoria, os cartões com foto e função aparecem aqui.</p>
+        </div>
+      </div>
+      ${canManage?`<button type="button" class="b-gold" data-go-adm-contatos>Cadastrar contatos</button>`:''}
+    </div>`;
+    return;
+  }
+  el.innerHTML=`<div class="ct-grid">${list.map(c=>{
+    const telFmt=c.telefone?maskWa(c.telefone):'';
+    const waHref=c.telefone?`https://wa.me/55${c.telefone}`:'';
+    const ini=ctInitials(c);
+    const labelAlt=c.nome||c.funcao||c.area;
+    const roleTxt=c.funcao||c.area||'Função a definir';
+    const showArea=c.area&&c.area.toLowerCase()!==roleTxt.toLowerCase();
+    return `<article class="ct-card">
+      <div class="ct-photo">
+        ${c.foto
+          ?`<img src="${esc(c.foto)}" alt="${esc(labelAlt)}" loading="lazy" referrerpolicy="no-referrer">`
+          :`<div class="ct-ph" aria-hidden="true"><div class="ct-ph-ini">${ini?esc(ini):'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>'}</div><span>Foto em breve</span></div>`}
+      </div>
+      <div class="ct-body">
+        <div class="ct-top">
+          ${showArea?`<span class="ct-area">${esc(c.area)}</span>`:''}
+          <h3 class="${c.nome?'':'ct-mute'}">${esc(c.nome||'Responsável a definir')}</h3>
+          <p class="ct-role ${(c.funcao||c.area)?'':'ct-mute'}">${esc(roleTxt)}</p>
+        </div>
+        <p class="ct-phone ${telFmt?'':'ct-mute'}">${esc(telFmt||'WhatsApp a definir')}</p>
+        ${c.obs?`<p class="ct-obs">${esc(c.obs)}</p>`:''}
+        <div class="ct-acts">
+          ${waHref
+            ?`<a class="ct-wa" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer" aria-label="Chamar ${esc(labelAlt)} no WhatsApp (nova aba)"><span>WhatsApp</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button type="button" class="mini b-ghost" data-ct-copy="${esc(telFmt)}">Copiar</button>`
+            :`<span class="ct-pending">Contato em breve</span>`}
+        </div>
+      </div>
+    </article>`;
   }).join('')}</div>`;
 }
 const cartSubtotal=()=>Object.keys(cart).reduce((a,k)=>{const it=item(k);return a+(it?cart[k]*unitPrice(it):0)},0);
@@ -3198,11 +3332,11 @@ function renderAdm(){
       <div class="acc">${USERS.map(u=>`<button type="button" data-login="${u.email}">${esc(u.nome)}<small>${esc(u.email)} · pode: ${ROLES[u.role].pode.map(p=>({produtos:'produtos',estoque:'estoque',venda:'venda manual',financeiro:'financeiro',pedidos:'pedidos',portaria:'portaria',usuarios:'usuários'}[p])).join(', ')}</small></button>`).join('')}</div></form>`;
     return;
   }
-  const tabs=[['estoque','Estoque'],['produtos','Produtos'],['treinos','Treinos'],['relatorio','Relatório de produtos'],['venda','Venda manual'],['financeiro','Financeiro'],['pedidos','Pedidos e sócios'],['ingressos','Ingressos'],['usuarios','Equipe']].filter(([k])=>k==='relatorio'?can('produtos')||can('financeiro'):k==='ingressos'?can('pedidos')||can('portaria'):k==='treinos'?can('produtos')||can('pedidos')||can('usuarios'):can(k));
+  const tabs=[['estoque','Estoque'],['produtos','Produtos'],['treinos','Treinos'],['contatos','Contatos'],['relatorio','Relatório de produtos'],['venda','Venda manual'],['financeiro','Financeiro'],['pedidos','Pedidos e sócios'],['ingressos','Ingressos'],['usuarios','Equipe']].filter(([k])=>k==='relatorio'?can('produtos')||can('financeiro'):k==='ingressos'?can('pedidos')||can('portaria'):(k==='treinos'||k==='contatos')?can('produtos')||can('pedidos')||can('usuarios'):can(k));
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0]?.[0];
   el.innerHTML=`<div class="who"><span>Logado como <b>${esc(S.user.nome)}</b> (${esc(ROLES[S.user.role].nome)})</span><span>${sb?'':'<button class="mini b-ghost" id="reset">Zerar dados de exemplo</button> '}<button class="mini b-ghost" id="logout">Sair</button></span></div>
    <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join('')}</div><div id="tabBody"></div>`;
-  ({estoque:tEstoque,produtos:tProdutos,treinos:tTreinos,relatorio:tRelatorio,venda:tVenda,financeiro:tFin,pedidos:tPedidos,ingressos:tIngressos,usuarios:tUsuarios}[tab]||(()=>{}))();
+  ({estoque:tEstoque,produtos:tProdutos,treinos:tTreinos,contatos:tContatos,relatorio:tRelatorio,venda:tVenda,financeiro:tFin,pedidos:tPedidos,ingressos:tIngressos,usuarios:tUsuarios}[tab]||(()=>{}))();
 }
 function status(i){if(isEncomenda(i))return['Sob encomenda',''];if(i.estoque==null)return['Sem limite',''];if(i.estoque<=0)return['Esgotado','st-out'];if(i.estoque<=5)return['Baixo','st-low'];return['OK','st-ok']}
 function tEstoque(){
@@ -3442,6 +3576,123 @@ async function moverTreino(id,dir){
     S.treinos=next;save();
   }
   renderAdm();renderTreinos();
+}
+let contatoEditId='',contatoDraftFoto='';
+function tContatos(){
+  const list=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const ed=contatoEditId?list.find(x=>x.id===contatoEditId):null;
+  if(contatoEditId&&!ed){contatoEditId='';contatoDraftFoto=''}
+  const fotoVal=contatoDraftFoto==='__CLEAR__'?'':(contatoDraftFoto||(ed?.foto||''));
+  const ativos=list.filter(c=>c.telefone).length;
+  const comFoto=list.filter(c=>c.foto).length;
+  $('#tabBody').innerHTML=`<div class="kpis">
+     <div class="kpi"><span>Pessoas cadastradas</span><b>${list.length}</b></div>
+     <div class="kpi pos"><span>Com foto</span><b>${comFoto}</b></div>
+     <div class="kpi"><span>Com WhatsApp ativo</span><b>${ativos}</b></div>
+   </div>
+   <form class="panel pl-cfg" id="fContato" novalidate>
+     <div class="pl-cfg-hd"><h3>${ed?`Editar: ${esc(ed.nome||ed.funcao||ed.area)}`:'Adicionar pessoa / contato'}</h3><span class="st ${ed?'st-wait':'st-ok'}">${ed?'Editando':'Novo contato'}</span></div>
+     <p class="note" style="margin:0 0 12px">Cadastre a foto, o nome, a função e o WhatsApp de cada pessoa da diretoria. Cada contato aparece como um cartão quadrado na seção <b>Contatos da Atlética</b> no final da página.</p>
+     <div class="row">
+       <div><label for="ctNome" style="margin-top:0">Nome da pessoa</label><input id="ctNome" maxlength="80" placeholder="Ex.: Maria Clara" value="${esc(ed?.nome||'')}"></div>
+       <div><label for="ctFuncao" style="margin-top:0">Função / Cargo</label><input id="ctFuncao" list="ctFuncoesList" maxlength="80" placeholder="Ex.: Presidente, Diretora de Produtos" value="${esc(ed?.funcao||'')}">
+         <datalist id="ctFuncoesList"><option value="Presidente"><option value="Vice-Presidente"><option value="Diretoria de Produtos"><option value="Diretoria Financeira"><option value="Diretoria de Eventos"><option value="Diretoria de Esportes"><option value="Diretoria de Bateria"><option value="Diretoria de Cheer"><option value="Diretoria de Marketing"><option value="Diretoria Social"></datalist>
+       </div>
+       <div><label for="ctArea" style="margin-top:0">Área da Atlética</label><input id="ctArea" list="ctAreasList" maxlength="80" placeholder="Ex.: Produtos e Loja, Esportes, Bateria" value="${esc(ed?.area||'')}">
+         <datalist id="ctAreasList"><option value="Presidência"><option value="Vice-Presidência"><option value="Produtos e Loja"><option value="Financeiro"><option value="Eventos e Ingressos"><option value="Esportes"><option value="Bateria"><option value="Cheerleading"><option value="Marketing"><option value="Social"></datalist>
+       </div>
+     </div>
+     <div class="row">
+       <div><label for="ctTel">WhatsApp / Telefone com DDD</label><input id="ctTel" inputmode="tel" maxlength="16" placeholder="(31) 99999-9999" value="${esc(maskWa(ed?.telefone||''))}"></div>
+       <div style="flex:2 1 260px"><label for="ctObs">Descrição curta (opcional)</label><input id="ctObs" maxlength="180" placeholder="Ex.: Dúvidas sobre pedidos, tamanhos e retiradas nos plantões" value="${esc(ed?.obs||'')}"></div>
+     </div>
+     <div class="row" style="align-items:flex-end">
+       <div><label for="ctFotoFile">Foto da pessoa (recorte quadrado automático)</label><input id="ctFotoFile" type="file" accept="image/*"></div>
+       ${fotoVal?`<div class="ct-foto-prev"><img src="${esc(fotoVal)}" alt=""><button type="button" class="mini b-ghost" id="ctFotoClear">Remover foto</button></div>`:''}
+     </div>
+     <p class="err" id="ctErr"></p>
+     <div class="row" style="margin-top:12px;align-items:center">
+       <button type="submit" class="b-gold">${ed?'Salvar alterações':'Adicionar contato'}</button>
+       ${ed?'<button type="button" class="b-ghost" id="ctCancel">Cancelar edição</button>':''}
+     </div>
+   </form>
+   <div class="panel" style="margin-top:16px">
+     <h3 style="font-size:22px;margin:0 0 4px">Contatos publicados no site</h3>
+     <p class="note" style="margin:0">Clique em <b>Editar</b> para adicionar foto, nome, função e número de cada pessoa, ou use as setas para mudar a ordem dos cartões.</p>
+     ${list.length?`<div class="tr-adm-list">${list.map((c,idx)=>{
+       const telTxt=c.telefone?maskWa(c.telefone):'WhatsApp a definir';
+       const subParts=[c.funcao,c.area].filter((v,i,a)=>v&&a.findIndex(x=>x.toLowerCase()===v.toLowerCase())===i);
+       const ini=ctInitials(c);
+       return `<div class="tr-adm-row">
+         <div class="ct-adm-thumb">${c.foto?`<img src="${esc(c.foto)}" alt="">`:esc(ini||'·')}</div>
+         <div class="tr-adm-info">
+           <span class="tr-adm-kicker">${esc(subParts.join(' · ')||'Área a definir')}</span>
+           <b>${esc(c.nome||'Responsável a definir')}</b>
+           <small>${esc(telTxt)}${c.obs?` · ${esc(c.obs)}`:''}</small>
+         </div>
+         <div class="tr-adm-acts">
+           ${idx>0?`<button type="button" class="mini b-ghost" data-ct-move="${esc(c.id)}" data-ct-dir="-1" aria-label="Subir ${esc(c.nome||c.area)}">↑</button>`:''}
+           ${idx<list.length-1?`<button type="button" class="mini b-ghost" data-ct-move="${esc(c.id)}" data-ct-dir="1" aria-label="Descer ${esc(c.nome||c.area)}">↓</button>`:''}
+           <button type="button" class="mini b-royal" data-ct-edit="${esc(c.id)}">Editar</button>
+           <button type="button" class="mini b-ghost" style="color:var(--bad)" data-ct-del="${esc(c.id)}">Remover</button>
+         </div>
+       </div>`;
+     }).join('')}</div>`:'<p class="note" style="margin:12px 0 0">Nenhum contato cadastrado ainda. Use o formulário acima para adicionar o primeiro.</p>'}
+   </div>`;
+}
+async function salvarContatoForm(){
+  const area=String($('#ctArea')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const funcao=String($('#ctFuncao')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const nome=String($('#ctNome')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const telefone=String($('#ctTel')?.value||'').replace(/\D/g,'');
+  const obs=String($('#ctObs')?.value||'').trim().replace(/\s+/g,' ').slice(0,180);
+  if(!nome&&!funcao&&!area){if($('#ctErr'))$('#ctErr').textContent='Informe pelo menos o nome, a função ou a área da pessoa.';return}
+  if(telefone&&(telefone.length<10||telefone.length>11)){if($('#ctErr'))$('#ctErr').textContent='Informe um telefone válido com DDD (10 ou 11 dígitos), ou deixe em branco.';return}
+  if($('#ctErr'))$('#ctErr').textContent='';
+  const cur=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const prev=contatoEditId?cur.find(x=>x.id===contatoEditId):null;
+  const foto=contatoDraftFoto==='__CLEAR__'?'':(contatoDraftFoto||(prev?.foto||''));
+  const baseSlug=(nome||funcao||area).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'contato';
+  const entry={id:prev?prev.id:('ct-'+baseSlug+'-'+rid(4).toLowerCase()).slice(0,36),area,funcao,nome,telefone,obs,foto};
+  const next=prev?cur.map(x=>x.id===prev.id?entry:x):[...cur,entry];
+  if(sb){
+    const btn=$('#fContato button[type="submit"]');if(btn)btn.disabled=true;
+    const res=await salvarContatosDb(next);
+    if(btn&&document.body.contains(btn))btn.disabled=false;
+    if(!res.ok){if($('#ctErr'))$('#ctErr').textContent=res.msg;return}
+  }else{
+    S.contatos=next;save();
+  }
+  const wasEdit=!!prev;
+  contatoEditId='';contatoDraftFoto='';
+  renderAdm();renderContatos();
+  toast(wasEdit?'Contato atualizado na página inicial!':'Contato adicionado na seção Contatos da Atlética!','ok');
+}
+async function removerContato(id){
+  const cur=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const next=cur.filter(x=>x.id!==id);
+  if(sb){
+    const res=await salvarContatosDb(next);
+    if(!res.ok)return toast(res.msg,'warn');
+  }else{
+    S.contatos=next;save();
+  }
+  if(contatoEditId===id){contatoEditId='';contatoDraftFoto=''}
+  renderAdm();renderContatos();
+  toast('Contato removido.');
+}
+async function moverContato(id,dir){
+  const cur=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const i=cur.findIndex(x=>x.id===id),j=i+dir;
+  if(i<0||j<0||j>=cur.length)return;
+  const next=[...cur];[next[i],next[j]]=[next[j],next[i]];
+  if(sb){
+    const res=await salvarContatosDb(next);
+    if(!res.ok)return toast(res.msg,'warn');
+  }else{
+    S.contatos=next;save();
+  }
+  renderAdm();renderContatos();
 }
 async function salvarPlantaoForm(clear=false){
   const cfg=clear?{data:'',horario:'',local:''}:{
@@ -4151,9 +4402,9 @@ function printRelatorio(){
 
 /* rotas */
 const ROUTES=['loja','minha-conta','portaria','diretoria'];
-const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto',treinos:'s-treinos',fotos:'s-fotos'};
+const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto',treinos:'s-treinos',fotos:'s-fotos',contatos:'s-contatos'};
 const SECK=Object.fromEntries(Object.entries(SECS).map(([k,v])=>[v,k]));
-const SHOP_SECS=['s-socio','s-ingresso','s-produto','s-treinos','s-fotos'];
+const SHOP_SECS=['s-socio','s-ingresso','s-produto','s-treinos','s-fotos','s-contatos'];
 const BEH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 let lenis=null;
 const hdr=document.querySelector('header');
@@ -4258,6 +4509,13 @@ document.addEventListener('click',e=>{
   if(d.trEdit){haptic(10);treinoEditId=d.trEdit;tTreinos();$('#fTreino')?.scrollIntoView({behavior:BEH(),block:'nearest'});return}
   if(d.trDel){haptic(10);removerTreino(d.trDel);return}
   if(d.trMove){haptic(10);moverTreino(d.trMove,Number(d.trDir)||0);return}
+  if(d.goAdmContatos!==undefined){haptic(10);tab='contatos';location.hash='diretoria';return}
+  if(d.ctCopy){haptic(10);navigator.clipboard?.writeText(d.ctCopy).then(()=>toast('Número copiado: '+d.ctCopy,'ok'),()=>toast('Número: '+d.ctCopy));return}
+  if(b.id==='ctCancel'){haptic(10);contatoEditId='';contatoDraftFoto='';tContatos();return}
+  if(b.id==='ctFotoClear'){haptic(10);contatoDraftFoto='__CLEAR__';const inp=$('#ctFotoFile');if(inp)inp.value='';b.closest('.ct-foto-prev')?.remove();return}
+  if(d.ctEdit){haptic(10);contatoEditId=d.ctEdit;contatoDraftFoto='';tContatos();$('#fContato')?.scrollIntoView({behavior:BEH(),block:'nearest'});return}
+  if(d.ctDel){haptic(10);removerContato(d.ctDel);return}
+  if(d.ctMove){haptic(10);moverContato(d.ctMove,Number(d.ctDir)||0);return}
   if(d.baixa){confirmarEntregaUI(d.baixa,'',b);return}
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
   else if(d.go){haptic(10);goSec(d.go)}
@@ -4323,15 +4581,16 @@ document.addEventListener('submit',e=>{
   else if(id==='fPlantao'){e.preventDefault();haptic(10);salvarPlantaoForm(false)}
   else if(id==='fFoto'){e.preventDefault();haptic(10);salvarFotoForm()}
   else if(id==='fTreino'){e.preventDefault();haptic(10);salvarTreinoForm()}
+  else if(id==='fContato'){e.preventDefault();haptic(10);salvarContatoForm()}
   else if(id==='fVenda')doVenda(e);
   else if(id==='fFin')saveFin(e);
   else if(id==='fRep'){e.preventDefault();haptic(10);aplicarFiltrosRelatorio()}
 });
 document.addEventListener('input',e=>{
-  if(['pWa','dWa'].includes(e.target.id))e.target.value=maskWa(e.target.value);
+  if(['pWa','dWa','ctTel'].includes(e.target.id))e.target.value=maskWa(e.target.value);
   if(e.target.id==='entBusca'){entBusca=e.target.value;const el=$('#entList');if(el)el.innerHTML=renderEntregasList(buildEntregasQueue())}
 });
-document.addEventListener('change',e=>{if(e.target.id==='ftCapaFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fotoDraftCapa=c.toDataURL('image/jpeg',.78);const prev=document.querySelector('#fFoto .ft-capa-prev img');if(prev)prev.src=fotoDraftCapa;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ft-capa-prev';d.innerHTML=`<img src="${esc(fotoDraftCapa)}" alt=""><button type="button" class="mini b-ghost" id="ftCapaClear">Usar capa padrão</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
+document.addEventListener('change',e=>{if(e.target.id==='ctFotoFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const side=Math.min(im.width,im.height),sx=Math.round((im.width-side)/2),sy=Math.round(Math.max(0,(im.height-side)*0.25)),out=Math.min(480,side),c=document.createElement('canvas');c.width=out;c.height=out;c.getContext('2d').drawImage(im,sx,sy,side,side,0,0,out,out);contatoDraftFoto=c.toDataURL('image/jpeg',.80);const prev=document.querySelector('#fContato .ct-foto-prev img');if(prev)prev.src=contatoDraftFoto;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ct-foto-prev';d.innerHTML=`<img src="${esc(contatoDraftFoto)}" alt=""><button type="button" class="mini b-ghost" id="ctFotoClear">Remover foto</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='ftCapaFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fotoDraftCapa=c.toDataURL('image/jpeg',.78);const prev=document.querySelector('#fFoto .ft-capa-prev img');if(prev)prev.src=fotoDraftCapa;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ft-capa-prev';d.innerHTML=`<img src="${esc(fotoDraftCapa)}" alt=""><button type="button" class="mini b-ghost" id="ftCapaClear">Usar capa padrão</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
 $('#scrim').onclick=()=>{closeDrawer();closeModal()};
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 $('#qrFocus').onclick=e=>{if(e.target.id==='qrFocus')closeQrFocus()};
