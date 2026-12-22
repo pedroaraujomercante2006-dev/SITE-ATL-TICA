@@ -126,4 +126,20 @@ window.DADOS = {
   // ------------------------------------------------------------------
   fotosEventos: [],
 
+  // ------------------------------------------------------------------
+  // MODALIDADES ESPORTIVAS, BATERIA E CHEERLEADING (HORÁRIOS DE TREINO)
+  // Pode ser gerenciado direto na Área da Diretoria > Treinos.
+  // categoria: "esporte" | "bateria" | "cheer"
+  // horarios: [{ dia: "Terça-feira", hora: "19h30 às 21h00" }]
+  // ------------------------------------------------------------------
+  treinos: [
+    { id: "tr-futsal",   categoria: "esporte", nome: "Futsal",       naipe: "Masculino e Feminino", local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-volei",    categoria: "esporte", nome: "Vôlei",        naipe: "Masculino e Feminino", local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-handebol", categoria: "esporte", nome: "Handebol",     naipe: "Masculino e Feminino", local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-basquete", categoria: "esporte", nome: "Basquete",     naipe: "Masculino e Feminino", local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-natacao",  categoria: "esporte", nome: "Natação",      naipe: "Geral",                local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-bateria",  categoria: "bateria", nome: "Bateria",      naipe: "Ensaios oficiais",     local: "", responsavel: "", obs: "Aberto para calouros e veteranos.", horarios: [] },
+    { id: "tr-cheer",    categoria: "cheer",   nome: "Cheerleading", naipe: "Equipe oficial",       local: "", responsavel: "", obs: "Treinos de base, stunts e coreografias.", horarios: [] },
+  ],
+
 };

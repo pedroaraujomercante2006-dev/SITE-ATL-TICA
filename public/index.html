@@ -1024,6 +1024,45 @@ header{top:env(safe-area-inset-top)}
 }
 @media(max-width:360px){#g-produto .vtag{font-size:9.5px;letter-spacing:0;padding:2px 5px}}
 
+/* modalidades esportivas, bateria e cheerleading (abaixo de Produtos oficiais) */
+.treinos-sec{background:radial-gradient(ellipse 68% 52% at 15% 8%,rgba(242,194,48,.08),transparent 65%),linear-gradient(180deg,rgba(15,17,58,.52),rgba(11,12,44,.15));border-top:1px solid var(--line)}
+.treinos-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tr-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.tr-tabs button{min-height:42px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s var(--ease)}
+.tr-tabs button small{margin-left:6px;font-size:12px;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}
+.tr-tabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.tr-tabs button[aria-selected="true"] small{opacity:.85}
+@media(hover:hover){.tr-tabs button:not([aria-selected="true"]):hover{border-color:rgba(242,194,48,.48);color:var(--ink)}}
+.tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.tr-card{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:transform .2s var(--ease),border-color .2s ease}
+@media(hover:hover){.tr-card:hover{transform:translateY(-2px);border-color:rgba(242,194,48,.45)}}
+.tr-top{display:flex;flex-direction:column;gap:5px}
+.tr-kicker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--gold-2);letter-spacing:.01em}
+.tr-kicker .tr-sep{color:var(--mute);opacity:.6}
+.tr-kicker .tr-naipe{color:var(--mute);font-weight:600}
+.tr-card h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:25px;line-height:1.06;letter-spacing:.01em;margin:0;color:var(--ink);text-wrap:balance}
+.tr-slots{display:flex;flex-direction:column}
+.tr-slot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.tr-slot-day{font-weight:700;color:var(--ink)}
+.tr-slot-time{font-weight:700;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.tr-empty-slot{padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.tr-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.tr-meta-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tr-meta-row b{color:var(--ink);font-weight:700}
+.tr-obs{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.tr-adm-slots{display:grid;gap:8px;margin-top:6px}
+.tr-adm-slot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tr-adm-slot input{flex:1 1 160px;min-width:130px;margin:0}
+.tr-adm-slot .tr-slot-rm{flex:none;min-height:40px;padding:0 12px;color:var(--bad)}
+.tr-adm-list{display:grid;gap:10px;margin-top:16px}
+.tr-adm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:var(--r);background:var(--field);border:1px solid var(--line);flex-wrap:wrap}
+.tr-adm-info{flex:1 1 240px;min-width:0}
+.tr-adm-info .tr-adm-kicker{font-size:12px;font-weight:700;color:var(--gold-2)}
+.tr-adm-info b{display:block;font-size:15px;color:var(--ink);line-height:1.25;margin-top:2px}
+.tr-adm-info small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.4;font-variant-numeric:tabular-nums}
+.tr-adm-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media(max-width:520px){.tr-grid{grid-template-columns:1fr}.tr-slot{flex-direction:column;gap:2px}.tr-slot-time{text-align:left}}
+
 /* fotos dos eventos (abaixo de Produtos oficiais) */
 .fotos-sec{background:radial-gradient(ellipse 70% 55% at 85% 10%,rgba(242,194,48,.07),transparent 65%),linear-gradient(180deg,rgba(15,17,58,.45),transparent)}
 .fotos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px}
@@ -1112,6 +1151,7 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
           <a href="#socios" data-r="loja" data-s="s-socio">Sócios</a>
           <a href="#ingressos" data-r="loja" data-s="s-ingresso">Ingressos</a>
           <a href="#produtos" data-r="loja" data-s="s-produto">Produtos</a>
+          <a href="#treinos" data-r="loja" data-s="s-treinos">Treinos</a>
           <a href="#fotos" data-r="loja" data-s="s-fotos">Fotos</a>
         </div>
       </div>
@@ -1249,6 +1289,14 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
       <div class="sk-card" aria-hidden="true"><div class="sk-b sk-pic"></div><div class="sk-b sk-h"></div><div class="sk-b sk-sm"></div><div class="sk-b sk-btn"></div></div>
       <div class="sk-card" aria-hidden="true"><div class="sk-b sk-pic"></div><div class="sk-b sk-h"></div><div class="sk-b sk-sm"></div><div class="sk-b sk-btn"></div></div>
     </div>
+  </div></section>
+  <section class="sec treinos-sec" id="s-treinos"><div class="wrap">
+    <div class="sec-h rv treinos-head">
+      <div><h2>Modalidades e treinos</h2><p>Dias, horários e locais de treino das equipes esportivas, da Bateria e do Cheerleading da A.A.A.M.U.</p></div>
+      <div id="trAdmAct"></div>
+    </div>
+    <div class="tr-tabs rv" id="trTabs" role="tablist" aria-label="Filtrar treinos por categoria"></div>
+    <div id="g-treinos" class="rv"></div>
   </div></section>
   <section class="sec fotos-sec" id="s-fotos"><div class="wrap">
     <div class="sec-h rv"><h2>Fotos dos eventos</h2><p>Reviva as festas, jogos e rolês da A.A.A.M.U. Acesse os álbuns oficiais abaixo.</p></div>
@@ -1563,7 +1611,7 @@ function seed(){
     {id:rid(6),tipo:'saida',cat:'Marketing',forma:'Pix',valor:220,data:m+'08',desc:'Impulsionamento Instagram (exemplo)'},
     {id:rid(6),tipo:'saida',cat:'Outros',forma:'Dinheiro',valor:90,data:m+'09',desc:'Material da portaria (exemplo)'}
   ];
-  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''},fotos:Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[]};
+  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''},fotos:Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[],treinos:Array.isArray(D.treinos)?D.treinos.map(x=>({...x,horarios:Array.isArray(x.horarios)?x.horarios.map(h=>({...h})):[]})):[]};
 }
 const TEST_TICKETS=[
   {code:'ING-MJUQU9V3DC4CC9U6',orderId:'P-TESTE',nome:'Ana Beatriz Lima',evento:'Calourada 2027/1 · 1º lote',usado:false,teste:true},
@@ -1589,7 +1637,7 @@ if(sb||!S||!S.items)S=seed();
 if(sb)S.fin=[];
 // se o arquivo dados.js mudou, os itens da loja passam a seguir o arquivo
 if(S.dadosAssin!==ASSIN){S.items=seed().items;S.dadosAssin=ASSIN}
-S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;S.plantao??={data:'',horario:'',local:''};if(!Array.isArray(S.fotos))S.fotos=Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[];
+S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;S.plantao??={data:'',horario:'',local:''};if(!Array.isArray(S.fotos))S.fotos=Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[];if(!Array.isArray(S.treinos))S.treinos=Array.isArray(D.treinos)?D.treinos.map(x=>({...x,horarios:Array.isArray(x.horarios)?x.horarios.map(h=>({...h})):[]})):[];
 let cart={};
 const save=()=>{if(sb)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não deu para salvar neste navegador (memória cheia?).')}};
 if(!sb&&(!S.tickets.some(t=>t.teste)||!S.pickups.some(p=>p.teste)))addTestTickets();
@@ -1814,13 +1862,46 @@ async function dbFotos(){
     }
   }catch(e){}
 }
+const TR_CATS={esporte:'Modalidade esportiva',bateria:'Bateria',cheer:'Cheerleading'};
+const TR_CAT_TABS=[['todos','Todos'],['esporte','Esportes'],['bateria','Bateria'],['cheer','Cheerleading']];
+function normTreino(x,idx=0){
+  const nome=String(x?.nome||'').trim().replace(/\s+/g,' ').slice(0,80);
+  if(!nome)return null;
+  const rawCat=String(x?.categoria||'esporte').trim().toLowerCase();
+  const categoria=['esporte','bateria','cheer'].includes(rawCat)?rawCat:'esporte';
+  const rawId=String(x?.id||'').trim().replace(/[^A-Za-z0-9_-]/g,'').slice(0,36);
+  const horarios=(Array.isArray(x?.horarios)?x.horarios:[]).slice(0,7).map(h=>({
+    dia:String(h?.dia||'').trim().replace(/\s+/g,' ').slice(0,40),
+    hora:String(h?.hora||'').trim().replace(/\s+/g,' ').slice(0,40)
+  })).filter(h=>h.dia||h.hora);
+  return {
+    id:rawId||('tr-'+(idx+1)),
+    categoria,
+    nome,
+    naipe:String(x?.naipe||'').trim().replace(/\s+/g,' ').slice(0,60),
+    local:String(x?.local||'').trim().replace(/\s+/g,' ').slice(0,120),
+    responsavel:String(x?.responsavel||'').trim().replace(/\s+/g,' ').slice(0,80),
+    obs:String(x?.obs||'').trim().replace(/\s+/g,' ').slice(0,220),
+    horarios
+  };
+}
+async function dbTreinos(){
+  try{
+    const {data,error}=await sb.from('configuracoes').select('valor').eq('chave','treinos_modalidades').maybeSingle();
+    if(!error&&Array.isArray(data?.valor)){
+      S.treinos=data.valor.map((x,k)=>normTreino(x,k)).filter(Boolean);
+    }else if(!error&&!data){
+      S.treinos=(Array.isArray(D.treinos)?D.treinos:[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+    }
+  }catch(e){}
+}
 function redesenhar(){
   renderNav();renderAcctBtn();
   if(curPage==='loja')renderShop();else if(curPage==='minha-conta')renderConta();else if(curPage==='portaria')renderGate();else if(curPage==='diretoria')renderAdm();
   if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
 }
 async function carregar(){
-  try{await Promise.all([dbSessao(),dbPlantao(),dbFotos()]);await dbItens();await dbConta()}
+  try{await Promise.all([dbSessao(),dbPlantao(),dbFotos(),dbTreinos()]);await dbItens();await dbConta()}
   catch(e){console.error(e);toast('Não consegui falar com o servidor. Confira a internet e recarregue a página.')}
   redesenhar();
 }
@@ -2021,6 +2102,15 @@ async function salvarFotosDb(list){
     return {ok:false,msg:dbErr(error)};
   }
   S.fotos=Array.isArray(data)?data.map((x,k)=>normFotoAlbum(x,k)).filter(Boolean):list;
+  return {ok:true};
+}
+async function salvarTreinosDb(list){
+  const {data,error}=await sb.rpc('salvar_treinos',{p_treinos:list});
+  if(error){
+    if(isMissingRpc(error))return {ok:false,msg:'Execute o código SQL de Treinos no Supabase para salvar no servidor.'};
+    return {ok:false,msg:dbErr(error)};
+  }
+  S.treinos=Array.isArray(data)?data.map((x,k)=>normTreino(x,k)).filter(Boolean):list;
   return {ok:true};
 }
 async function saveItemDb(){
@@ -2669,10 +2759,55 @@ function renderShop(){
         ${btn}
         </div></article>`}).join(''):(s==='ingresso'?'<div class="panel empty"><b>Nenhum ingresso à venda agora.</b><p class="note">Os próximos lotes são anunciados no Instagram @atleticamedunivaco.</p></div>':s==='produto'?'<div class="panel empty"><b>Nenhum produto nesta aba agora.</b></div>':'');
   }
+  renderTreinos();
   renderFotos();
   const qtd=Object.values(cart).reduce((a,b)=>a+b,0);
   {const c=$('#cartCount'),old=+c.textContent||0;c.textContent=qtd;if(qtd>old){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}$('#cartCount').hidden=!qtd;$('#openCart').setAttribute('aria-label',qtd?`Abrir carrinho, ${qtd} ${qtd===1?'item':'itens'}`:'Abrir carrinho');
   saveCart();
+}
+let treinoCat='todos';
+function renderTreinos(){
+  const el=$('#g-treinos'),tabsEl=$('#trTabs'),actEl=$('#trAdmAct');if(!el)return;
+  const list=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const canManage=can('produtos')||can('pedidos')||can('usuarios');
+  if(actEl)actEl.innerHTML=canManage?`<button type="button" class="mini b-ghost" data-go-adm-treinos>Gerenciar horários</button>`:'';
+  if(tabsEl){
+    tabsEl.innerHTML=TR_CAT_TABS.map(([k,lbl])=>{
+      const cnt=k==='todos'?list.length:list.filter(x=>x.categoria===k).length;
+      return `<button type="button" role="tab" aria-selected="${treinoCat===k}" data-tr-cat="${k}">${lbl}<small>${cnt}</small></button>`;
+    }).join('');
+  }
+  const filtered=treinoCat==='todos'?list:list.filter(x=>x.categoria===treinoCat);
+  if(!filtered.length){
+    el.innerHTML=`<div class="fotos-empty">
+      <div class="fotos-empty-in">
+        <span class="fotos-empty-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div>
+          <h3>${list.length?'Nenhum treino nesta categoria ainda':'Horários de treinos em breve'}</h3>
+          <p>${list.length?'Selecione outra aba acima ou aguarde a diretoria publicar novos horários.':'Assim que a diretoria definir os dias e horários de cada modalidade, da Bateria e do Cheerleading, a grade oficial aparece aqui.'}</p>
+        </div>
+      </div>
+      ${canManage?`<button type="button" class="b-gold" data-go-adm-treinos>Cadastrar horários</button>`:''}
+    </div>`;
+    return;
+  }
+  el.innerHTML=`<div class="tr-grid">${filtered.map(t=>{
+    const catLbl=TR_CATS[t.categoria]||'Modalidade esportiva';
+    const slotsHtml=t.horarios.length
+      ?t.horarios.map(h=>`<div class="tr-slot"><span class="tr-slot-day">${esc(h.dia||'Dia a definir')}</span><span class="tr-slot-time">${esc(h.hora||'Horário a definir')}</span></div>`).join('')
+      :`<div class="tr-empty-slot">Horários a definir pela diretoria</div>`;
+    const metaRows=[];
+    metaRows.push(`<div class="tr-meta-row"><b>Local:</b> <span>${esc(t.local||'A confirmar')}</span></div>`);
+    if(t.responsavel)metaRows.push(`<div class="tr-meta-row"><b>Responsável:</b> <span>${esc(t.responsavel)}</span></div>`);
+    return `<article class="tr-card">
+      <div class="tr-top">
+        <div class="tr-kicker"><span>${esc(catLbl)}</span>${t.naipe?`<span class="tr-sep" aria-hidden="true">·</span><span class="tr-naipe">${esc(t.naipe)}</span>`:''}</div>
+        <h3>${esc(t.nome)}</h3>
+      </div>
+      <div class="tr-slots">${slotsHtml}</div>
+      <div class="tr-meta">${metaRows.join('')}${t.obs?`<p class="tr-obs">${esc(t.obs)}</p>`:''}</div>
+    </article>`;
+  }).join('')}</div>`;
 }
 function renderFotos(){
   const el=$('#g-fotos');if(!el)return;
@@ -3063,11 +3198,11 @@ function renderAdm(){
       <div class="acc">${USERS.map(u=>`<button type="button" data-login="${u.email}">${esc(u.nome)}<small>${esc(u.email)} · pode: ${ROLES[u.role].pode.map(p=>({produtos:'produtos',estoque:'estoque',venda:'venda manual',financeiro:'financeiro',pedidos:'pedidos',portaria:'portaria',usuarios:'usuários'}[p])).join(', ')}</small></button>`).join('')}</div></form>`;
     return;
   }
-  const tabs=[['estoque','Estoque'],['produtos','Produtos'],['relatorio','Relatório de produtos'],['venda','Venda manual'],['financeiro','Financeiro'],['pedidos','Pedidos e sócios'],['ingressos','Ingressos'],['usuarios','Equipe']].filter(([k])=>k==='relatorio'?can('produtos')||can('financeiro'):k==='ingressos'?can('pedidos')||can('portaria'):can(k));
+  const tabs=[['estoque','Estoque'],['produtos','Produtos'],['treinos','Treinos'],['relatorio','Relatório de produtos'],['venda','Venda manual'],['financeiro','Financeiro'],['pedidos','Pedidos e sócios'],['ingressos','Ingressos'],['usuarios','Equipe']].filter(([k])=>k==='relatorio'?can('produtos')||can('financeiro'):k==='ingressos'?can('pedidos')||can('portaria'):k==='treinos'?can('produtos')||can('pedidos')||can('usuarios'):can(k));
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0]?.[0];
   el.innerHTML=`<div class="who"><span>Logado como <b>${esc(S.user.nome)}</b> (${esc(ROLES[S.user.role].nome)})</span><span>${sb?'':'<button class="mini b-ghost" id="reset">Zerar dados de exemplo</button> '}<button class="mini b-ghost" id="logout">Sair</button></span></div>
    <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join('')}</div><div id="tabBody"></div>`;
-  ({estoque:tEstoque,produtos:tProdutos,relatorio:tRelatorio,venda:tVenda,financeiro:tFin,pedidos:tPedidos,ingressos:tIngressos,usuarios:tUsuarios}[tab]||(()=>{}))();
+  ({estoque:tEstoque,produtos:tProdutos,treinos:tTreinos,relatorio:tRelatorio,venda:tVenda,financeiro:tFin,pedidos:tPedidos,ingressos:tIngressos,usuarios:tUsuarios}[tab]||(()=>{}))();
 }
 function status(i){if(isEncomenda(i))return['Sob encomenda',''];if(i.estoque==null)return['Sem limite',''];if(i.estoque<=0)return['Esgotado','st-out'];if(i.estoque<=5)return['Baixo','st-low'];return['OK','st-ok']}
 function tEstoque(){
@@ -3176,6 +3311,137 @@ async function removerFotoAlbum(id){
   if(fotoEditId===id){fotoEditId='';fotoDraftCapa=''}
   renderAdm();renderFotos();
   toast('Álbum removido.');
+}
+let treinoEditId='';
+function trSlotRowHtml(dia='',hora=''){
+  return `<div class="tr-adm-slot">
+    <input class="tr-dia" list="trDiasList" maxlength="40" placeholder="Dia (ex.: Terça-feira ou Terça e Quinta)" value="${esc(dia)}">
+    <input class="tr-hora" maxlength="40" placeholder="Horário (ex.: 19h30 às 21h00)" value="${esc(hora)}">
+    <button type="button" class="mini b-ghost tr-slot-rm" data-tr-slot-del aria-label="Remover horário">×</button>
+  </div>`;
+}
+function tTreinos(){
+  const list=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const ed=treinoEditId?list.find(x=>x.id===treinoEditId):null;
+  if(treinoEditId&&!ed)treinoEditId='';
+  const slots=ed&&ed.horarios.length?ed.horarios:[{dia:'',hora:''}];
+  const nEsp=list.filter(x=>x.categoria==='esporte').length;
+  const nBat=list.filter(x=>x.categoria==='bateria').length;
+  const nChe=list.filter(x=>x.categoria==='cheer').length;
+  $('#tabBody').innerHTML=`<div class="kpis">
+     <div class="kpi"><span>Total de modalidades</span><b>${list.length}</b></div>
+     <div class="kpi"><span>Esportes</span><b>${nEsp}</b></div>
+     <div class="kpi"><span>Bateria</span><b>${nBat}</b></div>
+     <div class="kpi"><span>Cheerleading</span><b>${nChe}</b></div>
+   </div>
+   <form class="panel pl-cfg" id="fTreino" novalidate>
+     <div class="pl-cfg-hd"><h3>${ed?`Editar: ${esc(ed.nome)}`:'Adicionar modalidade ou treino'}</h3><span class="st ${ed?'st-wait':'st-ok'}">${ed?'Editando':'Novo cadastro'}</span></div>
+     <p class="note" style="margin:0 0 12px">Cadastre ou atualize os horários das modalidades esportivas, da Bateria e do Cheerleading. As alterações aparecem na hora na página inicial, logo abaixo de <b>Produtos oficiais</b>.</p>
+     <div class="row">
+       <div><label for="trCat" style="margin-top:0">Categoria</label><select id="trCat">
+         <option value="esporte" ${(!ed||ed.categoria==='esporte')?'selected':''}>Modalidade esportiva</option>
+         <option value="bateria" ${ed?.categoria==='bateria'?'selected':''}>Bateria</option>
+         <option value="cheer" ${ed?.categoria==='cheer'?'selected':''}>Cheerleading</option>
+       </select></div>
+       <div><label for="trNome" style="margin-top:0">Nome da modalidade / grupo</label><input id="trNome" maxlength="80" placeholder="Ex.: Futsal, Vôlei, Bateria, Cheerleading" value="${esc(ed?.nome||'')}" required></div>
+       <div><label for="trNaipe" style="margin-top:0">Naipe / Turma (opcional)</label><input id="trNaipe" maxlength="60" placeholder="Ex.: Masculino, Feminino, Misto, Oficial" value="${esc(ed?.naipe||'')}"></div>
+     </div>
+     <div class="row">
+       <div><label for="trLocal">Local do treino</label><input id="trLocal" maxlength="120" placeholder="Ex.: Quadra Poliesportiva · Univaço" value="${esc(ed?.local||'')}"></div>
+       <div><label for="trResp">Responsável / Contato (opcional)</label><input id="trResp" maxlength="80" placeholder="Ex.: Diretoria de Esportes · @atletica" value="${esc(ed?.responsavel||'')}"></div>
+     </div>
+     <div style="margin-top:12px">
+       <div class="pl-cfg-hd" style="margin-bottom:4px"><label style="margin:0">Dias e horários de treino</label><button type="button" class="mini b-ghost" id="trAddSlot">+ Adicionar dia/horário</button></div>
+       <datalist id="trDiasList"><option value="Segunda-feira"><option value="Terça-feira"><option value="Quarta-feira"><option value="Quinta-feira"><option value="Sexta-feira"><option value="Sábado"><option value="Domingo"><option value="Segunda e Quarta"><option value="Terça e Quinta"></datalist>
+       <div class="tr-adm-slots" id="trSlotsList">${slots.map(s=>trSlotRowHtml(s.dia,s.hora)).join('')}</div>
+       <p class="note" style="margin:6px 0 0">Deixe em branco para exibir "Horários a definir pela diretoria". Você pode incluir até 7 horários na mesma modalidade.</p>
+     </div>
+     <label for="trObs">Observações (opcional)</label>
+     <input id="trObs" maxlength="220" placeholder="Ex.: Aberto para calouros · Levar tênis de quadra e garrafa de água" value="${esc(ed?.obs||'')}">
+     <p class="err" id="trErr"></p>
+     <div class="row" style="margin-top:12px;align-items:center">
+       <button type="submit" class="b-gold">${ed?'Salvar alterações':'Adicionar modalidade'}</button>
+       ${ed?'<button type="button" class="b-ghost" id="trCancel">Cancelar edição</button>':''}
+     </div>
+   </form>
+   <div class="panel" style="margin-top:16px">
+     <h3 style="font-size:22px;margin:0 0 4px">Modalidades e treinos publicados</h3>
+     <p class="note" style="margin:0">Clique em <b>Editar</b> para atualizar os horários de qualquer modalidade, ou use as setas para mudar a ordem na página inicial.</p>
+     ${list.length?`<div class="tr-adm-list">${list.map((t,idx)=>{
+       const hrsTxt=t.horarios.length?t.horarios.map(h=>[h.dia,h.hora].filter(Boolean).join(' · ')).join(' | '):'Horários a definir';
+       return `<div class="tr-adm-row">
+         <div class="tr-adm-info">
+           <span class="tr-adm-kicker">${esc(TR_CATS[t.categoria]||'Modalidade esportiva')}${t.naipe?` · ${esc(t.naipe)}`:''}</span>
+           <b>${esc(t.nome)}</b>
+           <small>${esc(hrsTxt)}${t.local?` · Local: ${esc(t.local)}`:''}</small>
+         </div>
+         <div class="tr-adm-acts">
+           ${idx>0?`<button type="button" class="mini b-ghost" data-tr-move="${esc(t.id)}" data-tr-dir="-1" aria-label="Subir ${esc(t.nome)}">↑</button>`:''}
+           ${idx<list.length-1?`<button type="button" class="mini b-ghost" data-tr-move="${esc(t.id)}" data-tr-dir="1" aria-label="Descer ${esc(t.nome)}">↓</button>`:''}
+           <button type="button" class="mini b-royal" data-tr-edit="${esc(t.id)}">Editar</button>
+           <button type="button" class="mini b-ghost" style="color:var(--bad)" data-tr-del="${esc(t.id)}">Remover</button>
+         </div>
+       </div>`;
+     }).join('')}</div>`:'<p class="note" style="margin:12px 0 0">Nenhuma modalidade cadastrada ainda. Use o formulário acima para começar.</p>'}
+   </div>`;
+}
+async function salvarTreinoForm(){
+  const rawCat=String($('#trCat')?.value||'esporte').trim().toLowerCase();
+  const categoria=['esporte','bateria','cheer'].includes(rawCat)?rawCat:'esporte';
+  const nome=String($('#trNome')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const naipe=String($('#trNaipe')?.value||'').trim().replace(/\s+/g,' ').slice(0,60);
+  const local=String($('#trLocal')?.value||'').trim().replace(/\s+/g,' ').slice(0,120);
+  const responsavel=String($('#trResp')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const obs=String($('#trObs')?.value||'').trim().replace(/\s+/g,' ').slice(0,220);
+  if(!nome){if($('#trErr'))$('#trErr').textContent='Informe o nome da modalidade ou grupo (ex.: Futsal, Bateria, Cheerleading).';return}
+  const horarios=[...document.querySelectorAll('#trSlotsList .tr-adm-slot')].slice(0,7).map(r=>({
+    dia:String(r.querySelector('.tr-dia')?.value||'').trim().replace(/\s+/g,' ').slice(0,40),
+    hora:String(r.querySelector('.tr-hora')?.value||'').trim().replace(/\s+/g,' ').slice(0,40)
+  })).filter(h=>h.dia||h.hora);
+  if($('#trErr'))$('#trErr').textContent='';
+  const cur=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const prev=treinoEditId?cur.find(x=>x.id===treinoEditId):null;
+  const slug=nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'treino';
+  const entry={id:prev?prev.id:('tr-'+slug+'-'+rid(4).toLowerCase()).slice(0,36),categoria,nome,naipe,local,responsavel,obs,horarios};
+  const next=prev?cur.map(x=>x.id===prev.id?entry:x):[...cur,entry];
+  if(sb){
+    const btn=$('#fTreino button[type="submit"]');if(btn)btn.disabled=true;
+    const res=await salvarTreinosDb(next);
+    if(btn&&document.body.contains(btn))btn.disabled=false;
+    if(!res.ok){if($('#trErr'))$('#trErr').textContent=res.msg;return}
+  }else{
+    S.treinos=next;save();
+  }
+  const wasEdit=!!prev;
+  treinoEditId='';
+  renderAdm();renderTreinos();
+  toast(wasEdit?'Horários atualizados na página inicial!':'Modalidade adicionada em Modalidades e treinos!','ok');
+}
+async function removerTreino(id){
+  const cur=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const next=cur.filter(x=>x.id!==id);
+  if(sb){
+    const res=await salvarTreinosDb(next);
+    if(!res.ok)return toast(res.msg,'warn');
+  }else{
+    S.treinos=next;save();
+  }
+  if(treinoEditId===id)treinoEditId='';
+  renderAdm();renderTreinos();
+  toast('Modalidade removida.');
+}
+async function moverTreino(id,dir){
+  const cur=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const i=cur.findIndex(x=>x.id===id),j=i+dir;
+  if(i<0||j<0||j>=cur.length)return;
+  const next=[...cur];[next[i],next[j]]=[next[j],next[i]];
+  if(sb){
+    const res=await salvarTreinosDb(next);
+    if(!res.ok)return toast(res.msg,'warn');
+  }else{
+    S.treinos=next;save();
+  }
+  renderAdm();renderTreinos();
 }
 async function salvarPlantaoForm(clear=false){
   const cfg=clear?{data:'',horario:'',local:''}:{
@@ -3885,9 +4151,9 @@ function printRelatorio(){
 
 /* rotas */
 const ROUTES=['loja','minha-conta','portaria','diretoria'];
-const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto',fotos:'s-fotos'};
+const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto',treinos:'s-treinos',fotos:'s-fotos'};
 const SECK=Object.fromEntries(Object.entries(SECS).map(([k,v])=>[v,k]));
-const SHOP_SECS=['s-socio','s-ingresso','s-produto','s-fotos'];
+const SHOP_SECS=['s-socio','s-ingresso','s-produto','s-treinos','s-fotos'];
 const BEH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 let lenis=null;
 const hdr=document.querySelector('header');
@@ -3984,6 +4250,14 @@ document.addEventListener('click',e=>{
   if(b.id==='ftCapaClear'){haptic(10);fotoDraftCapa='__CLEAR__';const inp=$('#ftCapaFile');if(inp)inp.value='';b.closest('.ft-capa-prev')?.remove();return}
   if(d.fotoEdit){haptic(10);fotoEditId=d.fotoEdit;fotoDraftCapa='';tProdutos();$('#fFoto')?.scrollIntoView({behavior:BEH(),block:'nearest'});return}
   if(d.fotoDel){haptic(10);removerFotoAlbum(d.fotoDel);return}
+  if(d.trCat){haptic(10);treinoCat=d.trCat;renderTreinos();return}
+  if(d.goAdmTreinos!==undefined){haptic(10);tab='treinos';location.hash='diretoria';return}
+  if(b.id==='trCancel'){haptic(10);treinoEditId='';tTreinos();return}
+  if(b.id==='trAddSlot'){haptic(10);const wrap=$('#trSlotsList');if(!wrap)return;if(wrap.querySelectorAll('.tr-adm-slot').length>=7)return toast('Máximo de 7 horários por modalidade.','warn');wrap.insertAdjacentHTML('beforeend',trSlotRowHtml('',''));wrap.lastElementChild?.querySelector('.tr-dia')?.focus();return}
+  if(d.trSlotDel!==undefined){haptic(10);const wrap=$('#trSlotsList'),row=b.closest('.tr-adm-slot');if(!wrap||!row)return;if(wrap.querySelectorAll('.tr-adm-slot').length<=1){row.querySelector('.tr-dia').value='';row.querySelector('.tr-hora').value='';return}row.remove();return}
+  if(d.trEdit){haptic(10);treinoEditId=d.trEdit;tTreinos();$('#fTreino')?.scrollIntoView({behavior:BEH(),block:'nearest'});return}
+  if(d.trDel){haptic(10);removerTreino(d.trDel);return}
+  if(d.trMove){haptic(10);moverTreino(d.trMove,Number(d.trDir)||0);return}
   if(d.baixa){confirmarEntregaUI(d.baixa,'',b);return}
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
   else if(d.go){haptic(10);goSec(d.go)}
@@ -4048,6 +4322,7 @@ document.addEventListener('submit',e=>{
   else if(id==='fItem')saveItem(e);
   else if(id==='fPlantao'){e.preventDefault();haptic(10);salvarPlantaoForm(false)}
   else if(id==='fFoto'){e.preventDefault();haptic(10);salvarFotoForm()}
+  else if(id==='fTreino'){e.preventDefault();haptic(10);salvarTreinoForm()}
   else if(id==='fVenda')doVenda(e);
   else if(id==='fFin')saveFin(e);
   else if(id==='fRep'){e.preventDefault();haptic(10);aplicarFiltrosRelatorio()}
