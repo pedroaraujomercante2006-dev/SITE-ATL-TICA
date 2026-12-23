@@ -418,8 +418,11 @@ section.sec{--sp:clamp(54px,6.5vw,76px);padding:var(--sp) 0;border-top:1px solid
 .lbook-frame{position:relative;width:100%;aspect-ratio:9/15;border-radius:16px;overflow:hidden;background:#07081c;border:1px solid rgba(242,194,48,.34);box-shadow:0 28px 60px rgba(2,3,16,.72),0 0 0 1px rgba(255,255,255,.05) inset}
 .lbook-vid{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .lbook-fade{position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(180deg,transparent,rgba(7,8,28,.72));pointer-events:none}
-.lbook-mute{position:absolute;right:12px;bottom:12px;z-index:2;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(11,12,44,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:background .16s ease,border-color .16s ease}
-.lbook-mute:hover{background:rgba(11,12,44,.9);border-color:rgba(242,194,48,.55)}
+.lbook-som{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(11,12,44,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .16s ease}
+.lbook-som:hover{border-color:rgba(242,194,48,.55)}
+.lbook-mute{min-height:44px;min-width:44px;padding:0 13px;border:0;border-radius:10px;background:none;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.lbook-vol{width:112px;height:44px;margin:0 14px 0 0;accent-color:var(--gold);cursor:pointer;touch-action:none}
+.lbook-vol[hidden]{display:none}
 .lbook-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .lbook-copy h2{font-size:clamp(34px,5vw,56px);line-height:.98;color:#fff;margin:0;text-wrap:balance}
 .lbook-copy h2 em{font-style:normal;color:var(--gold)}
@@ -1373,10 +1376,13 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
             muted loop playsinline preload="none"
             aria-label="Vídeo dos modelos usando os produtos oficiais da Atlética Medicina Univaço"></video>
           <div class="lbook-fade" aria-hidden="true"></div>
+          <div class="lbook-som">
           <button type="button" class="lbook-mute" id="lbookMute" aria-pressed="false" aria-label="Ativar som do vídeo">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
             <span>Ativar som</span>
           </button>
+          <input type="range" class="lbook-vol" id="lbookVol" min="0" max="100" step="5" value="60" aria-label="Volume do vídeo" hidden>
+          </div>
         </div>
         <div class="lbook-copy">
           <h2>O caimento real das <em>nossas peças</em>.</h2>
@@ -5308,7 +5314,7 @@ bindCard3d($('#card3dStage'),$('#card3d'),'p-loja',$('#card3dIosHint'));
 })();
 /* lookbook em vídeo vertical dos produtos: play/pause sob demanda e controle de som */
 (()=>{
-  const sec=$('#lbookProd'),vid=$('#lbookVid'),muteBtn=$('#lbookMute');
+  const sec=$('#lbookProd'),vid=$('#lbookVid'),muteBtn=$('#lbookMute'),vol=$('#lbookVol');
   if(!sec||!vid)return;
   let inView=false;
   const syncPlay=()=>{
@@ -5322,17 +5328,28 @@ bindCard3d($('#card3dStage'),$('#card3d'),'p-loja',$('#card3dIosHint'));
   document.addEventListener('visibilitychange',syncPlay);
   addEventListener('hashchange',syncPlay);
   if(muteBtn){
-    muteBtn.addEventListener('click',()=>{
-      haptic(10);
-      vid.muted=!vid.muted;
-      if(!vid.muted)vid.play().catch(()=>{});
+    /* começa em volume confortável; o iPhone ignora vid.volume (só os botões do aparelho mudam), então lá o controle fica escondido */
+    const VOL_INI=60;
+    vid.volume=VOL_INI/100;
+    const pintaSom=()=>{
       const on=!vid.muted;
+      vol.hidden=!on||(vid.volume===1&&+vol.value<100);
       muteBtn.setAttribute('aria-pressed',String(on));
       muteBtn.setAttribute('aria-label',on?'Silenciar vídeo':'Ativar som do vídeo');
       muteBtn.innerHTML=on
-        ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Silenciar</span>'
+        ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'+(vol.hidden?'<span>Silenciar</span>':'')
         :'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Ativar som</span>';
+    };
+    muteBtn.addEventListener('click',()=>{
+      haptic(10);
+      if(vid.muted&&+vol.value===0){vol.value=VOL_INI;vid.volume=VOL_INI/100}
+      vid.muted=!vid.muted;
+      if(!vid.muted)vid.play().catch(()=>{});
+      pintaSom();
     });
+    vol.addEventListener('input',()=>{vid.volume=vol.value/100});
+    /* no zero, ao soltar, volta para "Ativar som" */
+    vol.addEventListener('change',()=>{if(+vol.value===0){vid.muted=true;pintaSom();muteBtn.focus({preventScroll:true})}});
   }
 })();
 
