@@ -126,4 +126,36 @@ window.DADOS = {
   // ------------------------------------------------------------------
   fotosEventos: [],
 
+  // ------------------------------------------------------------------
+  // MODALIDADES ESPORTIVAS, BATERIA E CHEERLEADING (HORÁRIOS DE TREINO)
+  // Pode ser gerenciado direto na Área da Diretoria > Treinos.
+  // categoria: "esporte" | "bateria" | "cheer"
+  // horarios: [{ dia: "Terça-feira", hora: "19h30 às 21h00" }]
+  // ------------------------------------------------------------------
+  treinos: [
+    { id: "tr-futsal",   categoria: "esporte", nome: "Futsal",       naipe: "Masculino e Feminino", local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-volei",    categoria: "esporte", nome: "Vôlei",        naipe: "Masculino e Feminino", local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-handebol", categoria: "esporte", nome: "Handebol",     naipe: "Masculino e Feminino", local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-basquete", categoria: "esporte", nome: "Basquete",     naipe: "Masculino e Feminino", local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-natacao",  categoria: "esporte", nome: "Natação",      naipe: "Geral",                local: "", responsavel: "", obs: "", horarios: [] },
+    { id: "tr-bateria",  categoria: "bateria", nome: "Bateria",      naipe: "Ensaios oficiais",     local: "", responsavel: "", obs: "Aberto para calouros e veteranos.", horarios: [] },
+    { id: "tr-cheer",    categoria: "cheer",   nome: "Cheerleading", naipe: "Equipe oficial",       local: "", responsavel: "", obs: "Treinos de base, stunts e coreografias.", horarios: [] },
+  ],
+
+  // ------------------------------------------------------------------
+  // CONTATOS DAS ÁREAS DA ATLÉTICA (cartões quadrados com foto e função)
+  // Pode ser gerenciado direto na Área da Diretoria > Contatos.
+  // telefone: somente números com DDD (ex.: "31999999999")
+  // ------------------------------------------------------------------
+  contatos: [
+    { id: "ct-presidencia", area: "Presidência",         funcao: "Presidente",            nome: "", telefone: "", obs: "Assuntos gerais e institucional da Atlética.", foto: "" },
+    { id: "ct-produtos",    area: "Produtos e Loja",     funcao: "Diretoria de Produtos", nome: "", telefone: "", obs: "Coleções, tamanhos, estoque e retiradas.", foto: "" },
+    { id: "ct-financeiro",  area: "Financeiro",          funcao: "Diretoria Financeira",  nome: "", telefone: "", obs: "Pagamentos via Pix e planos Sócio Croco.", foto: "" },
+    { id: "ct-eventos",     area: "Eventos e Ingressos", funcao: "Diretoria de Eventos",  nome: "", telefone: "", obs: "Festas, lotes e titularidade de ingressos.", foto: "" },
+    { id: "ct-esportes",    area: "Esportes",            funcao: "Diretoria de Esportes", nome: "", telefone: "", obs: "Modalidades esportivas, treinos e jogos.", foto: "" },
+    { id: "ct-bateria",     area: "Bateria",             funcao: "Diretoria de Bateria",  nome: "", telefone: "", obs: "Ensaios, instrumentos e entrada na bateria.", foto: "" },
+    { id: "ct-cheer",       area: "Cheerleading",        funcao: "Diretoria de Cheer",    nome: "", telefone: "", obs: "Treinos, seletivas e equipe de cheer.", foto: "" },
+    { id: "ct-marketing",   area: "Marketing",           funcao: "Diretoria de Marketing",nome: "", telefone: "", obs: "Parcerias, divulgação e fotos dos eventos.", foto: "" },
+  ],
+
 };

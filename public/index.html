@@ -89,12 +89,13 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
 @media(prefers-reduced-motion:no-preference){.cartbtn b.pop{animation:pop .32s var(--ease)}@keyframes pop{40%{transform:scale(1.25)}}}
 .cartbtn b{position:absolute;top:-7px;right:-7px;background:var(--lime);color:var(--navy);border-radius:99px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--bg)}
 
-/* menu suspenso da Loja: mouse no computador, toque no celular */
+/* menu suspenso da barra superior: inline no computador, toque em Menu no celular */
 .dd{position:relative;display:flex}
-.dd-t{display:inline-flex;align-items:center;gap:7px}
+.dd-t{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap}
 .dd-t i{width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--ease)}
 .dd-m{position:absolute;top:100%;left:-8px;min-width:190px;padding:6px;background:var(--navy-2);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 40px rgba(3,4,20,.55);display:grid;opacity:0;visibility:hidden;transform:translateY(-4px) scale(.97);transform-origin:top left;transition:opacity .12s ease,transform .12s var(--ease),visibility 0s .12s;z-index:1}
-.dd-m a{padding:10px 12px;border-bottom:0;border-radius:6px;color:var(--ink);font-weight:600}
+.dd-m a{padding:10px 12px;border-bottom:0;border-radius:8px;color:var(--ink);font-weight:600;white-space:nowrap}
+.dd-m a[hidden]{display:none}
 .dd-m a:hover,.dd-m a:focus-visible{background:var(--card-2)}
 .dd-m a[aria-current]{color:var(--gold)}
 .dd.open .dd-m{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .2s var(--ease),visibility 0s}
@@ -103,26 +104,27 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
   .dd{display:contents}
   .dd-t{display:none}
   .dd-m{position:static;display:contents;opacity:1;visibility:visible;transform:none;background:none;border:0;box-shadow:none;padding:0}
-  .dd-m a{padding:8px 11px;border-radius:0;color:var(--mute);border-bottom:2px solid transparent}
+  .dd-m a{padding:8px 10px;border-radius:0;color:var(--mute);border-bottom:2px solid transparent}
   .dd-m a:hover,.dd-m a:focus-visible{background:transparent;color:var(--ink)}
   .dd-m a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
 }
-@media(max-width:1160px) and (min-width:1021px){nav a,.dd-m a{padding:8px 9px;font-size:14.5px}}
+@media(max-width:1240px) and (min-width:1021px){nav a,.dd-m a{padding:8px 8px;font-size:14px}}
 @media(max-width:1020px){
+  header .wrap{gap:8px;flex-wrap:nowrap;min-height:62px}
+  .brand{margin-right:auto;flex:0 1 auto;min-width:0}
+  header nav{display:flex;align-items:center;flex:none}
   .dd{position:static}
-  .dd-m{transform-origin:top center;left:0;right:0;top:100%;min-width:0;border-radius:0;border-width:1px 0;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 14px;box-shadow:0 14px 30px rgba(3,4,20,.5)}
-  .dd-m a{text-align:center;background:var(--card);padding:12px 6px}
-}
-@media(max-width:480px){.cl,.brand small{display:none}.brand span{font-size:17px}.acct,.cartbtn{padding:0 12px}}
-@media(max-width:1020px){
-  header .wrap{gap:6px}
-  .brand{margin-right:4px}header nav{margin-right:auto}header nav a{flex:none;padding:11px 10px}
-  header nav a[href="#minha-conta"]{display:none}
-  .is-staff header .wrap{padding-top:6px}
-  .is-staff header nav{order:3;width:calc(100% + 40px);margin:0 -20px;padding:0 12px;overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line)}
-  .is-staff header nav::-webkit-scrollbar{display:none}
+  .dd-m{transform-origin:top center;left:0;right:0;top:100%;min-width:0;border-radius:0 0 16px 16px;border-width:1px 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px 14px;background:rgba(11,12,44,.94);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 18px 36px rgba(3,4,20,.6)}
+  .dd-m a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;background:var(--card);border:1px solid var(--line);padding:10px 8px;font-size:14px}
+  .dd-m a[aria-current]{border-color:rgba(242,194,48,.55);background:rgba(242,194,48,.12);color:var(--gold)}
+  .dd-m a.staff-only:not([hidden]){border-color:rgba(242,194,48,.32)}
 }
 @media(max-width:560px){.brand span{display:none}}
+@media(max-width:480px){
+  .cl,.brand small{display:none}
+  .acct,.cartbtn,.dd-t{padding:0 12px}
+  .dd-m{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 14px 14px}
+}
 
 /* hero: foto real de evento com degradê escuro, parallax e selo ao vivo */
 .hero{position:relative;overflow:hidden;background:var(--navy);isolation:isolate}
@@ -349,6 +351,28 @@ section.sec{--sp:clamp(54px,6.5vw,76px);padding:var(--sp) 0;border-top:1px solid
   .card3d-body{padding:14px 16px}
   .c3d-qr{width:38px;height:38px}
 }
+/* carteirinha real do sócio em Minha conta (Cartão Black com QR Code pessoal) */
+.mc-soc-list{display:grid;gap:22px;max-width:460px}
+.mc-soc-item{display:grid;gap:12px}
+.mc-soc-stage{width:100%}
+.card3d.card3d-real{aspect-ratio:1.586/1;min-height:224px}
+.card3d.card3d-real .c3d-foot{align-items:flex-end;gap:12px}
+.card3d.card3d-real .c3d-meta{flex-wrap:wrap;gap:8px 16px;min-width:0;flex:1}
+.card3d.card3d-real .c3d-meta>div{min-width:0}
+.card3d.card3d-real .c3d-meta b{word-break:break-word}
+.c3d-qr.c3d-qr-real{width:84px;height:84px;padding:5px;border-radius:8px;background:#fff;cursor:pointer;position:relative;z-index:4;box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 0 1px rgba(242,194,48,.45);transition:transform .16s var(--ease),box-shadow .16s ease}
+.c3d-qr.c3d-qr-real img,.c3d-qr.c3d-qr-real canvas{width:100%!important;height:100%!important;display:block;border-radius:3px}
+.c3d-qr.c3d-qr-real:hover,.c3d-qr.c3d-qr-real:focus-visible{transform:scale(1.06);box-shadow:0 12px 26px rgba(0,0,0,.68),0 0 0 2px var(--gold);outline:none}
+.mc-soc-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:rgba(16,17,61,.78);border:1px solid rgba(242,194,48,.28)}
+.mc-soc-bar code{font-size:12px;color:var(--mute);word-break:break-all;letter-spacing:.03em}
+.mc-soc-bar button{min-height:38px;padding:0 14px;font-size:13px;flex:none}
+@media(max-width:440px){
+  .card3d.card3d-real{aspect-ratio:auto;min-height:216px}
+  .card3d.card3d-real .card3d-body{gap:14px}
+  .c3d-qr.c3d-qr-real{width:74px;height:74px;padding:4px}
+  .mc-soc-bar{flex-direction:column;align-items:stretch;text-align:center}
+  .mc-soc-bar button{width:100%}
+}
 
 /* banner atmosférico em vídeo: quebra visual entre Seja sócio e Ingressos */
 .vban{position:relative;width:100%;height:clamp(420px,62vh,640px);overflow:hidden;background:var(--bg);isolation:isolate;display:grid;place-items:center}
@@ -368,6 +392,47 @@ section.sec{--sp:clamp(54px,6.5vw,76px);padding:var(--sp) 0;border-top:1px solid
 }
 @media(prefers-reduced-motion:reduce){
   .vban-vid,.vban-in{transform:none!important;will-change:auto}
+}
+
+/* banner em foto de esportes: quebra visual suave entre Produtos oficiais e Modalidades e treinos */
+.pban{position:relative;width:100%;height:clamp(430px,62vh,640px);overflow:hidden;background:var(--bg);isolation:isolate;display:flex;align-items:flex-end;justify-content:center;padding:0 24px clamp(42px,6vw,74px)}
+.pban-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 16%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.78) 9%,#000 18%,#000 50%,rgba(0,0,0,.74) 68%,rgba(0,0,0,.32) 84%,rgba(0,0,0,.06) 94%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.78) 9%,#000 18%,#000 50%,rgba(0,0,0,.74) 68%,rgba(0,0,0,.32) 84%,rgba(0,0,0,.06) 94%,transparent 100%)}
+.pban-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(180deg,var(--bg) 0%,rgba(11,12,44,.22) 14%,rgba(11,12,44,.04) 36%,rgba(11,12,44,.18) 54%,rgba(11,12,44,.58) 74%,rgba(11,12,44,.88) 88%,var(--bg) 100%)}
+.pban-in{position:relative;z-index:2;text-align:center;max-width:680px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pban h2{font-size:clamp(34px,5.4vw,62px);color:#fff;line-height:.98;text-wrap:balance;text-shadow:0 12px 32px rgba(4,5,24,.75);margin:0}
+.pban h2 em{font-style:normal;color:var(--gold)}
+.pban .b-gold{margin-top:6px;min-height:46px;padding:0 24px;box-shadow:0 12px 30px rgba(3,4,20,.48)}
+.pban+#s-treinos{border-top:0;margin-top:-2px;padding-top:clamp(22px,3.5vw,42px)}
+@media(max-width:760px){
+  .pban{height:clamp(360px,54vh,480px);padding:0 18px 36px}
+  .pban-img{object-position:center 14%}
+  .pban h2{font-size:clamp(30px,9.2vw,44px)}
+}
+
+/* lookbook em vídeo vertical dos modelos acima de Produtos oficiais */
+.lbook{position:relative;padding:clamp(42px,6vw,74px) 0 clamp(24px,4vw,44px);background:radial-gradient(ellipse 60% 62% at 28% 50%,rgba(33,43,166,.26),transparent 72%),var(--bg);overflow:hidden}
+.lbook-grid{display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;max-width:960px;margin:0 auto}
+.lbook-frame{position:relative;width:100%;aspect-ratio:9/15;border-radius:16px;overflow:hidden;background:#07081c;border:1px solid rgba(242,194,48,.34);box-shadow:0 28px 60px rgba(2,3,16,.72),0 0 0 1px rgba(255,255,255,.05) inset}
+.lbook-vid{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.lbook-fade{position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(180deg,transparent,rgba(7,8,28,.72));pointer-events:none}
+.lbook-mute{position:absolute;right:12px;bottom:12px;z-index:2;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(11,12,44,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:background .16s ease,border-color .16s ease}
+.lbook-mute:hover{background:rgba(11,12,44,.9);border-color:rgba(242,194,48,.55)}
+.lbook-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.lbook-copy h2{font-size:clamp(34px,5vw,56px);line-height:.98;color:#fff;margin:0;text-wrap:balance}
+.lbook-copy h2 em{font-style:normal;color:var(--gold)}
+.lbook-copy p{margin:0;font-size:clamp(15px,1.5vw,17px);line-height:1.55;color:#cfd4f4;max-width:44ch}
+.lbook-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.lbook-acts .b-gold{min-height:46px;padding:0 22px}
+.lbook+#s-produto{border-top:0;padding-top:clamp(18px,3vw,36px)}
+@media(max-width:760px){
+  .lbook{padding:34px 0 18px}
+  .lbook-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px}
+  .lbook-frame{width:min(100%,330px);aspect-ratio:9/14.5}
+  .lbook-copy{align-items:center}
+  .lbook-copy h2{font-size:clamp(30px,9vw,42px)}
 }
 
 /* ingressos: passes físicos picotados */
@@ -458,19 +523,6 @@ section.sec{--sp:clamp(54px,6.5vw,76px);padding:var(--sp) 0;border-top:1px solid
   .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,74vw);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
   .steps::-webkit-scrollbar{display:none}
 }
-/* faq em acordeão (sanfona) antes do rodapé */
-.faq-acc{padding:52px 0}
-.acclist{display:grid;gap:10px;max-width:860px}
-.acitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s ease}
-.acitem.open{border-color:rgba(242,194,48,.42)}
-.acbtn{width:100%;min-height:54px;padding:14px 18px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;font-size:16px;font-weight:700;border-radius:0}
-.acbtn:active{transform:none}
-.acico{width:28px;height:28px;border-radius:6px;background:rgba(242,194,48,.1);border:1px solid rgba(242,194,48,.24);color:var(--gold);display:grid;place-items:center;flex:none;transition:transform .28s var(--ease),background-color .2s ease}
-.acitem.open .acico{transform:rotate(45deg);background:var(--gold);color:var(--navy)}
-.acpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
-.acitem.open .acpanel{grid-template-rows:1fr}
-.acpanel>div{overflow:hidden}
-.acpanel p{margin:0;padding:0 18px 16px;color:var(--mute);font-size:14.5px;line-height:1.55}
 
 footer{background:var(--navy-2);color:var(--mute);padding:36px 0 40px;font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:18px 28px;align-items:center}
@@ -573,6 +625,17 @@ footer .lgpd{grid-column:1/-1;font-size:13px;padding-top:16px;border-top:1px sol
 .qrfocus-st{display:inline-block;padding:4px 12px;border-radius:99px;font-size:12.5px;font-weight:800;background:#e6f9ed;color:#116b32}
 .qrfocus-st.used{background:#ffe8eb;color:#a81c2b}
 .qrfocus-code{font-size:12px;color:#626791;word-break:break-all}
+.qrf-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding-bottom:10px;border-bottom:1px solid rgba(242,194,48,.22);text-align:left}
+.qrf-brand[hidden]{display:none}
+.qrfocus-card.qrf-black{position:relative;overflow:hidden;background:radial-gradient(125% 115% at 88% 6%,#1c2142 0%,#080a16 52%,#04050b 100%);color:#fff;border:1px solid rgba(242,194,48,.52);box-shadow:0 28px 68px rgba(0,0,0,.78),0 0 0 1px rgba(255,255,255,.06) inset}
+.qrfocus-card.qrf-black::before{content:"";position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(125deg,rgba(255,255,255,.025) 0 2px,transparent 2px 6px);pointer-events:none}
+.qrfocus-card.qrf-black>*{position:relative;z-index:1}
+.qrfocus-card.qrf-black h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(120deg,#fff 20%,var(--gold-2) 65%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:2px}
+.qrfocus-card.qrf-black .qrfocus-qr{padding:12px;background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.55),0 0 0 1px rgba(242,194,48,.35)}
+.qrfocus-card.qrf-black .qrfocus-nm{color:#fff;text-transform:uppercase;letter-spacing:.06em;font-size:16px}
+.qrfocus-card.qrf-black .qrfocus-meta{color:#b4b8e2}
+.qrfocus-card.qrf-black .qrfocus-code{color:#8e93c4}
+.qrfocus-card.qrf-black .qrfocus-st{background:rgba(159,210,44,.14);color:var(--lime);border:1px solid rgba(159,210,44,.38)}
 .qrfocus-acts{display:flex;gap:10px;width:100%}
 .qrfocus-acts button{flex:1;min-height:46px}
 .result{border-radius:var(--r);padding:24px;text-align:center;color:#fff;margin-top:16px}
@@ -817,6 +880,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   .rep-print-foot{display:block!important;margin-top:16px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:10.5px;color:#475569;text-align:right}
 }
 .rep-print-foot{display:none}
+/* aba sócios na diretoria */
+.soc-adm-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.soc-adm-hd h3{font-size:24px;margin:0}
+.soc-adm-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.soc-adm-acts button{min-height:42px;padding:0 15px;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
+.soc-adm-filters{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(170px,1fr) minmax(145px,.8fr);gap:10px;margin-bottom:14px;align-items:end}
+.soc-adm-filters label{margin-top:0;font-size:12px;color:var(--mute)}
+.soc-adm-filters select,.soc-adm-filters input{min-height:42px}
+.soc-code{font-size:11.5px;color:var(--mute);letter-spacing:.02em;white-space:nowrap}
+@media(max-width:760px){
+  .soc-adm-filters{grid-template-columns:1fr}
+  .soc-adm-acts{width:100%}
+  .soc-adm-acts button{flex:1 1 160px;justify-content:center}
+}
 /* tela de abertura relâmpago (preloader 1x por sessão) */
 .splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(ellipse 68% 54% at 50% 46%,rgba(33,43,166,.34),rgba(11,12,44,.98) 72%),#0b0c2c;transition:opacity .28s var(--ease),transform .32s var(--ease);pointer-events:auto}
 .splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
@@ -919,7 +996,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
   button:active:not(:disabled){transform:none}.dd-m,.modal .box,.card .pic,.card3d,.mq-track{transform:none!important}
   .drawer{transition:visibility 0s .2s,opacity .2s ease;opacity:0}.drawer.on{opacity:1;transition:visibility 0s,opacity .2s ease}
-  .resbar-fill,.rewbar-fill,.acpanel,.acico,.splash{transition:none}
+  .resbar-fill,.rewbar-fill,.splash{transition:none}
   .gflash.ok,.gflash.bad{opacity:.85}
   .toast,.toast.on{transform:translateX(-50%)}}
 
@@ -948,7 +1025,7 @@ html.lenis,html.lenis body{height:auto}
 .atabs:has(button:nth-child(2)[aria-selected=true])::before{transform:translateX(calc(100% + 4px))}
 .atabs button{position:relative;z-index:1;transition:color .25s ease}
 .atabs button[aria-selected=true]{background:transparent}
-.prod-subtabs button,.sz,.tabs button,nav a,.acbtn{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .16s var(--ease)}
+.prod-subtabs button,.sz,.tabs button,nav a{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .16s var(--ease)}
 @media(prefers-reduced-motion:no-preference){
   .resbar,.rewbar{animation:fluIn .34s var(--ease)}
   .prod-subtabs:not([hidden]),#gateOn:not([hidden]),#cam:not([hidden]){animation:fluIn .32s var(--ease)}
@@ -961,22 +1038,11 @@ html.lenis,html.lenis body{height:auto}
   @keyframes vtIn{from{opacity:0;transform:translateY(8px)}}
 }
 
-/* fluxo contínuo da página inicial + barra inferior mobile */
+/* fluxo contínuo da página inicial */
 #s-socio{padding-bottom:clamp(48px,5.5vw,68px)}
 #s-socio+.vban{margin-top:0}
 .vban+#s-ingresso{border-top:0;padding-top:clamp(44px,5vw,64px)}
 #s-produto{position:relative}
-.mbar{display:none}
-@media(max-width:760px){
-  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(11,12,44,.94);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px}
-  @media(prefers-reduced-transparency:reduce){.mbar{background:var(--navy-2);backdrop-filter:none}}
-  .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:4px 2px;border-radius:8px;border-bottom:0;font-size:11.5px;font-weight:700;color:var(--mute);text-decoration:none;letter-spacing:.01em}
-  .mbar a svg{flex:none;opacity:.82;transition:transform .2s var(--ease),opacity .2s ease}
-  .mbar a[aria-current]{color:var(--gold);background:rgba(242,194,48,.1)}
-  .mbar a[aria-current] svg{opacity:1;transform:translateY(-1px)}
-  footer{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
-  .toast{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
-}
 
 /* ingressos: data e local em destaque, preço avulso x sócio, estoque claro */
 .pass-when{display:grid;gap:12px;padding:14px;border-radius:10px;background:rgba(11,12,44,.52);border:1px solid var(--line)}
@@ -1036,6 +1102,79 @@ header{top:env(safe-area-inset-top)}
 }
 @media(max-width:360px){#g-produto .vtag{font-size:9.5px;letter-spacing:0;padding:2px 5px}}
 
+/* modalidades esportivas, bateria e cheerleading (abaixo de Produtos oficiais) */
+.treinos-sec{background:linear-gradient(180deg,var(--bg) 0%,rgba(15,17,58,.36) 32%,rgba(11,12,44,.12) 100%);border-top:0}
+.treinos-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tr-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.tr-tabs button{min-height:42px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s var(--ease)}
+.tr-tabs button small{margin-left:6px;font-size:12px;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}
+.tr-tabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.tr-tabs button[aria-selected="true"] small{opacity:.85}
+@media(hover:hover){.tr-tabs button:not([aria-selected="true"]):hover{border-color:rgba(242,194,48,.48);color:var(--ink)}}
+.tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.tr-card{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:transform .2s var(--ease),border-color .2s ease}
+@media(hover:hover){.tr-card:hover{transform:translateY(-2px);border-color:rgba(242,194,48,.45)}}
+.tr-top{display:flex;flex-direction:column;gap:5px}
+.tr-kicker{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--gold-2);letter-spacing:.01em}
+.tr-kicker .tr-sep{color:var(--mute);opacity:.6}
+.tr-kicker .tr-naipe{color:var(--mute);font-weight:600}
+.tr-card h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:25px;line-height:1.06;letter-spacing:.01em;margin:0;color:var(--ink);text-wrap:balance}
+.tr-slots{display:flex;flex-direction:column}
+.tr-slot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35}
+.tr-slot-day{font-weight:700;color:var(--ink)}
+.tr-slot-time{font-weight:700;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.tr-empty-slot{padding:10px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.tr-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.tr-meta-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tr-meta-row b{color:var(--ink);font-weight:700}
+.tr-obs{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.tr-adm-slots{display:grid;gap:8px;margin-top:6px}
+.tr-adm-slot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tr-adm-slot input{flex:1 1 160px;min-width:130px;margin:0}
+.tr-adm-slot .tr-slot-rm{flex:none;min-height:40px;padding:0 12px;color:var(--bad)}
+.tr-adm-list{display:grid;gap:10px;margin-top:16px}
+.tr-adm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:var(--r);background:var(--field);border:1px solid var(--line);flex-wrap:wrap}
+.tr-adm-info{flex:1 1 240px;min-width:0}
+.tr-adm-info .tr-adm-kicker{font-size:12px;font-weight:700;color:var(--gold-2)}
+.tr-adm-info b{display:block;font-size:15px;color:var(--ink);line-height:1.25;margin-top:2px}
+.tr-adm-info small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.4;font-variant-numeric:tabular-nums}
+.tr-adm-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media(max-width:520px){.tr-grid{grid-template-columns:1fr}.tr-slot{flex-direction:column;gap:2px}.tr-slot-time{text-align:left}}
+
+/* contatos das áreas da atlética (cartões quadrados com foto e função) */
+.contatos-sec{background:radial-gradient(ellipse 68% 54% at 50% 0%,rgba(242,194,48,.07),transparent 68%),linear-gradient(180deg,rgba(15,17,58,.48),rgba(11,12,44,.15));border-top:1px solid var(--line)}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+.ct-card{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .22s var(--ease),border-color .2s ease,box-shadow .22s var(--ease)}
+@media(hover:hover){.ct-card:hover{transform:translateY(-3px);border-color:rgba(242,194,48,.48);box-shadow:0 14px 32px rgba(0,0,0,.32)}}
+.ct-photo{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;background:radial-gradient(circle at 50% 34%,rgba(242,194,48,.14),rgba(15,17,58,.96) 72%);border-bottom:1px solid var(--line)}
+.ct-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;transition:transform .45s var(--ease)}
+@media(hover:hover){.ct-card:hover .ct-photo img{transform:scale(1.03)}}
+.ct-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(11,12,44,.52) 100%);pointer-events:none}
+.ct-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:var(--gold-2)}
+.ct-ph-ini{width:68px;height:68px;border-radius:14px;display:grid;place-items:center;background:rgba(242,194,48,.12);border:1px solid rgba(242,194,48,.28);font-family:Anton,Impact,sans-serif;font-size:28px;letter-spacing:.04em;color:var(--gold)}
+.ct-ph span{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.ct-body{display:flex;flex-direction:column;gap:8px;padding:16px;flex:1}
+.ct-top{display:flex;flex-direction:column;gap:3px}
+.ct-area{font-size:12px;font-weight:700;color:var(--gold-2);letter-spacing:.02em}
+.ct-card h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.08;letter-spacing:.01em;margin:0;color:var(--ink);text-wrap:balance}
+.ct-card h3.ct-mute{color:var(--mute)}
+.ct-role{margin:0;font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
+.ct-role.ct-mute{color:var(--mute);font-weight:600}
+.ct-phone{font-size:14.5px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.01em;margin:2px 0 0}
+.ct-phone.ct-mute{font-size:13px;font-weight:600;color:var(--mute)}
+.ct-obs{margin:0;font-size:13px;line-height:1.45;color:var(--mute);flex:1}
+.ct-acts{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ct-wa{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;color:var(--gold);text-decoration:none;min-height:36px;transition:color .18s ease}
+.ct-wa svg{flex:none;transition:transform .2s var(--ease)}
+@media(hover:hover){.ct-wa:hover{color:var(--gold-2)}.ct-wa:hover svg{transform:translate(2px,-2px)}}
+.ct-pending{font-size:12.5px;color:var(--mute)}
+.ct-foto-prev{display:flex;align-items:center;gap:12px;margin-top:8px}
+.ct-foto-prev img{width:68px;height:68px;object-fit:cover;object-position:center 20%;border-radius:10px;border:1px solid var(--line)}
+.ct-adm-thumb{width:54px;height:54px;border-radius:10px;overflow:hidden;flex:none;background:var(--navy-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-family:Anton,Impact,sans-serif;font-size:20px}
+.ct-adm-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+@media(max-width:520px){.ct-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ct-body{padding:12px}.ct-card h3{font-size:19px}.ct-role{font-size:13px}.ct-phone{font-size:13px}.ct-acts{flex-direction:column;align-items:stretch}.ct-acts .mini{width:100%}}
+@media(max-width:360px){.ct-grid{grid-template-columns:1fr}}
+
 /* fotos dos eventos (abaixo de Produtos oficiais) */
 .fotos-sec{background:radial-gradient(ellipse 70% 55% at 85% 10%,rgba(242,194,48,.07),transparent 65%),linear-gradient(180deg,rgba(15,17,58,.45),transparent)}
 .fotos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:18px}
@@ -1086,19 +1225,11 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
   .b-ghost:hover,button:not([class]):hover{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06)),var(--glass-bg);border-color:rgba(255,255,255,.34)}
 }
 .close{border-radius:99px}
-/* celular: barra de baixo de vidro, presa embaixo (sem vão), cantos de cima arredondados */
-@media(max-width:760px){
-  .mbar{left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;border:1px solid var(--glass-edge);border-bottom:0;
-    background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 60%),rgba(11,12,44,.8);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 -10px 30px rgba(2,3,16,.45)}
-  .mbar a{border-radius:14px;min-height:48px}
-  .mbar a[aria-current]{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
-}
 @media(prefers-reduced-transparency:reduce){
-  header,.mbar,.b-ghost,button:not([class]),.close,.hero .ctas .b-ghost{background:var(--navy-2);-webkit-backdrop-filter:none;backdrop-filter:none}
+  header,.dd-m,.b-ghost,button:not([class]),.close,.hero .ctas .b-ghost{background:var(--navy-2);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  header,.mbar{background:rgba(11,12,44,.96)}
+  header,.dd-m{background:rgba(11,12,44,.96)}
   .b-ghost,button:not([class]),.close{background:var(--card-2)}
 }
 /* links do login: texto simples, sem caixa de vidro em volta */
@@ -1121,17 +1252,19 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
     <a class="brand" href="#loja"><img src="logo.webp" alt="Logo da Atlética Medicina Univaço"><span>Atlética Medicina<small>Univaço · Crocs Store</small></span></a>
     <nav aria-label="Páginas">
       <div class="dd" id="dd">
-        <a href="#loja" data-r="loja" class="dd-t" id="ddT" aria-haspopup="true" aria-expanded="false" aria-controls="ddM">Loja<i aria-hidden="true"></i></a>
+        <button type="button" class="dd-t b-ghost" id="ddT" aria-haspopup="true" aria-expanded="false" aria-controls="ddM">Menu<i aria-hidden="true"></i></button>
         <div class="dd-m" id="ddM">
           <a href="#socios" data-r="loja" data-s="s-socio">Sócios</a>
           <a href="#ingressos" data-r="loja" data-s="s-ingresso">Ingressos</a>
           <a href="#produtos" data-r="loja" data-s="s-produto">Produtos</a>
+          <a href="#treinos" data-r="loja" data-s="s-treinos">Treinos</a>
           <a href="#fotos" data-r="loja" data-s="s-fotos">Fotos</a>
+          <a href="#contatos" data-r="loja" data-s="s-contatos">Contatos</a>
+          <a href="#minha-conta" data-r="minha-conta">Minha conta</a>
+          <a href="#portaria" data-r="portaria" class="staff-only" hidden>Portaria</a>
+          <a href="#diretoria" data-r="diretoria" class="staff-only" hidden>Diretoria</a>
         </div>
       </div>
-      <a href="#minha-conta" data-r="minha-conta">Minha conta</a>
-      <a href="#portaria" data-r="portaria" class="staff-only" hidden>Portaria</a>
-      <a href="#diretoria" data-r="diretoria" class="staff-only" hidden>Diretoria</a>
     </nav>
     <button class="b-ghost acct" id="acctBtn">Entrar</button><button class="b-gold cartbtn" id="openCart" aria-label="Abrir carrinho"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="vertical-align:-4px"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cl"> Carrinho</span> <b id="cartCount">0</b></button>
   </div>
@@ -1231,6 +1364,29 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
       <div class="mq-group"><b>Crocs Store</b><i></i><span>Coleção oficial 2027</span><i></i><b>Desconto Sócio Croco</b><i></i><span>Tudo no Pix</span><i></i><b>Vista o Crocodilo</b><i></i><span>A.A.A.M.U.</span><i></i></div>
     </div>
   </div>
+  <section class="lbook" id="lbookProd" aria-label="Ensaio oficial com os produtos da A.A.A.M.U.">
+    <div class="wrap">
+      <div class="lbook-grid rv">
+        <div class="lbook-frame">
+          <video class="lbook-vid" id="lbookVid"
+            src="assets/aistudio/video-ensaio.mp4" poster="assets/aistudio/video-ensaio-capa.webp"
+            muted loop playsinline preload="none"
+            aria-label="Vídeo dos modelos usando os produtos oficiais da Atlética Medicina Univaço"></video>
+          <div class="lbook-fade" aria-hidden="true"></div>
+          <button type="button" class="lbook-mute" id="lbookMute" aria-pressed="false" aria-label="Ativar som do vídeo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <span>Ativar som</span>
+          </button>
+        </div>
+        <div class="lbook-copy">
+          <h2>O caimento real das <em>nossas peças</em>.</h2>
+          <div class="lbook-acts">
+            <button type="button" class="b-gold" data-go="s-produto">Ver produtos abaixo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="sec" id="s-produto"><div class="wrap">
     <div class="sec-h rv"><h2>Produtos oficiais</h2><p>Escolha entre coleções sob encomenda (sem risco de esgotar) ou peças em estoque para pronta entrega.</p></div>
     <div class="pmode-tabs rv" role="tablist" aria-label="Formato de venda dos produtos">
@@ -1264,6 +1420,22 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
       <div class="sk-card" aria-hidden="true"><div class="sk-b sk-pic"></div><div class="sk-b sk-h"></div><div class="sk-b sk-sm"></div><div class="sk-b sk-btn"></div></div>
     </div>
   </div></section>
+  <section class="pban" id="pbanEsporte" aria-label="Esportes da Atlética Medicina Univaço">
+    <img class="pban-img" src="assets/aistudio/esporte_e2826403.webp" alt="Atletas da Atlética em quadra" loading="lazy" decoding="async">
+    <div class="pban-scrim" aria-hidden="true"></div>
+    <div class="pban-in rv">
+      <h2>Raça em <em>quadra</em> e na arquibancada.</h2>
+      <button type="button" class="b-gold" data-go="s-treinos">Ver horários de treino</button>
+    </div>
+  </section>
+  <section class="sec treinos-sec" id="s-treinos"><div class="wrap">
+    <div class="sec-h rv treinos-head">
+      <div><h2>Modalidades e treinos</h2><p>Dias, horários e locais de treino das equipes esportivas, da Bateria e do Cheerleading da A.A.A.M.U.</p></div>
+      <div id="trAdmAct"></div>
+    </div>
+    <div class="tr-tabs rv" id="trTabs" role="tablist" aria-label="Filtrar treinos por categoria"></div>
+    <div id="g-treinos" class="rv"></div>
+  </div></section>
   <section class="sec fotos-sec" id="s-fotos"><div class="wrap">
     <div class="sec-h rv"><h2>Fotos dos eventos</h2><p>Reviva as festas, jogos e rolês da A.A.A.M.U. Acesse os álbuns oficiais abaixo.</p></div>
     <div id="g-fotos" class="rv"></div>
@@ -1293,30 +1465,12 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
       </li>
     </ol>
   </div></section>
-  <section class="sec faq-acc" id="s-faq"><div class="wrap">
-    <div class="sec-h rv"><h2>Perguntas frequentes</h2><p>Respostas rápidas sobre retirada, ingressos e benefícios de Sócio Croco.</p></div>
-    <div class="acclist rvg" id="faqList">
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-1" data-faq><span>Como retiro meu produto da Crocs Store?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-1"><div><p>Os produtos são feitos sob encomenda. Assim que o lote chegar na faculdade, avisamos no Instagram @atleticamedunivaco e na sua conta, e você tem até 30 dias para retirar com a diretoria apresentando seu nome ou pedido.</p></div></div>
-      </div>
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-2" data-faq><span>Posso transferir meu ingresso para outra pessoa?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-2"><div><p>Cada QR Code é nominal e validado junto ao documento com foto na portaria. Se precisar alterar a titularidade antes do evento, fale com a diretoria no Instagram ou WhatsApp oficial informando o código do pedido.</p></div></div>
-      </div>
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-3" data-faq><span>Como funciona o desconto de Sócio Croco?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-3"><div><p>Quem já é Sócio Croco ativo — ou adiciona um plano de sócio no mesmo carrinho — recebe o valor com desconto automaticamente nos ingressos e produtos elegíveis antes mesmo de gerar o Pix.</p></div></div>
-      </div>
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-4" data-faq><span>O que acontece se o tempo de reserva de 15 minutos acabar?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-4"><div><p>Enquanto o relógio está rodando, seus itens ficam bloqueados para ninguém comprar na sua frente. Se o tempo zerar sem pagamento confirmado, eles voltam automaticamente para o estoque da loja e você pode montar o carrinho novamente.</p></div></div>
-      </div>
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-5" data-faq><span>Preciso imprimir o ingresso ou a carteirinha?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-5"><div><p>Não precisa imprimir nada. Basta abrir a aba Minha conta no celular, tocar no ingresso para abrir o Modo Foco no QR Code em tela cheia e mostrar na portaria com um documento com foto.</p></div></div>
-      </div>
+  <section class="sec contatos-sec" id="s-contatos"><div class="wrap">
+    <div class="sec-h rv treinos-head">
+      <div><h2>Contatos da Atlética</h2><p>Fale diretamente com a pessoa responsável por cada área da A.A.A.M.U.</p></div>
+      <div id="ctAdmAct"></div>
     </div>
+    <div id="g-contatos" class="rv"></div>
   </div></section>
   <section class="grito" id="s-grito" aria-label="Grito da atlética"><div class="wrap">
     <img class="grito-logo" src="logo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -1373,12 +1527,6 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
   <button type="button" class="b-ghost pwa-btn" id="pwaInstallBtn" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Instalar app</span></button>
   <div class="lgpd">Usamos seu nome, e-mail e WhatsApp (se você informar) só para seus pedidos, ingressos e plano sócio, conforme a LGPD. <a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a></div>
 </div></footer>
-<nav class="mbar" aria-label="Navegação rápida">
-  <a href="#socios" data-r="loja" data-s="s-socio"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Sócios</span></a>
-  <a href="#ingressos" data-r="loja" data-s="s-ingresso"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/><path d="M13 6v12" stroke-dasharray="2 3"/></svg><span>Ingressos</span></a>
-  <a href="#produtos" data-r="loja" data-s="s-produto"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Produtos</span></a>
-  <a href="#minha-conta" data-r="minha-conta"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><span>Conta</span></a>
-</nav>
 
 <!-- carrinho -->
 <div class="scrim" id="scrim"></div>
@@ -1392,7 +1540,17 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
 <div class="modal" id="modal" data-lenis-prevent role="dialog" aria-modal="true"><div class="box" id="mSheet"><div class="sheet-hd" id="sheetHd" aria-hidden="true"><span class="sheet-bar"></span></div><div id="mBox" tabindex="-1"></div></div></div>
 <div class="qrfocus" id="qrFocus" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="qrfEv" tabindex="-1">
   <div class="qrfocus-in">
-    <div class="qrfocus-card">
+    <div class="qrfocus-card" id="qrfCard">
+      <div class="qrf-brand" id="qrfBrand" hidden>
+        <div class="c3d-brand">
+          <img src="logo.webp" alt="">
+          <div><b>A.A.A.M.U.</b><span>Medicina Univaço</span></div>
+        </div>
+        <div class="c3d-chip">
+          <svg width="26" height="20" viewBox="0 0 28 22" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="20" rx="4" stroke="rgba(242,194,48,.7)" stroke-width="1.4" fill="rgba(242,194,48,.14)"/><path d="M1 8h8M1 14h8M19 8h8M19 14h8M9 1v20M19 1v20" stroke="rgba(242,194,48,.55)" stroke-width="1.2"/></svg>
+          <span class="c3d-tag">Black</span>
+        </div>
+      </div>
       <span class="qrfocus-st" id="qrfSt">Válido para 1 entrada</span>
       <h2 id="qrfEv"></h2>
       <div class="qrfocus-qr" id="qrfQr"></div>
@@ -1577,7 +1735,7 @@ function seed(){
     {id:rid(6),tipo:'saida',cat:'Marketing',forma:'Pix',valor:220,data:m+'08',desc:'Impulsionamento Instagram (exemplo)'},
     {id:rid(6),tipo:'saida',cat:'Outros',forma:'Dinheiro',valor:90,data:m+'09',desc:'Material da portaria (exemplo)'}
   ];
-  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''},fotos:Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[]};
+  return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''},fotos:Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[],treinos:Array.isArray(D.treinos)?D.treinos.map(x=>({...x,horarios:Array.isArray(x.horarios)?x.horarios.map(h=>({...h})):[]})):[],contatos:Array.isArray(D.contatos)?D.contatos.map(x=>({...x})):[]};
 }
 const TEST_TICKETS=[
   {code:'ING-MJUQU9V3DC4CC9U6',orderId:'P-TESTE',nome:'Ana Beatriz Lima',evento:'Calourada 2027/1 · 1º lote',usado:false,teste:true},
@@ -1603,7 +1761,7 @@ if(sb||!S||!S.items)S=seed();
 if(sb)S.fin=[];
 // se o arquivo dados.js mudou, os itens da loja passam a seguir o arquivo
 if(S.dadosAssin!==ASSIN){S.items=seed().items;S.dadosAssin=ASSIN}
-S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;S.plantao??={data:'',horario:'',local:''};if(!Array.isArray(S.fotos))S.fotos=Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[];
+S.customers??=[];S.members??=[];S.pickups??=[];S.me??=null;S.plantao??={data:'',horario:'',local:''};if(!Array.isArray(S.fotos))S.fotos=Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[];if(!Array.isArray(S.treinos))S.treinos=Array.isArray(D.treinos)?D.treinos.map(x=>({...x,horarios:Array.isArray(x.horarios)?x.horarios.map(h=>({...h})):[]})):[];if(!Array.isArray(S.contatos))S.contatos=Array.isArray(D.contatos)?D.contatos.map(x=>({...x})):[];
 let cart={};
 const save=()=>{if(sb)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não deu para salvar neste navegador (memória cheia?).')}};
 if(!sb&&(!S.tickets.some(t=>t.teste)||!S.pickups.some(p=>p.teste)))addTestTickets();
@@ -1772,7 +1930,7 @@ async function dbConta(){
   for(const r of [o,t,s,f,eq,pk])if(r.error)throw r.error;
   S.orders=o.data.map(mapOrder);
   S.tickets=t.data.map(x=>{const i=item(x.item_id);return {code:x.codigo,orderId:x.pedido_id,itemId:x.item_id,nome:x.nome,evento:x.evento,data:i?.data||'',hora:i?.hora||'',local:i?.local||'',usado:!!x.usado_em,usadoEm:ms(x.usado_em)}});
-  S.members=s.data.map(x=>({code:x.codigo,customerId:x.cliente_id,orderId:x.pedido_id,nome:x.nome,plano:x.plano,validade:DT(x.validade)}));
+  S.members=s.data.map(x=>({code:x.codigo,customerId:x.cliente_id,orderId:x.pedido_id,nome:x.nome,plano:x.plano,validade:DT(x.validade),validadeIso:String(x.validade||'').slice(0,10),criadoEm:ms(x.criado_em)}));
   S.fin=f.data.map(x=>({id:x.id,tipo:x.tipo,cat:x.categoria,forma:x.forma,valor:+x.valor,data:String(x.data).slice(0,10),desc:x.descricao,auto:x.automatico}));
   S.equipe=eq.data;
   S.pickups=pk.data.map(x=>({code:x.codigo,orderId:x.pedido_id,customerId:x.cliente_id,nome:x.nome,itens:x.itens||[],status:x.status,criadoEm:ms(x.criado_em),retiradoEm:ms(x.retirado_em)}));
@@ -1837,6 +1995,73 @@ async function dbFotos(){
     }
   }catch(e){}
 }
+const TR_CATS={esporte:'Modalidade esportiva',bateria:'Bateria',cheer:'Cheerleading'};
+const TR_CAT_TABS=[['todos','Todos'],['esporte','Esportes'],['bateria','Bateria'],['cheer','Cheerleading']];
+function normTreino(x,idx=0){
+  const nome=String(x?.nome||'').trim().replace(/\s+/g,' ').slice(0,80);
+  if(!nome)return null;
+  const rawCat=String(x?.categoria||'esporte').trim().toLowerCase();
+  const categoria=['esporte','bateria','cheer'].includes(rawCat)?rawCat:'esporte';
+  const rawId=String(x?.id||'').trim().replace(/[^A-Za-z0-9_-]/g,'').slice(0,36);
+  const horarios=(Array.isArray(x?.horarios)?x.horarios:[]).slice(0,7).map(h=>({
+    dia:String(h?.dia||'').trim().replace(/\s+/g,' ').slice(0,40),
+    hora:String(h?.hora||'').trim().replace(/\s+/g,' ').slice(0,40)
+  })).filter(h=>h.dia||h.hora);
+  return {
+    id:rawId||('tr-'+(idx+1)),
+    categoria,
+    nome,
+    naipe:String(x?.naipe||'').trim().replace(/\s+/g,' ').slice(0,60),
+    local:String(x?.local||'').trim().replace(/\s+/g,' ').slice(0,120),
+    responsavel:String(x?.responsavel||'').trim().replace(/\s+/g,' ').slice(0,80),
+    obs:String(x?.obs||'').trim().replace(/\s+/g,' ').slice(0,220),
+    horarios
+  };
+}
+async function dbTreinos(){
+  try{
+    const {data,error}=await sb.from('configuracoes').select('valor').eq('chave','treinos_modalidades').maybeSingle();
+    if(!error&&Array.isArray(data?.valor)){
+      S.treinos=data.valor.map((x,k)=>normTreino(x,k)).filter(Boolean);
+    }else if(!error&&!data){
+      S.treinos=(Array.isArray(D.treinos)?D.treinos:[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+    }
+  }catch(e){}
+}
+function normContato(x,idx=0){
+  const area=String(x?.area||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const funcao=String(x?.funcao||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const nome=String(x?.nome||'').trim().replace(/\s+/g,' ').slice(0,80);
+  if(!nome&&!funcao&&!area)return null;
+  const rawId=String(x?.id||'').trim().replace(/[^A-Za-z0-9_-]/g,'').slice(0,36);
+  const tel=String(x?.telefone||'').replace(/\D/g,'').slice(0,11);
+  return {
+    id:rawId||('ct-'+(idx+1)),
+    area,
+    funcao,
+    nome,
+    telefone:(tel.length>=10&&tel.length<=11)?tel:'',
+    obs:String(x?.obs||'').trim().replace(/\s+/g,' ').slice(0,180),
+    foto:safeFotoCapa(x?.foto||'')
+  };
+}
+function ctInitials(c){
+  const src=(c.nome||c.funcao||c.area||'').trim();
+  const parts=src.split(/\s+/).filter(Boolean);
+  if(!parts.length)return '';
+  if(parts.length===1)return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
+async function dbContatos(){
+  try{
+    const {data,error}=await sb.from('configuracoes').select('valor').eq('chave','contatos_atletica').maybeSingle();
+    if(!error&&Array.isArray(data?.valor)){
+      S.contatos=data.valor.map((x,k)=>normContato(x,k)).filter(Boolean);
+    }else if(!error&&!data){
+      S.contatos=(Array.isArray(D.contatos)?D.contatos:[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+    }
+  }catch(e){}
+}
 function redesenhar(){
   renderNav();renderAcctBtn();
   if(curPage==='loja')renderShop();else if(curPage==='minha-conta')renderConta();else if(curPage==='portaria')renderGate();else if(curPage==='diretoria')renderAdm();
@@ -1861,7 +2086,7 @@ function abrirOffline(){
 async function carregar(){
   let deu=true;
   try{
-    await Promise.all([dbSessao(),dbPlantao(),dbFotos()]);await dbItens();await dbConta();
+    await Promise.all([dbSessao(),dbPlantao(),dbFotos(),dbTreinos(),dbContatos()]);await dbItens();await dbConta();
     semNet=0;lojaErro=false;if(sess)guardarOffline();else apagarOffline();
   }catch(e){
     deu=false;console.error(e);if(!lojaPronta)lojaErro=true;
@@ -2068,6 +2293,24 @@ async function salvarFotosDb(list){
     return {ok:false,msg:dbErr(error)};
   }
   S.fotos=Array.isArray(data)?data.map((x,k)=>normFotoAlbum(x,k)).filter(Boolean):list;
+  return {ok:true};
+}
+async function salvarTreinosDb(list){
+  const {data,error}=await sb.rpc('salvar_treinos',{p_treinos:list});
+  if(error){
+    if(isMissingRpc(error))return {ok:false,msg:'Execute o código SQL de Treinos no Supabase para salvar no servidor.'};
+    return {ok:false,msg:dbErr(error)};
+  }
+  S.treinos=Array.isArray(data)?data.map((x,k)=>normTreino(x,k)).filter(Boolean):list;
+  return {ok:true};
+}
+async function salvarContatosDb(list){
+  const {data,error}=await sb.rpc('salvar_contatos',{p_contatos:list});
+  if(error){
+    if(isMissingRpc(error))return {ok:false,msg:'Execute o código SQL de Contatos no Supabase para salvar no servidor.'};
+    return {ok:false,msg:dbErr(error)};
+  }
+  S.contatos=Array.isArray(data)?data.map((x,k)=>normContato(x,k)).filter(Boolean):list;
   return {ok:true};
 }
 async function saveItemDb(){
@@ -2392,7 +2635,41 @@ function renderConta(){
   const pk=(S.pickups||[]).filter(p=>ords.some(o=>o.id===p.orderId)||p.customerId===c.id).sort((a,b)=>(a.status==='retirado')-(b.status==='retirado'));
   const pl=nextPlantao();
   const badge={pago:'st-ok',aguardando:'st-wait',expirado:'st-out'};
-  el.innerHTML=`${semNet?`<div class="panel" role="status" style="border-color:var(--gold)"><b>Você está sem internet.</b><p class="note" style="margin:4px 0 0">Estes são os ingressos salvos neste aparelho em ${new Date(semNet).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}. O QR funciona normalmente na portaria.</p></div>`:''}<h2 class="h3">Carteirinha de sócio</h2>${mem.length?mem.map((m,k)=>`<div class="carteira"><div><img class="lg" src="logo.webp" alt=""><h3>Sócio Croco</h3><div class="nm">${esc(m.nome)}</div><small>${esc(m.plano)}</small><small>${socioValido(m)?'Válida até':'Venceu em'} ${esc(m.validade)}</small></div><div class="qrbox" id="mq${k}"></div></div>`).join(''):`<div class="panel"><p style="margin:0">Você ainda não é sócio. <a href="#socios">Ver planos</a></p></div>`}
+  el.innerHTML=`${semNet?`<div class="panel" role="status" style="border-color:var(--gold)"><b>Você está sem internet.</b><p class="note" style="margin:4px 0 0">Estes são os ingressos salvos neste aparelho em ${new Date(semNet).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}. O QR funciona normalmente na portaria.</p></div>`:''}<h2 class="h3">Carteirinha de sócio</h2>${mem.length?`<div class="mc-soc-list">${mem.map((m,k)=>`<div class="mc-soc-item">
+    <div class="card3d-stage mc-soc-stage" id="mcCardStage${k}">
+      <div class="card3d card3d-real" id="mcCard${k}" aria-label="Carteirinha digital Sócio Croco Black de ${esc(m.nome)}">
+        <div class="card3d-holo" aria-hidden="true"></div>
+        <div class="card3d-glare" aria-hidden="true"></div>
+        <div class="card3d-body">
+          <div class="c3d-top">
+            <div class="c3d-brand">
+              <img src="logo.webp" alt="">
+              <div><b>A.A.A.M.U.</b><span>Medicina Univaço</span></div>
+            </div>
+            <div class="c3d-chip">
+              <svg width="28" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="20" rx="4" stroke="rgba(242,194,48,.7)" stroke-width="1.4" fill="rgba(242,194,48,.14)"/><path d="M1 8h8M1 14h8M19 8h8M19 14h8M9 1v20M19 1v20" stroke="rgba(242,194,48,.55)" stroke-width="1.2"/></svg>
+              <span class="c3d-tag">Black</span>
+            </div>
+          </div>
+          <div class="c3d-mid">
+            <div class="c3d-title">SÓCIO CROCO</div>
+            <span class="c3d-nm">${esc(m.nome)}</span>
+          </div>
+          <div class="c3d-foot">
+            <div class="c3d-meta">
+              <div><small>${socioValido(m)?'Validade':'Venceu em'}</small><b>${esc(m.validade)}</b></div>
+              <div><small>Plano</small><b><i class="c3d-dot" aria-hidden="true"></i>${esc(m.plano)}</b></div>
+            </div>
+            <div class="c3d-qr c3d-qr-real" id="mq${k}" data-qrfocus="${esc(m.code)}" role="button" tabindex="0" aria-label="Ampliar QR Code da carteirinha Sócio Croco"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mc-soc-bar">
+      <code>${esc(m.code)}</code>
+      <button type="button" class="b-gold" data-qrfocus="${esc(m.code)}">Foco no QR</button>
+    </div>
+  </div>`).join('')}</div><p class="note">Toque no QR Code do cartão Black ou em "Foco no QR" para ampliar na hora de validar descontos e benefícios.</p>`:`<div class="panel"><p style="margin:0">Você ainda não é sócio. <a href="#socios">Ver planos</a></p></div>`}
    <h2 class="h3">Meus ingressos</h2>${tk.length?`<div class="tickets">${tk.map((t,k)=>`<div class="ticket${t.usado?' used':''}"><h3>${esc(t.evento)}</h3><div>${esc(t.nome)}</div><div class="qrbox" id="tq${k}" data-qrfocus="${esc(t.code)}" role="button" tabindex="0" aria-label="Ampliar QR Code de ${esc(t.evento)}"></div><code>${esc(t.code)}</code><b>${t.usado?'Já usado na portaria':'Válido para 1 entrada'}</b><div class="tk-acts"><button type="button" class="b-gold" data-qrfocus="${esc(t.code)}">Foco no QR</button><button type="button" class="b-ghost" data-ics="${esc(t.code)}">Calendário</button></div></div>`).join('')}</div><p class="note">Toque no QR Code para abrir em tela cheia na portaria. Cada ingresso vale uma entrada só.</p>`:'<div class="panel"><p style="margin:0">Nenhum ingresso ainda.</p></div>'}
    <h2 class="h3">Retirada de produtos (QR Code)</h2>
    ${pk.length?`<div class="pickups">${pk.map((p,k)=>{
@@ -2434,7 +2711,7 @@ function renderConta(){
    <label class="chk"><input type="checkbox" id="dWaOk" ${c.waOk?'checked':''}>Quero receber o aviso de compra no WhatsApp</label><p class="err" id="dErr"></p>
    <div class="row" style="margin-top:12px"><button class="b-royal">Salvar</button><button type="button" class="b-ghost" id="custOut">Sair</button><button type="button" class="b-ghost" style="color:var(--bad)" id="custDel">Excluir minha conta</button></div>
    <p class="note">Excluir apaga seus dados pessoais. Os registros de venda ficam sem nome, como pede a LGPD para a contabilidade.</p></form>`;
-  mem.forEach((m,k)=>qr($('#mq'+k),m.code,130));
+  mem.forEach((m,k)=>{qr($('#mq'+k),m.code,160);bindCard3d($('#mcCardStage'+k),$('#mcCard'+k),'p-minha-conta')});
   tk.forEach((t,k)=>qr($('#tq'+k),t.code,170));
   pk.forEach((p,k)=>qr($('#pq'+k),p.code,164));
 }
@@ -2541,10 +2818,24 @@ function downloadTicketIcs(code){
 function openQrFocus(code){
   const t=S.tickets.find(x=>x.code===code);
   const p=!t&&(S.pickups||[]).find(x=>x.code===code);
-  if(!t&&!p)return;
+  const mb=!t&&!p&&(S.members||[]).find(x=>x.code===code);
+  if(!t&&!p&&!mb)return;
   haptic(10);
-  const qEl=$('#qrFocus'),st=$('#qrfSt'),icsBtn=$('#qrfIcs');
-  if(p){
+  const qEl=$('#qrFocus'),card=$('#qrfCard'),brand=$('#qrfBrand'),st=$('#qrfSt'),icsBtn=$('#qrfIcs');
+  card?.classList.toggle('qrf-black',!!mb);
+  if(brand)brand.hidden=!mb;
+  if(mb){
+    $('#qrfEv').textContent='SÓCIO CROCO';
+    $('#qrfNm').textContent=mb.nome;
+    $('#qrfMeta').textContent=`${mb.plano} · Válida até ${mb.validade}`;
+    $('#qrfCode').textContent=mb.code;
+    st.textContent='Sócio Croco ativo';
+    st.classList.remove('used');
+    icsBtn.dataset.code='';
+    icsBtn.dataset.plantao='';
+    icsBtn.hidden=true;
+    qr($('#qrfQr'),mb.code,Math.min(250,Math.max(190,innerWidth-120)));
+  }else if(p){
     const done=p.status==='retirado';
     $('#qrfEv').textContent='Retirada · '+p.orderId;
     $('#qrfNm').textContent=p.nome;
@@ -2725,13 +3016,59 @@ function renderShop(){
         ${btn}
         </div></article>`}).join(''):(s==='ingresso'?'<div class="panel empty"><b>Nenhum ingresso à venda agora.</b><p class="note">Os próximos lotes são anunciados no Instagram @atleticamedunivaco.</p></div>':s==='produto'?'<div class="panel empty"><b>Nenhum produto nesta aba agora.</b></div>':'');
   }
+  renderTreinos();
   renderFotos();
+  renderContatos();
   syncCartCount();
   saveCart();
 }
 function syncCartCount(){
   const qtd=Object.values(cart).reduce((a,b)=>a+b,0);
   {const c=$('#cartCount'),old=+c.textContent||0;c.textContent=qtd;if(qtd>old){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}$('#cartCount').hidden=!qtd;$('#openCart').setAttribute('aria-label',qtd?`Abrir carrinho, ${qtd} ${qtd===1?'item':'itens'}`:'Abrir carrinho');
+}
+let treinoCat='todos';
+function renderTreinos(){
+  const el=$('#g-treinos'),tabsEl=$('#trTabs'),actEl=$('#trAdmAct');if(!el)return;
+  const list=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const canManage=can('produtos')||can('pedidos')||can('usuarios');
+  if(actEl)actEl.innerHTML=canManage?`<button type="button" class="mini b-ghost" data-go-adm-treinos>Gerenciar horários</button>`:'';
+  if(tabsEl){
+    tabsEl.innerHTML=TR_CAT_TABS.map(([k,lbl])=>{
+      const cnt=k==='todos'?list.length:list.filter(x=>x.categoria===k).length;
+      return `<button type="button" role="tab" aria-selected="${treinoCat===k}" data-tr-cat="${k}">${lbl}<small>${cnt}</small></button>`;
+    }).join('');
+  }
+  const filtered=treinoCat==='todos'?list:list.filter(x=>x.categoria===treinoCat);
+  if(!filtered.length){
+    el.innerHTML=`<div class="fotos-empty">
+      <div class="fotos-empty-in">
+        <span class="fotos-empty-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div>
+          <h3>${list.length?'Nenhum treino nesta categoria ainda':'Horários de treinos em breve'}</h3>
+          <p>${list.length?'Selecione outra aba acima ou aguarde a diretoria publicar novos horários.':'Assim que a diretoria definir os dias e horários de cada modalidade, da Bateria e do Cheerleading, a grade oficial aparece aqui.'}</p>
+        </div>
+      </div>
+      ${canManage?`<button type="button" class="b-gold" data-go-adm-treinos>Cadastrar horários</button>`:''}
+    </div>`;
+    return;
+  }
+  el.innerHTML=`<div class="tr-grid">${filtered.map(t=>{
+    const catLbl=TR_CATS[t.categoria]||'Modalidade esportiva';
+    const slotsHtml=t.horarios.length
+      ?t.horarios.map(h=>`<div class="tr-slot"><span class="tr-slot-day">${esc(h.dia||'Dia a definir')}</span><span class="tr-slot-time">${esc(h.hora||'Horário a definir')}</span></div>`).join('')
+      :`<div class="tr-empty-slot">Horários a definir pela diretoria</div>`;
+    const metaRows=[];
+    metaRows.push(`<div class="tr-meta-row"><b>Local:</b> <span>${esc(t.local||'A confirmar')}</span></div>`);
+    if(t.responsavel)metaRows.push(`<div class="tr-meta-row"><b>Responsável:</b> <span>${esc(t.responsavel)}</span></div>`);
+    return `<article class="tr-card">
+      <div class="tr-top">
+        <div class="tr-kicker"><span>${esc(catLbl)}</span>${t.naipe?`<span class="tr-sep" aria-hidden="true">·</span><span class="tr-naipe">${esc(t.naipe)}</span>`:''}</div>
+        <h3>${esc(t.nome)}</h3>
+      </div>
+      <div class="tr-slots">${slotsHtml}</div>
+      <div class="tr-meta">${metaRows.join('')}${t.obs?`<p class="tr-obs">${esc(t.obs)}</p>`:''}</div>
+    </article>`;
+  }).join('')}</div>`;
 }
 function renderFotos(){
   const el=$('#g-fotos');if(!el)return;
@@ -2766,6 +3103,54 @@ function renderFotos(){
         <span class="foto-cta"><span>Acessar fotos do evento</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
       </div>
     </a>`;
+  }).join('')}</div>`;
+}
+function renderContatos(){
+  const el=$('#g-contatos'),actEl=$('#ctAdmAct');if(!el)return;
+  const list=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const canManage=can('produtos')||can('pedidos')||can('usuarios');
+  if(actEl)actEl.innerHTML=canManage?`<button type="button" class="mini b-ghost" data-go-adm-contatos>Gerenciar contatos</button>`:'';
+  if(!list.length){
+    el.innerHTML=`<div class="fotos-empty">
+      <div class="fotos-empty-in">
+        <span class="fotos-empty-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div>
+          <h3>Equipe e contatos em breve</h3>
+          <p>Assim que os integrantes e números de cada área forem cadastrados pela diretoria, os cartões com foto e função aparecem aqui.</p>
+        </div>
+      </div>
+      ${canManage?`<button type="button" class="b-gold" data-go-adm-contatos>Cadastrar contatos</button>`:''}
+    </div>`;
+    return;
+  }
+  el.innerHTML=`<div class="ct-grid">${list.map(c=>{
+    const telFmt=c.telefone?maskWa(c.telefone):'';
+    const waHref=c.telefone?`https://wa.me/55${c.telefone}`:'';
+    const ini=ctInitials(c);
+    const labelAlt=c.nome||c.funcao||c.area;
+    const roleTxt=c.funcao||c.area||'Função a definir';
+    const showArea=c.area&&c.area.toLowerCase()!==roleTxt.toLowerCase();
+    return `<article class="ct-card">
+      <div class="ct-photo">
+        ${c.foto
+          ?`<img src="${esc(c.foto)}" alt="${esc(labelAlt)}" loading="lazy" referrerpolicy="no-referrer">`
+          :`<div class="ct-ph" aria-hidden="true"><div class="ct-ph-ini">${ini?esc(ini):'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>'}</div><span>Foto em breve</span></div>`}
+      </div>
+      <div class="ct-body">
+        <div class="ct-top">
+          ${showArea?`<span class="ct-area">${esc(c.area)}</span>`:''}
+          <h3 class="${c.nome?'':'ct-mute'}">${esc(c.nome||'Responsável a definir')}</h3>
+          <p class="ct-role ${(c.funcao||c.area)?'':'ct-mute'}">${esc(roleTxt)}</p>
+        </div>
+        <p class="ct-phone ${telFmt?'':'ct-mute'}">${esc(telFmt||'WhatsApp a definir')}</p>
+        ${c.obs?`<p class="ct-obs">${esc(c.obs)}</p>`:''}
+        <div class="ct-acts">
+          ${waHref
+            ?`<a class="ct-wa" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer" aria-label="Chamar ${esc(labelAlt)} no WhatsApp (nova aba)"><span>WhatsApp</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><button type="button" class="mini b-ghost" data-ct-copy="${esc(telFmt)}">Copiar</button>`
+            :`<span class="ct-pending">Contato em breve</span>`}
+        </div>
+      </div>
+    </article>`;
   }).join('')}</div>`;
 }
 const cartSubtotal=()=>Object.keys(cart).reduce((a,k)=>{const it=item(k);return a+(it?cart[k]*unitPrice(it):0)},0);
@@ -2956,7 +3341,7 @@ function confirmPay(o,forma){
   for(const x of o.itens){const i=item(x.id);if(i&&i.estoque!=null&&!isEncomenda(i)){i.estoque=Math.max(0,i.estoque-x.qtd);const t=sz(x.id);if(t&&i.tamanhos)i.tamanhos[t]=Math.max(0,(+i.tamanhos[t]||0)-x.qtd)}}
   o.status='pago';o.pagoEm=Date.now();
   for(const x of o.itens){const i=item(x.id);if(i&&i.sec==='ingresso')for(let k=0;k<x.qtd;k++)S.tickets.push({code:'ING-'+rid(16),orderId:o.id,itemId:i.id,nome:o.nome,evento:x.nome,data:i.data||'',hora:i.hora||'',local:i.local||'',usado:false})}
-  for(const x of o.itens){const i=item(x.id);if(i&&i.sec==='socio'){const y=new Date().getFullYear()+(new Date().getMonth()>=10?1:0);S.members.push({code:'SOC-'+rid(16),customerId:o.customerId||null,orderId:o.id,nome:o.nome,plano:x.nome,validade:/anual/i.test(x.nome)?'31/12/'+y:'30/06/'+y})}}
+  for(const x of o.itens){const i=item(x.id);if(i&&i.sec==='socio'){const y=new Date().getFullYear()+(new Date().getMonth()>=10?1:0);const anual=/anual/i.test(x.nome);S.members.push({code:'SOC-'+rid(16),customerId:o.customerId||null,orderId:o.id,nome:o.nome,plano:x.nome,validade:anual?'31/12/'+y:'30/06/'+y,validadeIso:anual?y+'-12-31':y+'-06-30',criadoEm:o.pagoEm||Date.now()})}}
   const phys=o.itens.filter(x=>item(x.id)?.sec==='produto').map(x=>({id:x.id,qtd:x.qtd,nome:x.nome,tipoVenda:isEncomenda(item(x.id))?'encomenda':'estoque'}));
   if(o.brinde)phys.push({id:'brinde',qtd:1,nome:o.brinde,brinde:true,tipoVenda:'estoque'});
   if(phys.length){
@@ -3125,11 +3510,11 @@ function renderAdm(){
       <div class="acc">${USERS.map(u=>`<button type="button" data-login="${u.email}">${esc(u.nome)}<small>${esc(u.email)} · pode: ${ROLES[u.role].pode.map(p=>({produtos:'produtos',estoque:'estoque',venda:'venda manual',financeiro:'financeiro',pedidos:'pedidos',portaria:'portaria',usuarios:'usuários'}[p])).join(', ')}</small></button>`).join('')}</div></form>`;
     return;
   }
-  const tabs=[['estoque','Estoque'],['produtos','Produtos'],['relatorio','Relatório de produtos'],['venda','Venda manual'],['financeiro','Financeiro'],['pedidos','Pedidos e sócios'],['ingressos','Ingressos'],['usuarios','Equipe']].filter(([k])=>k==='relatorio'?can('produtos')||can('financeiro'):k==='ingressos'?can('pedidos')||can('portaria'):can(k));
+  const tabs=[['estoque','Estoque'],['produtos','Produtos'],['socios','Sócios'],['treinos','Treinos'],['contatos','Contatos'],['relatorio','Relatório de produtos'],['venda','Venda manual'],['financeiro','Financeiro'],['pedidos','Pedidos'],['ingressos','Ingressos'],['usuarios','Equipe']].filter(([k])=>k==='relatorio'?can('produtos')||can('financeiro'):k==='ingressos'?can('pedidos')||can('portaria'):k==='socios'?can('pedidos'):(k==='treinos'||k==='contatos')?can('produtos')||can('pedidos')||can('usuarios'):can(k));
   if(!tabs.some(t=>t[0]===tab))tab=tabs[0]?.[0];
   el.innerHTML=`<div class="who"><span>Logado como <b>${esc(S.user.nome)}</b> (${esc(ROLES[S.user.role].nome)})</span><span>${sb?'':'<button class="mini b-ghost" id="reset">Zerar dados de exemplo</button> '}<button class="mini b-ghost" id="logout">Sair</button></span></div>
    <div class="tabs" role="tablist">${tabs.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}</button>`).join('')}</div><div id="tabBody"></div>`;
-  ({estoque:tEstoque,produtos:tProdutos,relatorio:tRelatorio,venda:tVenda,financeiro:tFin,pedidos:tPedidos,ingressos:tIngressos,usuarios:tUsuarios}[tab]||(()=>{}))();
+  ({estoque:tEstoque,produtos:tProdutos,socios:tSocios,treinos:tTreinos,contatos:tContatos,relatorio:tRelatorio,venda:tVenda,financeiro:tFin,pedidos:tPedidos,ingressos:tIngressos,usuarios:tUsuarios}[tab]||(()=>{}))();
 }
 function status(i){if(isEncomenda(i))return['Sob encomenda',''];if(i.estoque==null)return['Sem limite',''];if(i.estoque<=0)return['Esgotado','st-out'];if(i.estoque<=5)return['Baixo','st-low'];return['OK','st-ok']}
 function tEstoque(){
@@ -3238,6 +3623,254 @@ async function removerFotoAlbum(id){
   if(fotoEditId===id){fotoEditId='';fotoDraftCapa=''}
   renderAdm();renderFotos();
   toast('Álbum removido.');
+}
+let treinoEditId='';
+function trSlotRowHtml(dia='',hora=''){
+  return `<div class="tr-adm-slot">
+    <input class="tr-dia" list="trDiasList" maxlength="40" placeholder="Dia (ex.: Terça-feira ou Terça e Quinta)" value="${esc(dia)}">
+    <input class="tr-hora" maxlength="40" placeholder="Horário (ex.: 19h30 às 21h00)" value="${esc(hora)}">
+    <button type="button" class="mini b-ghost tr-slot-rm" data-tr-slot-del aria-label="Remover horário">×</button>
+  </div>`;
+}
+function tTreinos(){
+  const list=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const ed=treinoEditId?list.find(x=>x.id===treinoEditId):null;
+  if(treinoEditId&&!ed)treinoEditId='';
+  const slots=ed&&ed.horarios.length?ed.horarios:[{dia:'',hora:''}];
+  const nEsp=list.filter(x=>x.categoria==='esporte').length;
+  const nBat=list.filter(x=>x.categoria==='bateria').length;
+  const nChe=list.filter(x=>x.categoria==='cheer').length;
+  $('#tabBody').innerHTML=`<div class="kpis">
+     <div class="kpi"><span>Total de modalidades</span><b>${list.length}</b></div>
+     <div class="kpi"><span>Esportes</span><b>${nEsp}</b></div>
+     <div class="kpi"><span>Bateria</span><b>${nBat}</b></div>
+     <div class="kpi"><span>Cheerleading</span><b>${nChe}</b></div>
+   </div>
+   <form class="panel pl-cfg" id="fTreino" novalidate>
+     <div class="pl-cfg-hd"><h3>${ed?`Editar: ${esc(ed.nome)}`:'Adicionar modalidade ou treino'}</h3><span class="st ${ed?'st-wait':'st-ok'}">${ed?'Editando':'Novo cadastro'}</span></div>
+     <p class="note" style="margin:0 0 12px">Cadastre ou atualize os horários das modalidades esportivas, da Bateria e do Cheerleading. As alterações aparecem na hora na página inicial, logo abaixo de <b>Produtos oficiais</b>.</p>
+     <div class="row">
+       <div><label for="trCat" style="margin-top:0">Categoria</label><select id="trCat">
+         <option value="esporte" ${(!ed||ed.categoria==='esporte')?'selected':''}>Modalidade esportiva</option>
+         <option value="bateria" ${ed?.categoria==='bateria'?'selected':''}>Bateria</option>
+         <option value="cheer" ${ed?.categoria==='cheer'?'selected':''}>Cheerleading</option>
+       </select></div>
+       <div><label for="trNome" style="margin-top:0">Nome da modalidade / grupo</label><input id="trNome" maxlength="80" placeholder="Ex.: Futsal, Vôlei, Bateria, Cheerleading" value="${esc(ed?.nome||'')}" required></div>
+       <div><label for="trNaipe" style="margin-top:0">Naipe / Turma (opcional)</label><input id="trNaipe" maxlength="60" placeholder="Ex.: Masculino, Feminino, Misto, Oficial" value="${esc(ed?.naipe||'')}"></div>
+     </div>
+     <div class="row">
+       <div><label for="trLocal">Local do treino</label><input id="trLocal" maxlength="120" placeholder="Ex.: Quadra Poliesportiva · Univaço" value="${esc(ed?.local||'')}"></div>
+       <div><label for="trResp">Responsável / Contato (opcional)</label><input id="trResp" maxlength="80" placeholder="Ex.: Diretoria de Esportes · @atletica" value="${esc(ed?.responsavel||'')}"></div>
+     </div>
+     <div style="margin-top:12px">
+       <div class="pl-cfg-hd" style="margin-bottom:4px"><label style="margin:0">Dias e horários de treino</label><button type="button" class="mini b-ghost" id="trAddSlot">+ Adicionar dia/horário</button></div>
+       <datalist id="trDiasList"><option value="Segunda-feira"><option value="Terça-feira"><option value="Quarta-feira"><option value="Quinta-feira"><option value="Sexta-feira"><option value="Sábado"><option value="Domingo"><option value="Segunda e Quarta"><option value="Terça e Quinta"></datalist>
+       <div class="tr-adm-slots" id="trSlotsList">${slots.map(s=>trSlotRowHtml(s.dia,s.hora)).join('')}</div>
+       <p class="note" style="margin:6px 0 0">Deixe em branco para exibir "Horários a definir pela diretoria". Você pode incluir até 7 horários na mesma modalidade.</p>
+     </div>
+     <label for="trObs">Observações (opcional)</label>
+     <input id="trObs" maxlength="220" placeholder="Ex.: Aberto para calouros · Levar tênis de quadra e garrafa de água" value="${esc(ed?.obs||'')}">
+     <p class="err" id="trErr"></p>
+     <div class="row" style="margin-top:12px;align-items:center">
+       <button type="submit" class="b-gold">${ed?'Salvar alterações':'Adicionar modalidade'}</button>
+       ${ed?'<button type="button" class="b-ghost" id="trCancel">Cancelar edição</button>':''}
+     </div>
+   </form>
+   <div class="panel" style="margin-top:16px">
+     <h3 style="font-size:22px;margin:0 0 4px">Modalidades e treinos publicados</h3>
+     <p class="note" style="margin:0">Clique em <b>Editar</b> para atualizar os horários de qualquer modalidade, ou use as setas para mudar a ordem na página inicial.</p>
+     ${list.length?`<div class="tr-adm-list">${list.map((t,idx)=>{
+       const hrsTxt=t.horarios.length?t.horarios.map(h=>[h.dia,h.hora].filter(Boolean).join(' · ')).join(' | '):'Horários a definir';
+       return `<div class="tr-adm-row">
+         <div class="tr-adm-info">
+           <span class="tr-adm-kicker">${esc(TR_CATS[t.categoria]||'Modalidade esportiva')}${t.naipe?` · ${esc(t.naipe)}`:''}</span>
+           <b>${esc(t.nome)}</b>
+           <small>${esc(hrsTxt)}${t.local?` · Local: ${esc(t.local)}`:''}</small>
+         </div>
+         <div class="tr-adm-acts">
+           ${idx>0?`<button type="button" class="mini b-ghost" data-tr-move="${esc(t.id)}" data-tr-dir="-1" aria-label="Subir ${esc(t.nome)}">↑</button>`:''}
+           ${idx<list.length-1?`<button type="button" class="mini b-ghost" data-tr-move="${esc(t.id)}" data-tr-dir="1" aria-label="Descer ${esc(t.nome)}">↓</button>`:''}
+           <button type="button" class="mini b-royal" data-tr-edit="${esc(t.id)}">Editar</button>
+           <button type="button" class="mini b-ghost" style="color:var(--bad)" data-tr-del="${esc(t.id)}">Remover</button>
+         </div>
+       </div>`;
+     }).join('')}</div>`:'<p class="note" style="margin:12px 0 0">Nenhuma modalidade cadastrada ainda. Use o formulário acima para começar.</p>'}
+   </div>`;
+}
+async function salvarTreinoForm(){
+  const rawCat=String($('#trCat')?.value||'esporte').trim().toLowerCase();
+  const categoria=['esporte','bateria','cheer'].includes(rawCat)?rawCat:'esporte';
+  const nome=String($('#trNome')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const naipe=String($('#trNaipe')?.value||'').trim().replace(/\s+/g,' ').slice(0,60);
+  const local=String($('#trLocal')?.value||'').trim().replace(/\s+/g,' ').slice(0,120);
+  const responsavel=String($('#trResp')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const obs=String($('#trObs')?.value||'').trim().replace(/\s+/g,' ').slice(0,220);
+  if(!nome){if($('#trErr'))$('#trErr').textContent='Informe o nome da modalidade ou grupo (ex.: Futsal, Bateria, Cheerleading).';return}
+  const horarios=[...document.querySelectorAll('#trSlotsList .tr-adm-slot')].slice(0,7).map(r=>({
+    dia:String(r.querySelector('.tr-dia')?.value||'').trim().replace(/\s+/g,' ').slice(0,40),
+    hora:String(r.querySelector('.tr-hora')?.value||'').trim().replace(/\s+/g,' ').slice(0,40)
+  })).filter(h=>h.dia||h.hora);
+  if($('#trErr'))$('#trErr').textContent='';
+  const cur=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const prev=treinoEditId?cur.find(x=>x.id===treinoEditId):null;
+  const slug=nome.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'treino';
+  const entry={id:prev?prev.id:('tr-'+slug+'-'+rid(4).toLowerCase()).slice(0,36),categoria,nome,naipe,local,responsavel,obs,horarios};
+  const next=prev?cur.map(x=>x.id===prev.id?entry:x):[...cur,entry];
+  if(sb){
+    const btn=$('#fTreino button[type="submit"]');if(btn)btn.disabled=true;
+    const res=await salvarTreinosDb(next);
+    if(btn&&document.body.contains(btn))btn.disabled=false;
+    if(!res.ok){if($('#trErr'))$('#trErr').textContent=res.msg;return}
+  }else{
+    S.treinos=next;save();
+  }
+  const wasEdit=!!prev;
+  treinoEditId='';
+  renderAdm();renderTreinos();
+  toast(wasEdit?'Horários atualizados na página inicial!':'Modalidade adicionada em Modalidades e treinos!','ok');
+}
+async function removerTreino(id){
+  const cur=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const next=cur.filter(x=>x.id!==id);
+  if(sb){
+    const res=await salvarTreinosDb(next);
+    if(!res.ok)return toast(res.msg,'warn');
+  }else{
+    S.treinos=next;save();
+  }
+  if(treinoEditId===id)treinoEditId='';
+  renderAdm();renderTreinos();
+  toast('Modalidade removida.');
+}
+async function moverTreino(id,dir){
+  const cur=(S.treinos||[]).map((x,k)=>normTreino(x,k)).filter(Boolean);
+  const i=cur.findIndex(x=>x.id===id),j=i+dir;
+  if(i<0||j<0||j>=cur.length)return;
+  const next=[...cur];[next[i],next[j]]=[next[j],next[i]];
+  if(sb){
+    const res=await salvarTreinosDb(next);
+    if(!res.ok)return toast(res.msg,'warn');
+  }else{
+    S.treinos=next;save();
+  }
+  renderAdm();renderTreinos();
+}
+let contatoEditId='',contatoDraftFoto='';
+function tContatos(){
+  const list=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const ed=contatoEditId?list.find(x=>x.id===contatoEditId):null;
+  if(contatoEditId&&!ed){contatoEditId='';contatoDraftFoto=''}
+  const fotoVal=contatoDraftFoto==='__CLEAR__'?'':(contatoDraftFoto||(ed?.foto||''));
+  const ativos=list.filter(c=>c.telefone).length;
+  const comFoto=list.filter(c=>c.foto).length;
+  $('#tabBody').innerHTML=`<div class="kpis">
+     <div class="kpi"><span>Pessoas cadastradas</span><b>${list.length}</b></div>
+     <div class="kpi pos"><span>Com foto</span><b>${comFoto}</b></div>
+     <div class="kpi"><span>Com WhatsApp ativo</span><b>${ativos}</b></div>
+   </div>
+   <form class="panel pl-cfg" id="fContato" novalidate>
+     <div class="pl-cfg-hd"><h3>${ed?`Editar: ${esc(ed.nome||ed.funcao||ed.area)}`:'Adicionar pessoa / contato'}</h3><span class="st ${ed?'st-wait':'st-ok'}">${ed?'Editando':'Novo contato'}</span></div>
+     <p class="note" style="margin:0 0 12px">Cadastre a foto, o nome, a função e o WhatsApp de cada pessoa da diretoria. Cada contato aparece como um cartão quadrado na seção <b>Contatos da Atlética</b> no final da página.</p>
+     <div class="row">
+       <div><label for="ctNome" style="margin-top:0">Nome da pessoa</label><input id="ctNome" maxlength="80" placeholder="Ex.: Maria Clara" value="${esc(ed?.nome||'')}"></div>
+       <div><label for="ctFuncao" style="margin-top:0">Função / Cargo</label><input id="ctFuncao" list="ctFuncoesList" maxlength="80" placeholder="Ex.: Presidente, Diretora de Produtos" value="${esc(ed?.funcao||'')}">
+         <datalist id="ctFuncoesList"><option value="Presidente"><option value="Vice-Presidente"><option value="Diretoria de Produtos"><option value="Diretoria Financeira"><option value="Diretoria de Eventos"><option value="Diretoria de Esportes"><option value="Diretoria de Bateria"><option value="Diretoria de Cheer"><option value="Diretoria de Marketing"><option value="Diretoria Social"></datalist>
+       </div>
+       <div><label for="ctArea" style="margin-top:0">Área da Atlética</label><input id="ctArea" list="ctAreasList" maxlength="80" placeholder="Ex.: Produtos e Loja, Esportes, Bateria" value="${esc(ed?.area||'')}">
+         <datalist id="ctAreasList"><option value="Presidência"><option value="Vice-Presidência"><option value="Produtos e Loja"><option value="Financeiro"><option value="Eventos e Ingressos"><option value="Esportes"><option value="Bateria"><option value="Cheerleading"><option value="Marketing"><option value="Social"></datalist>
+       </div>
+     </div>
+     <div class="row">
+       <div><label for="ctTel">WhatsApp / Telefone com DDD</label><input id="ctTel" inputmode="tel" maxlength="16" placeholder="(31) 99999-9999" value="${esc(maskWa(ed?.telefone||''))}"></div>
+       <div style="flex:2 1 260px"><label for="ctObs">Descrição curta (opcional)</label><input id="ctObs" maxlength="180" placeholder="Ex.: Dúvidas sobre pedidos, tamanhos e retiradas nos plantões" value="${esc(ed?.obs||'')}"></div>
+     </div>
+     <div class="row" style="align-items:flex-end">
+       <div><label for="ctFotoFile">Foto da pessoa (recorte quadrado automático)</label><input id="ctFotoFile" type="file" accept="image/*"></div>
+       ${fotoVal?`<div class="ct-foto-prev"><img src="${esc(fotoVal)}" alt=""><button type="button" class="mini b-ghost" id="ctFotoClear">Remover foto</button></div>`:''}
+     </div>
+     <p class="err" id="ctErr"></p>
+     <div class="row" style="margin-top:12px;align-items:center">
+       <button type="submit" class="b-gold">${ed?'Salvar alterações':'Adicionar contato'}</button>
+       ${ed?'<button type="button" class="b-ghost" id="ctCancel">Cancelar edição</button>':''}
+     </div>
+   </form>
+   <div class="panel" style="margin-top:16px">
+     <h3 style="font-size:22px;margin:0 0 4px">Contatos publicados no site</h3>
+     <p class="note" style="margin:0">Clique em <b>Editar</b> para adicionar foto, nome, função e número de cada pessoa, ou use as setas para mudar a ordem dos cartões.</p>
+     ${list.length?`<div class="tr-adm-list">${list.map((c,idx)=>{
+       const telTxt=c.telefone?maskWa(c.telefone):'WhatsApp a definir';
+       const subParts=[c.funcao,c.area].filter((v,i,a)=>v&&a.findIndex(x=>x.toLowerCase()===v.toLowerCase())===i);
+       const ini=ctInitials(c);
+       return `<div class="tr-adm-row">
+         <div class="ct-adm-thumb">${c.foto?`<img src="${esc(c.foto)}" alt="">`:esc(ini||'·')}</div>
+         <div class="tr-adm-info">
+           <span class="tr-adm-kicker">${esc(subParts.join(' · ')||'Área a definir')}</span>
+           <b>${esc(c.nome||'Responsável a definir')}</b>
+           <small>${esc(telTxt)}${c.obs?` · ${esc(c.obs)}`:''}</small>
+         </div>
+         <div class="tr-adm-acts">
+           ${idx>0?`<button type="button" class="mini b-ghost" data-ct-move="${esc(c.id)}" data-ct-dir="-1" aria-label="Subir ${esc(c.nome||c.area)}">↑</button>`:''}
+           ${idx<list.length-1?`<button type="button" class="mini b-ghost" data-ct-move="${esc(c.id)}" data-ct-dir="1" aria-label="Descer ${esc(c.nome||c.area)}">↓</button>`:''}
+           <button type="button" class="mini b-royal" data-ct-edit="${esc(c.id)}">Editar</button>
+           <button type="button" class="mini b-ghost" style="color:var(--bad)" data-ct-del="${esc(c.id)}">Remover</button>
+         </div>
+       </div>`;
+     }).join('')}</div>`:'<p class="note" style="margin:12px 0 0">Nenhum contato cadastrado ainda. Use o formulário acima para adicionar o primeiro.</p>'}
+   </div>`;
+}
+async function salvarContatoForm(){
+  const area=String($('#ctArea')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const funcao=String($('#ctFuncao')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const nome=String($('#ctNome')?.value||'').trim().replace(/\s+/g,' ').slice(0,80);
+  const telefone=String($('#ctTel')?.value||'').replace(/\D/g,'');
+  const obs=String($('#ctObs')?.value||'').trim().replace(/\s+/g,' ').slice(0,180);
+  if(!nome&&!funcao&&!area){if($('#ctErr'))$('#ctErr').textContent='Informe pelo menos o nome, a função ou a área da pessoa.';return}
+  if(telefone&&(telefone.length<10||telefone.length>11)){if($('#ctErr'))$('#ctErr').textContent='Informe um telefone válido com DDD (10 ou 11 dígitos), ou deixe em branco.';return}
+  if($('#ctErr'))$('#ctErr').textContent='';
+  const cur=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const prev=contatoEditId?cur.find(x=>x.id===contatoEditId):null;
+  const foto=contatoDraftFoto==='__CLEAR__'?'':(contatoDraftFoto||(prev?.foto||''));
+  const baseSlug=(nome||funcao||area).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'contato';
+  const entry={id:prev?prev.id:('ct-'+baseSlug+'-'+rid(4).toLowerCase()).slice(0,36),area,funcao,nome,telefone,obs,foto};
+  const next=prev?cur.map(x=>x.id===prev.id?entry:x):[...cur,entry];
+  if(sb){
+    const btn=$('#fContato button[type="submit"]');if(btn)btn.disabled=true;
+    const res=await salvarContatosDb(next);
+    if(btn&&document.body.contains(btn))btn.disabled=false;
+    if(!res.ok){if($('#ctErr'))$('#ctErr').textContent=res.msg;return}
+  }else{
+    S.contatos=next;save();
+  }
+  const wasEdit=!!prev;
+  contatoEditId='';contatoDraftFoto='';
+  renderAdm();renderContatos();
+  toast(wasEdit?'Contato atualizado na página inicial!':'Contato adicionado na seção Contatos da Atlética!','ok');
+}
+async function removerContato(id){
+  const cur=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const next=cur.filter(x=>x.id!==id);
+  if(sb){
+    const res=await salvarContatosDb(next);
+    if(!res.ok)return toast(res.msg,'warn');
+  }else{
+    S.contatos=next;save();
+  }
+  if(contatoEditId===id){contatoEditId='';contatoDraftFoto=''}
+  renderAdm();renderContatos();
+  toast('Contato removido.');
+}
+async function moverContato(id,dir){
+  const cur=(S.contatos||[]).map((x,k)=>normContato(x,k)).filter(Boolean);
+  const i=cur.findIndex(x=>x.id===id),j=i+dir;
+  if(i<0||j<0||j>=cur.length)return;
+  const next=[...cur];[next[i],next[j]]=[next[j],next[i]];
+  if(sb){
+    const res=await salvarContatosDb(next);
+    if(!res.ok)return toast(res.msg,'warn');
+  }else{
+    S.contatos=next;save();
+  }
+  renderAdm();renderContatos();
 }
 async function salvarPlantaoForm(clear=false){
   const cfg=clear?{data:'',horario:'',local:''}:{
@@ -3625,7 +4258,324 @@ function tPedidos(){
      <div id="entList">${renderEntregasList(Q)}</div>
    </div>
    <div class="panel scroll"><h3 style="font-size:22px">Pedidos</h3>${S.orders.length?`<table class="stack"><thead><tr><th>Pedido</th><th>Cliente</th><th>Itens</th><th class="n">Total</th><th>Origem</th><th>Status</th></tr></thead><tbody>${S.orders.map(o=>{const pk=pkByOrd.get(o.id);return `<tr><td>${esc(o.id)}</td><td>${esc(o.nome)}${o.turma?` <span class="note">· ${esc(o.turma)}</span>`:''}<br><span class="note">${esc(o.email||'')} ${esc(maskWa(o.whats||''))}</span></td><td>${o.itens.map(x=>`${x.qtd}× ${esc(x.nome)}`).join('<br>')}${o.brinde?`<br><span class="note">+ Brinde: ${esc(o.brinde)}</span>`:''}</td><td class="n">${brl(o.total)}</td><td>${o.origem==='site'?'Site':'Manual · '+esc(o.forma)}</td><td><span class="rep-st-pair"><span class="st ${badge[o.status]}">${o.status}</span>${pk?.status==='retirado'?'<span class="st st-ok">Entregue</span>':''}</span></td></tr>`}).join('')}</tbody></table>`:'<p class="note">Nenhum pedido ainda. Faça uma compra na loja para ver aparecer aqui.</p>'}</div>
-   <div class="panel scroll"><h3 style="font-size:22px">Sócios ativos</h3>${socios.length?`<table class="stack"><thead><tr><th>Nome</th><th>WhatsApp</th><th>Plano</th><th>Desde</th></tr></thead><tbody>${socios.map(s=>`<tr><td>${esc(s.nome)}</td><td>${esc(maskWa(s.whats||''))}</td><td>${esc(s.plano)}</td><td>${new Date(s.desde).toLocaleDateString('pt-BR')}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum sócio ainda.</p>'}</div>`;
+   <div class="panel scroll"><div class="soc-adm-hd" style="margin-bottom:8px"><h3 style="font-size:22px">Sócios ativos (${socios.length})</h3><button type="button" class="mini b-gold" data-tab="socios">Ver aba Sócios e baixar PDF</button></div>${socios.length?`<table class="stack"><thead><tr><th>Nome</th><th>WhatsApp</th><th>Plano</th><th>Desde</th></tr></thead><tbody>${socios.map(s=>`<tr><td>${esc(s.nome)}</td><td>${esc(maskWa(s.whats||''))}</td><td>${esc(s.plano)}</td><td>${new Date(s.desde).toLocaleDateString('pt-BR')}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum sócio ainda.</p>'}</div>`;
+}
+
+/* área da diretoria: gestão de sócios + download direto em PDF */
+let socBusca='',socPlano='todos',socStatus='todos';
+function socioIsoDate(m){
+  if(m.validadeIso&&/^\d{4}-\d{2}-\d{2}$/.test(m.validadeIso))return m.validadeIso;
+  const br=String(m.validade||'').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return br?`${br[3]}-${br[2]}-${br[1]}`:'';
+}
+function getSociosAdmData(){
+  const ordById=new Map((S.orders||[]).map(o=>[o.id,o]));
+  const custById=new Map((S.customers||[]).map(c=>[c.id,c]));
+  const hoje=today();
+  const seenKeys=new Set();
+  const list=[];
+  for(const m of (S.members||[])){
+    const o=m.orderId?ordById.get(m.orderId):null;
+    const cu=m.customerId?custById.get(m.customerId):null;
+    const iso=socioIsoDate(m);
+    const ativo=iso?iso>=hoje:true;
+    const key=m.orderId?`${m.orderId}::${normTxt(m.plano)}`:m.code;
+    seenKeys.add(key);
+    list.push({
+      code:m.code||'',
+      orderId:m.orderId||'',
+      nome:String(m.nome||o?.nome||cu?.nome||'Sem nome').trim(),
+      plano:String(m.plano||'Sócio Croco').trim(),
+      validade:m.validade||(iso?fmtDateBR(iso):'—'),
+      validadeIso:iso,
+      ativo,
+      turma:String(o?.turma||cu?.turma||'').trim(),
+      email:String(o?.email||cu?.email||'').trim(),
+      whats:String(o?.whats||cu?.whats||'').trim(),
+      criadoEm:m.criadoEm||o?.pagoEm||o?.criado||0
+    });
+  }
+  for(const o of (S.orders||[])){
+    if(o.status!=='pago')continue;
+    for(const x of (o.itens||[])){
+      const it=item(x.id);
+      const isSocItem=it?it.sec==='socio':String(x.id||'').startsWith('socio');
+      if(!isSocItem)continue;
+      const key=`${o.id}::${normTxt(x.nome)}`;
+      if(seenKeys.has(key))continue;
+      seenKeys.add(key);
+      const dtBase=new Date(o.pagoEm||o.criado||Date.now());
+      const y=dtBase.getFullYear()+(dtBase.getMonth()>=10?1:0);
+      const anual=/anual/i.test(x.nome);
+      const iso=anual?`${y}-12-31`:`${y}-06-30`;
+      list.push({
+        code:'—',
+        orderId:o.id||'',
+        nome:String(o.nome||'Sem nome').trim(),
+        plano:String(x.nome||'Sócio Croco').trim(),
+        validade:fmtDateBR(iso),
+        validadeIso:iso,
+        ativo:iso>=hoje,
+        turma:String(o.turma||'').trim(),
+        email:String(o.email||'').trim(),
+        whats:String(o.whats||'').trim(),
+        criadoEm:o.pagoEm||o.criado||0
+      });
+    }
+  }
+  list.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{sensitivity:'base'}));
+  const planosSet=new Set(list.map(x=>x.plano));
+  for(const it of (S.items||[]))if(it.sec==='socio'&&it.nome)planosSet.add(it.nome);
+  const planos=[...planosSet];
+  const q=normTxt(socBusca);
+  const filtered=list.filter(s=>{
+    if(socPlano!=='todos'&&s.plano!==socPlano)return false;
+    if(socStatus==='ativo'&&!s.ativo)return false;
+    if(socStatus==='vencido'&&s.ativo)return false;
+    if(q){
+      const hay=normTxt([s.nome,s.plano,s.turma,s.email,s.whats,s.code,s.orderId].join(' '));
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  });
+  const ativos=list.filter(s=>s.ativo).length;
+  const vencidos=list.length-ativos;
+  const anuais=list.filter(s=>/anual/i.test(s.plano)).length;
+  const semestrais=list.filter(s=>/semest/i.test(s.plano)).length;
+  return {all:list,filtered,planos,ativos,vencidos,anuais,semestrais};
+}
+function renderSociosTable(D){
+  if(!D.all.length){
+    return '<p class="note" style="margin:6px 0">Nenhum sócio cadastrado ainda. Assim que um aluno adquirir um plano Sócio Croco pela loja ou pela Venda manual, o nome aparece aqui automaticamente pronto para download em PDF.</p>';
+  }
+  if(!D.filtered.length){
+    return `<p class="note" style="margin:6px 0">Nenhum sócio encontrado com os filtros atuais${socBusca?` ("${esc(socBusca)}")`:''}.</p>`;
+  }
+  return `<table class="stack"><thead><tr><th>#</th><th>Nome completo</th><th>Plano</th><th>Turma</th><th>Contato</th><th>Validade</th><th>Status</th><th>Código</th></tr></thead><tbody>${D.filtered.map((s,idx)=>`<tr>
+    <td>${idx+1}</td>
+    <td><b>${esc(s.nome)}</b>${s.criadoEm?`<br><span class="note">Desde ${new Date(s.criadoEm).toLocaleDateString('pt-BR')}</span>`:''}</td>
+    <td>${esc(s.plano)}</td>
+    <td>${s.turma?esc(s.turma):'<span class="note">—</span>'}</td>
+    <td>${s.whats?esc(maskWa(s.whats)):''}${s.whats&&s.email?'<br>':''}${s.email?`<span class="note">${esc(s.email)}</span>`:(!s.whats?'<span class="note">—</span>':'')}</td>
+    <td>${esc(s.validade)}</td>
+    <td><span class="st ${s.ativo?'st-ok':'st-out'}">${s.ativo?'Ativo':'Vencido'}</span></td>
+    <td><code class="soc-code">${esc(s.code)}</code></td>
+  </tr>`).join('')}</tbody></table>`;
+}
+function tSocios(){
+  expire();
+  const D=getSociosAdmData();
+  const vazio=!D.filtered.length;
+  $('#tabBody').innerHTML=`<div class="kpis">
+      <div class="kpi"><span>Total de sócios</span><b>${D.all.length}</b></div>
+      <div class="kpi pos"><span>Sócios ativos</span><b>${D.ativos}</b>${D.vencidos?`<small style="display:block;font-size:12px;color:var(--mute);margin-top:3px">${D.vencidos} vencido${D.vencidos===1?'':'s'}</small>`:''}</div>
+      <div class="kpi"><span>Plano anual</span><b>${D.anuais}</b></div>
+      <div class="kpi"><span>Plano semestral</span><b>${D.semestrais}</b></div>
+    </div>
+    <div class="panel">
+      <div class="soc-adm-hd">
+        <div>
+          <h3>Lista de Sócios Croco</h3>
+          <p class="note" style="margin:4px 0 0">Consulte todos os alunos com plano sócio e baixe a relação oficial em PDF.</p>
+        </div>
+        <div class="soc-adm-acts">
+          <button type="button" class="b-gold" id="socPdf" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>Baixar PDF dos sócios (${D.filtered.length})</button>
+          <button type="button" class="b-ghost" id="socCsv" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Exportar CSV</button>
+        </div>
+      </div>
+      <div class="soc-adm-filters">
+        <div>
+          <label for="socBusca">Buscar sócio</label>
+          <div class="ent-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="socBusca" type="search" placeholder="Nome, turma, e-mail ou código…" value="${esc(socBusca)}" aria-label="Buscar sócio por nome, turma, e-mail ou código">
+          </div>
+        </div>
+        <div>
+          <label for="socPlano">Plano</label>
+          <select id="socPlano">
+            <option value="todos" ${socPlano==='todos'?'selected':''}>Todos os planos</option>
+            ${D.planos.map(p=>`<option value="${esc(p)}" ${socPlano===p?'selected':''}>${esc(p)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label for="socStatus">Situação</label>
+          <select id="socStatus">
+            <option value="todos" ${socStatus==='todos'?'selected':''}>Todos</option>
+            <option value="ativo" ${socStatus==='ativo'?'selected':''}>Somente ativos</option>
+            <option value="vencido" ${socStatus==='vencido'?'selected':''}>Vencidos</option>
+          </select>
+        </div>
+      </div>
+      <div class="scroll" id="socTableWrap">${renderSociosTable(D)}</div>
+    </div>`;
+}
+function syncSociosListView(){
+  const D=getSociosAdmData();
+  const wrap=$('#socTableWrap');
+  if(wrap)wrap.innerHTML=renderSociosTable(D);
+  const pdfBtn=$('#socPdf'),csvBtn=$('#socCsv');
+  if(pdfBtn){
+    pdfBtn.disabled=!D.filtered.length;
+    const svg=pdfBtn.querySelector('svg');
+    pdfBtn.textContent='';
+    if(svg)pdfBtn.appendChild(svg);
+    pdfBtn.appendChild(document.createTextNode(`Baixar PDF dos sócios (${D.filtered.length})`));
+  }
+  if(csvBtn)csvBtn.disabled=!D.filtered.length;
+}
+function pdfWinAnsi(str){
+  const map={0x2013:0x96,0x2014:0x97,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2026:0x85,0x20AC:0x80};
+  let out='';
+  for(const ch of String(str??'')){
+    const cp=ch.codePointAt(0);
+    let b=cp;
+    if(b>255)b=map[b]||0x3F;
+    if(b===0x28||b===0x29||b===0x5C)out+='\\'+String.fromCharCode(b);
+    else if(b>=0x20&&b<=0x7E)out+=String.fromCharCode(b);
+    else if(b>=0x80&&b<=0xFF)out+='\\'+b.toString(8).padStart(3,'0');
+    else out+=' ';
+  }
+  return out;
+}
+function pdfClip(str,maxChars){
+  const s=String(str??'').replace(/\s+/g,' ').trim();
+  return s.length>maxChars?s.slice(0,Math.max(1,maxChars-1)).trimEnd()+'…':s;
+}
+function buildSociosPdf(rows,meta){
+  const W=595.28,H=841.89,ML=36,MR=36,TW=W-ML-MR;
+  const cols=[
+    {lbl:'#',x:ML+4,max:4},
+    {lbl:'Nome completo',x:ML+28,max:32},
+    {lbl:'Plano',x:ML+206,max:22},
+    {lbl:'Turma',x:ML+326,max:13},
+    {lbl:'Validade',x:ML+398,max:11},
+    {lbl:'Status',x:ML+462,max:10}
+  ];
+  const pages=[];
+  const firstPerPage=28,nextPerPage=35;
+  let offset=0;
+  while(offset<rows.length||pages.length===0){
+    const cap=pages.length===0?firstPerPage:nextPerPage;
+    pages.push(rows.slice(offset,offset+cap));
+    offset+=cap;
+    if(offset>=rows.length)break;
+  }
+  const totalPages=pages.length;
+  const ativos=rows.filter(r=>r.ativo).length;
+  const vencidos=rows.length-ativos;
+  const txt=(font,size,x,y,s,rgb='0.06 0.07 0.22')=>`BT /${font} ${size} Tf ${rgb} rg 1 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)} Tm (${pdfWinAnsi(s)}) Tj ET`;
+  const rect=(x,y,w,h,rgb)=>`${rgb} rg ${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`;
+  const line=(x1,y1,x2,y2,rgb='0.86 0.88 0.94',lw=0.6)=>`${rgb} RG ${lw} w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`;
+  const streams=pages.map((chunk,pi)=>{
+    const ops=[];
+    let y=H-36;
+    if(pi===0){
+      ops.push(rect(ML,y-68,TW,68,'0.043 0.047 0.173'));
+      ops.push(rect(ML,y-68,TW,3.5,'0.949 0.761 0.188'));
+      ops.push(txt('F2',15,ML+16,y-24,'A.A.A.M.U. — LISTA OFICIAL DE SÓCIOS CROCO','1 1 1'));
+      ops.push(txt('F1',9.5,ML+16,y-40,'Atlética Medicina Univaço · Relação nominal de planos sócios','0.84 0.86 0.96'));
+      ops.push(txt('F1',8.5,ML+16,y-54,`Emitido em ${meta.emitido} · Filtro: ${meta.filtro}`,'0.95 0.84 0.44'));
+      y-=82;
+      ops.push(rect(ML,y-28,TW,28,'0.95 0.96 0.99'));
+      ops.push(line(ML,y-28,ML+TW,y-28,'0.85 0.87 0.94',0.7));
+      ops.push(txt('F2',9.5,ML+12,y-17,`Total listado: ${rows.length} sócio${rows.length===1?'':'s'}`,'0.06 0.07 0.22'));
+      ops.push(txt('F2',9.5,ML+168,y-17,`Ativos: ${ativos}`,'0.09 0.48 0.23'));
+      ops.push(txt('F2',9.5,ML+258,y-17,`Vencidos: ${vencidos}`,vencidos?'0.72 0.12 0.19':'0.42 0.45 0.58'));
+      ops.push(txt('F1',8.5,ML+352,y-17,pdfClip(`Anuais: ${rows.filter(r=>/anual/i.test(r.plano)).length} · Semestrais: ${rows.filter(r=>/semest/i.test(r.plano)).length}`,34),'0.32 0.35 0.48'));
+      y-=40;
+    }else{
+      ops.push(txt('F2',11,ML,y-12,'A.A.A.M.U. — Lista oficial de Sócios Croco (continuação)','0.06 0.07 0.22'));
+      ops.push(txt('F1',8.5,ML+TW-140,y-12,`Emitido em ${meta.emitido}`,'0.42 0.45 0.58'));
+      ops.push(line(ML,y-19,ML+TW,y-19,'0.949 0.761 0.188',1.2));
+      y-=30;
+    }
+    ops.push(rect(ML,y-20,TW,20,'0.10 0.12 0.34'));
+    for(const c of cols)ops.push(txt('F2',8.5,c.x,y-13,c.lbl,'1 1 1'));
+    y-=20;
+    const rowH=20;
+    const startIdx=pi===0?0:firstPerPage+(pi-1)*nextPerPage;
+    chunk.forEach((r,idx)=>{
+      const ry=y-rowH;
+      if(idx%2===1)ops.push(rect(ML,ry,TW,rowH,'0.965 0.97 0.992'));
+      ops.push(line(ML,ry,ML+TW,ry,'0.88 0.90 0.95',0.5));
+      const baseY=ry+6.5;
+      ops.push(txt('F1',8.5,cols[0].x,baseY,String(startIdx+idx+1),'0.42 0.45 0.58'));
+      ops.push(txt('F2',8.8,cols[1].x,baseY,pdfClip(r.nome,cols[1].max),'0.06 0.07 0.22'));
+      ops.push(txt('F1',8.4,cols[2].x,baseY,pdfClip(r.plano,cols[2].max),'0.16 0.19 0.34'));
+      ops.push(txt('F1',8.4,cols[3].x,baseY,pdfClip(r.turma||'—',cols[3].max),'0.28 0.31 0.44'));
+      ops.push(txt('F1',8.4,cols[4].x,baseY,pdfClip(r.validade||'—',cols[4].max),'0.16 0.19 0.34'));
+      ops.push(txt('F2',8.4,cols[5].x,baseY,r.ativo?'Ativo':'Vencido',r.ativo?'0.09 0.48 0.23':'0.72 0.12 0.19'));
+      y=ry;
+    });
+    ops.push(line(ML,36,ML+TW,36,'0.85 0.87 0.94',0.6));
+    ops.push(txt('F1',8,ML,23,'Atlética Medicina Univaço (A.A.A.M.U.) · Documento de controle da Diretoria','0.45 0.48 0.60'));
+    ops.push(txt('F1',8,ML+TW-64,23,`Página ${pi+1} de ${totalPages}`,'0.45 0.48 0.60'));
+    return ops.join('\n');
+  });
+  const objs=[];
+  const addObj=body=>{objs.push(body);return objs.length};
+  const catalogId=addObj('');
+  const pagesId=addObj('');
+  const font1Id=addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  const font2Id=addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const pageIds=[];
+  for(const st of streams){
+    const contentId=addObj(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
+    const pid=addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${font1Id} 0 R /F2 ${font2Id} 0 R >> >> /Contents ${contentId} 0 R >>`);
+    pageIds.push(pid);
+  }
+  objs[catalogId-1]=`<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+  objs[pagesId-1]=`<< /Type /Pages /Kids [${pageIds.map(id=>`${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
+  let pdf='%PDF-1.4\n';
+  const offsets=[0];
+  for(let i=0;i<objs.length;i++){
+    offsets.push(pdf.length);
+    pdf+=`${i+1} 0 obj\n${objs[i]}\nendobj\n`;
+  }
+  const xrefPos=pdf.length;
+  pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`;
+  for(let i=1;i<=objs.length;i++){
+    pdf+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;
+  }
+  pdf+=`trailer\n<< /Size ${objs.length+1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+  return pdf;
+}
+function downloadSociosPdf(){
+  const D=getSociosAdmData();
+  if(!D.filtered.length)return toast('Nenhum sócio para gerar PDF neste filtro.','warn');
+  const filtroParts=[];
+  filtroParts.push(socPlano==='todos'?'Todos os planos':socPlano);
+  if(socStatus==='ativo')filtroParts.push('Somente ativos');
+  else if(socStatus==='vencido')filtroParts.push('Vencidos');
+  if(socBusca.trim())filtroParts.push(`Busca: "${socBusca.trim()}"`);
+  const pdfStr=buildSociosPdf(D.filtered,{emitido:fmtDateTimeBR(Date.now()),filtro:filtroParts.join(' · ')});
+  const bytes=new Uint8Array(pdfStr.length);
+  for(let i=0;i<pdfStr.length;i++)bytes[i]=pdfStr.charCodeAt(i)&0xFF;
+  const blob=new Blob([bytes],{type:'application/pdf'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`lista-socios-aaamu-${today()}.pdf`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  toast(`PDF baixado com ${D.filtered.length} sócio${D.filtered.length===1?'':'s'}.`,'ok');
+}
+function exportSociosCsv(){
+  const D=getSociosAdmData();
+  if(!D.filtered.length)return toast('Nenhum sócio para exportar neste filtro.','warn');
+  const cell=v=>{let s=String(v??'').replace(/[\r\n]+/g,' ');if(/^[=+\-@\t]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const linhas=[
+    ['#','Nome completo','Plano','Turma','WhatsApp','E-mail','Validade','Status','Código','Pedido'].map(cell),
+    ...D.filtered.map((s,i)=>[i+1,cell(s.nome),cell(s.plano),cell(s.turma),cell(maskWa(s.whats||'')),cell(s.email),cell(s.validade),cell(s.ativo?'Ativo':'Vencido'),cell(s.code),cell(s.orderId)])
+  ];
+  const blob=new Blob(['\uFEFF'+linhas.map(l=>l.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`lista-socios-aaamu-${today()}.csv`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast('Planilha CSV de sócios baixada.','ok');
 }
 function tIngressos(){
   const ev={};for(const t of S.tickets){ev[t.evento]??={v:0,u:0};ev[t.evento].v++;if(t.usado)ev[t.evento].u++}
@@ -3947,9 +4897,9 @@ function printRelatorio(){
 
 /* rotas */
 const ROUTES=['loja','minha-conta','portaria','diretoria'];
-const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto',fotos:'s-fotos'};
+const SECS={socios:'s-socio',ingressos:'s-ingresso',produtos:'s-produto',treinos:'s-treinos',fotos:'s-fotos',contatos:'s-contatos'};
 const SECK=Object.fromEntries(Object.entries(SECS).map(([k,v])=>[v,k]));
-const SHOP_SECS=['s-socio','s-ingresso','s-produto','s-fotos'];
+const SHOP_SECS=['s-socio','s-ingresso','s-produto','s-treinos','s-fotos','s-contatos'];
 const BEH=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 let lenis=null;
 const hdr=document.querySelector('header');
@@ -3970,7 +4920,10 @@ function goSec(id){
   const el=document.getElementById(id);if(!el)return;
   el.querySelectorAll('.rv,.rvg').forEach(x=>x.classList.add('in'));
   setActiveSec(id);
-  if(lenis){lenis.resize();lenis.scrollTo(el,{offset:(parseFloat(getComputedStyle(el).paddingTop)||0)-24-hdrOff(),duration:1.0})}
+  // o título para 24 px abaixo do topo, seja qual for o espaço de cima da seção
+  const folga=(parseFloat(getComputedStyle(el).paddingTop)||0)-24;
+  el.style.scrollMarginTop=-folga+'px';
+  if(lenis){lenis.resize();lenis.scrollTo(el,{duration:1.0})}
   else el.scrollIntoView({behavior:BEH(),block:'start'});
 }
 const topo=suave=>{if(lenis){lenis.resize();lenis.scrollTo(0,suave?{duration:1}:{immediate:true})}else scrollTo({top:0,behavior:suave?BEH():'instant'})};
@@ -4030,7 +4983,6 @@ document.addEventListener('click',e=>{
   if(b.id==='toastAct'){const fn=toastActFn;toastActFn=null;clearTimeout(tt);$('#toast').classList.remove('on','has-act');b.hidden=true;if(fn)fn();return}
   if(d.sizeOut){haptic([12,30,12]);toast(`Tamanho ${d.sizeOut} indisponível.`,'warn');return}
   if(d.size){haptic(10);const [id,t]=d.size.split(':');pickSize[id]=pickSize[id]===t?'':t;renderShop();if(sheetProdId===id&&$('#modal').classList.contains('on'))openProductSheet(id);return}
-  if(d.faq!==undefined){haptic(10);const it=b.closest('.acitem'),was=it.classList.contains('open');document.querySelectorAll('#faqList .acitem.open').forEach(x=>{x.classList.remove('open');x.querySelector('.acbtn')?.setAttribute('aria-expanded','false')});if(!was){it.classList.add('open');b.setAttribute('aria-expanded','true')}return}
   if(d.plantaoIcs!==undefined){downloadPlantaoIcs(d.plantaoIcs);return}
   if(d.ics){downloadTicketIcs(d.ics);return}
   if(b.id==='qrfClose'){haptic(10);closeQrFocus();return}
@@ -4047,6 +4999,21 @@ document.addEventListener('click',e=>{
   if(b.id==='ftCapaClear'){haptic(10);fotoDraftCapa='__CLEAR__';const inp=$('#ftCapaFile');if(inp)inp.value='';b.closest('.ft-capa-prev')?.remove();return}
   if(d.fotoEdit){haptic(10);fotoEditId=d.fotoEdit;fotoDraftCapa='';tProdutos();$('#fFoto')?.scrollIntoView({behavior:BEH(),block:'nearest'});return}
   if(d.fotoDel){haptic(10);removerFotoAlbum(d.fotoDel);return}
+  if(d.trCat){haptic(10);treinoCat=d.trCat;renderTreinos();return}
+  if(d.goAdmTreinos!==undefined){haptic(10);tab='treinos';location.hash='diretoria';return}
+  if(b.id==='trCancel'){haptic(10);treinoEditId='';tTreinos();return}
+  if(b.id==='trAddSlot'){haptic(10);const wrap=$('#trSlotsList');if(!wrap)return;if(wrap.querySelectorAll('.tr-adm-slot').length>=7)return toast('Máximo de 7 horários por modalidade.','warn');wrap.insertAdjacentHTML('beforeend',trSlotRowHtml('',''));wrap.lastElementChild?.querySelector('.tr-dia')?.focus();return}
+  if(d.trSlotDel!==undefined){haptic(10);const wrap=$('#trSlotsList'),row=b.closest('.tr-adm-slot');if(!wrap||!row)return;if(wrap.querySelectorAll('.tr-adm-slot').length<=1){row.querySelector('.tr-dia').value='';row.querySelector('.tr-hora').value='';return}row.remove();return}
+  if(d.trEdit){haptic(10);treinoEditId=d.trEdit;tTreinos();$('#fTreino')?.scrollIntoView({behavior:BEH(),block:'nearest'});return}
+  if(d.trDel){haptic(10);removerTreino(d.trDel);return}
+  if(d.trMove){haptic(10);moverTreino(d.trMove,Number(d.trDir)||0);return}
+  if(d.goAdmContatos!==undefined){haptic(10);tab='contatos';location.hash='diretoria';return}
+  if(d.ctCopy){haptic(10);navigator.clipboard?.writeText(d.ctCopy).then(()=>toast('Número copiado: '+d.ctCopy,'ok'),()=>toast('Número: '+d.ctCopy));return}
+  if(b.id==='ctCancel'){haptic(10);contatoEditId='';contatoDraftFoto='';tContatos();return}
+  if(b.id==='ctFotoClear'){haptic(10);contatoDraftFoto='__CLEAR__';const inp=$('#ctFotoFile');if(inp)inp.value='';b.closest('.ct-foto-prev')?.remove();return}
+  if(d.ctEdit){haptic(10);contatoEditId=d.ctEdit;contatoDraftFoto='';tContatos();$('#fContato')?.scrollIntoView({behavior:BEH(),block:'nearest'});return}
+  if(d.ctDel){haptic(10);removerContato(d.ctDel);return}
+  if(d.ctMove){haptic(10);moverContato(d.ctMove,Number(d.ctDir)||0);return}
   if(d.baixa){confirmarEntregaUI(d.baixa,'',b);return}
   if(d.inc)add(d.inc,1);else if(d.dec)add(d.dec,-1);
   else if(d.go){haptic(10);goSec(d.go)}
@@ -4085,6 +5052,8 @@ document.addEventListener('click',e=>{
   else if(d.repView){haptic(10);rep.view=d.repView;tRelatorio()}
   else if(b.id==='repCsv'){haptic(10);exportRelatorioCsv()}
   else if(b.id==='repPrint'){haptic(10);printRelatorio()}
+  else if(b.id==='socPdf'){haptic(10);downloadSociosPdf()}
+  else if(b.id==='socCsv'){haptic(10);exportSociosCsv()}
   else if(b.id==='repDemoToggle'){haptic(10);setRepDemo(!repDemoOn);tRelatorio();toast(repDemoOn?'11 vendas simuladas ativadas para teste.':'Vendas simuladas desativadas. Exibindo apenas pedidos reais.',repDemoOn?'ok':undefined)}
   else if(d.edit!==undefined){haptic(10);editItem(d.edit)}
   else if(d.del&&sb){removerDb(d.del)}
@@ -4111,15 +5080,18 @@ document.addEventListener('submit',e=>{
   else if(id==='fItem')saveItem(e);
   else if(id==='fPlantao'){e.preventDefault();haptic(10);salvarPlantaoForm(false)}
   else if(id==='fFoto'){e.preventDefault();haptic(10);salvarFotoForm()}
+  else if(id==='fTreino'){e.preventDefault();haptic(10);salvarTreinoForm()}
+  else if(id==='fContato'){e.preventDefault();haptic(10);salvarContatoForm()}
   else if(id==='fVenda')doVenda(e);
   else if(id==='fFin')saveFin(e);
   else if(id==='fRep'){e.preventDefault();haptic(10);aplicarFiltrosRelatorio()}
 });
 document.addEventListener('input',e=>{
-  if(['pWa','dWa'].includes(e.target.id))e.target.value=maskWa(e.target.value);
+  if(['pWa','dWa','ctTel'].includes(e.target.id))e.target.value=maskWa(e.target.value);
   if(e.target.id==='entBusca'){entBusca=e.target.value;const el=$('#entList');if(el)el.innerHTML=renderEntregasList(buildEntregasQueue())}
+  if(e.target.id==='socBusca'){socBusca=e.target.value;syncSociosListView()}
 });
-document.addEventListener('change',e=>{if(e.target.id==='ftCapaFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fotoDraftCapa=c.toDataURL('image/jpeg',.78);const prev=document.querySelector('#fFoto .ft-capa-prev img');if(prev)prev.src=fotoDraftCapa;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ft-capa-prev';d.innerHTML=`<img src="${esc(fotoDraftCapa)}" alt=""><button type="button" class="mini b-ghost" id="ftCapaClear">Usar capa padrão</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
+document.addEventListener('change',e=>{if(e.target.id==='socPlano'||e.target.id==='socStatus'){socPlano=$('#socPlano')?.value||socPlano;socStatus=$('#socStatus')?.value||socStatus;syncSociosListView();return}if(e.target.id==='ctFotoFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const side=Math.min(im.width,im.height),sx=Math.round((im.width-side)/2),sy=Math.round(Math.max(0,(im.height-side)*0.25)),out=Math.min(480,side),c=document.createElement('canvas');c.width=out;c.height=out;c.getContext('2d').drawImage(im,sx,sy,side,side,0,0,out,out);contatoDraftFoto=c.toDataURL('image/jpeg',.80);const prev=document.querySelector('#fContato .ct-foto-prev img');if(prev)prev.src=contatoDraftFoto;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ct-foto-prev';d.innerHTML=`<img src="${esc(contatoDraftFoto)}" alt=""><button type="button" class="mini b-ghost" id="ctFotoClear">Remover foto</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='ftCapaFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fotoDraftCapa=c.toDataURL('image/jpeg',.78);const prev=document.querySelector('#fFoto .ft-capa-prev img');if(prev)prev.src=fotoDraftCapa;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ft-capa-prev';d.innerHTML=`<img src="${esc(fotoDraftCapa)}" alt=""><button type="button" class="mini b-ghost" id="ftCapaClear">Usar capa padrão</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
 $('#scrim').onclick=()=>{closeDrawer();closeModal()};
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 $('#qrFocus').onclick=e=>{if(e.target.id==='qrFocus')closeQrFocus()};
@@ -4214,19 +5186,19 @@ syncResBar();
     document.head.appendChild(sc);
   }
 })();
-/* carteirinha digital 3D interativa: giroscópio (Android/iOS) + toque + mouse */
-(()=>{
+/* carteirinha digital 3D interativa: giroscópio (Android/iOS) + toque + mouse (reutilizável na loja e em Minha conta) */
+function bindCard3d(stage,card,pageId='p-loja',iosHint=null){
+  if(!stage||!card||stage.dataset.c3dBound)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const stage=$('#card3dStage'),card=$('#card3d'),iosHint=$('#card3dIosHint');
-  if(!stage||!card)return;
+  stage.dataset.c3dBound='1';
+  const st=bindCard3d._st||(bindCard3d._st={regs:new Set(),gyroBound:false,baseBeta:null,baseGamma:null,gyroOn:false,gx:0,gy:0});
   const MAX_DEG=15,GYRO_RANGE=24,LERP=0.12;
-  let tx=0,ty=0,cx=0,cy=0,gx=0,gy=0;
-  let manual=false,gyroOn=false,gyroBound=false,raf3d=0;
-  let baseBeta=null,baseGamma=null;
+  let tx=0,ty=0,cx=0,cy=0,manual=false,raf3d=0;
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   const kick=()=>{if(!raf3d)raf3d=requestAnimationFrame(draw)};
   const draw=()=>{
     raf3d=0;
+    if(!card.isConnected){st.regs.delete(inst);return}
     cx+=(tx-cx)*LERP;cy+=(ty-cy)*LERP;
     const rx=clamp(-cy*MAX_DEG,-MAX_DEG,MAX_DEG).toFixed(2);
     const ry=clamp(cx*MAX_DEG,-MAX_DEG,MAX_DEG).toFixed(2);
@@ -4249,39 +5221,43 @@ syncResBar();
   };
   const endManual=()=>{
     manual=false;
-    tx=gyroOn?gx:0;ty=gyroOn?gy:0;
+    tx=st.gyroOn?st.gx:0;ty=st.gyroOn?st.gy:0;
     kick();
   };
-  const onGyro=e=>{
-    if(e.beta==null||e.gamma==null)return;
-    if(document.hidden||!$('#p-loja').classList.contains('on'))return;
-    let b=e.beta,g=e.gamma;
-    const ang=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);
-    if(ang===90){const t=b;b=-g;g=t}
-    else if(ang===-90||ang===270){const t=b;b=g;g=-t}
-    else if(ang===180){b=-b;g=-g}
-    if(baseBeta===null||baseGamma===null){baseBeta=b;baseGamma=g}
-    gyroOn=true;
-    gx=clamp((g-baseGamma)/GYRO_RANGE,-1,1);
-    gy=clamp((b-baseBeta)/GYRO_RANGE,-1,1);
-    if(!manual){tx=gx;ty=gy;kick()}
-  };
-  const bindGyro=()=>{
-    if(gyroBound)return;
-    gyroBound=true;baseBeta=null;baseGamma=null;
-    addEventListener('deviceorientation',onGyro,{passive:true});
-    addEventListener('orientationchange',()=>{baseBeta=null;baseGamma=null},{passive:true});
+  const inst={card,pageId,applyGyro(gx,gy){if(!manual){tx=gx;ty=gy;kick()}}};
+  st.regs.add(inst);
+  const ensureGyro=()=>{
+    if(st.gyroBound)return;
+    st.gyroBound=true;st.baseBeta=null;st.baseGamma=null;
+    addEventListener('deviceorientation',e=>{
+      if(e.beta==null||e.gamma==null||document.hidden)return;
+      let b=e.beta,g=e.gamma;
+      const ang=(screen.orientation&&typeof screen.orientation.angle==='number')?screen.orientation.angle:(typeof window.orientation==='number'?window.orientation:0);
+      if(ang===90){const t=b;b=-g;g=t}
+      else if(ang===-90||ang===270){const t=b;b=g;g=-t}
+      else if(ang===180){b=-b;g=-g}
+      if(st.baseBeta===null||st.baseGamma===null){st.baseBeta=b;st.baseGamma=g}
+      st.gyroOn=true;
+      st.gx=clamp((g-st.baseGamma)/GYRO_RANGE,-1,1);
+      st.gy=clamp((b-st.baseBeta)/GYRO_RANGE,-1,1);
+      for(const r of st.regs){
+        if(!r.card.isConnected){st.regs.delete(r);continue}
+        const pg=document.getElementById(r.pageId);
+        if(pg&&pg.classList.contains('on'))r.applyGyro(st.gx,st.gy);
+      }
+    },{passive:true});
+    addEventListener('orientationchange',()=>{st.baseBeta=null;st.baseGamma=null},{passive:true});
   };
   const needsIosPerm=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
   if(needsIosPerm){
     if(iosHint)iosHint.hidden=false;
     let asked=false;
     const askIos=()=>{
-      if(asked)return;
+      if(asked||st.gyroBound)return;
       asked=true;
       try{
         DeviceOrientationEvent.requestPermission().then(res=>{
-          if(res==='granted'){if(iosHint)iosHint.hidden=true;bindGyro()}
+          if(res==='granted'){if(iosHint)iosHint.hidden=true;ensureGyro()}
           else{asked=false}
         }).catch(()=>{asked=false});
       }catch(e){asked=false}
@@ -4289,18 +5265,20 @@ syncResBar();
     stage.addEventListener('click',askIos);
     stage.addEventListener('touchend',askIos,{passive:true});
   }else if(typeof DeviceOrientationEvent!=='undefined'){
-    bindGyro();
+    ensureGyro();
   }
+  const isQrHit=e=>!!(e.target&&e.target.closest&&e.target.closest('[data-qrfocus]'));
   stage.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')setManual(e.clientX,e.clientY)});
-  stage.addEventListener('pointerdown',e=>setManual(e.clientX,e.clientY));
+  stage.addEventListener('pointerdown',e=>{if(!isQrHit(e))setManual(e.clientX,e.clientY)});
   stage.addEventListener('pointerup',e=>{if(e.pointerType==='touch')endManual()});
   stage.addEventListener('pointerleave',endManual);
   stage.addEventListener('pointercancel',endManual);
-  stage.addEventListener('touchstart',e=>{if(e.touches[0])setManual(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+  stage.addEventListener('touchstart',e=>{if(!isQrHit(e)&&e.touches[0])setManual(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
   stage.addEventListener('touchmove',e=>{if(e.touches[0])setManual(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
   stage.addEventListener('touchend',endManual,{passive:true});
   stage.addEventListener('touchcancel',endManual,{passive:true});
-})();
+}
+bindCard3d($('#card3dStage'),$('#card3d'),'p-loja',$('#card3dIosHint'));
 /* banner atmosférico em vídeo: play/pause sob demanda e parallax suave ao rolar */
 (()=>{
   const sec=$('#vban'),vid=$('#vbanVid'),txt=$('#vbanTxt');
@@ -4327,6 +5305,35 @@ syncResBar();
   if(!reduced)addEventListener('scroll',()=>{if(inView&&!rafV)rafV=requestAnimationFrame(drawV)},{passive:true});
   document.addEventListener('visibilitychange',syncPlay);
   addEventListener('hashchange',syncPlay);
+})();
+/* lookbook em vídeo vertical dos produtos: play/pause sob demanda e controle de som */
+(()=>{
+  const sec=$('#lbookProd'),vid=$('#lbookVid'),muteBtn=$('#lbookMute');
+  if(!sec||!vid)return;
+  let inView=false;
+  const syncPlay=()=>{
+    const ok=inView&&!document.hidden&&$('#p-loja').classList.contains('on');
+    if(ok)vid.play().catch(()=>{});
+    else vid.pause();
+  };
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{inView=es[0]?.isIntersecting||false;syncPlay()},{threshold:0.05,rootMargin:'80px 0px'}).observe(sec);
+  }else{inView=true;syncPlay()}
+  document.addEventListener('visibilitychange',syncPlay);
+  addEventListener('hashchange',syncPlay);
+  if(muteBtn){
+    muteBtn.addEventListener('click',()=>{
+      haptic(10);
+      vid.muted=!vid.muted;
+      if(!vid.muted)vid.play().catch(()=>{});
+      const on=!vid.muted;
+      muteBtn.setAttribute('aria-pressed',String(on));
+      muteBtn.setAttribute('aria-label',on?'Silenciar vídeo':'Ativar som do vídeo');
+      muteBtn.innerHTML=on
+        ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Silenciar</span>'
+        :'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Ativar som</span>';
+    });
+  }
 })();
 
 /* bottom sheet no celular: arrastar para baixo para fechar */
