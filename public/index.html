@@ -400,6 +400,29 @@ section.sec{padding:clamp(54px,6.5vw,76px) 0;border-top:1px solid var(--line);sc
   .pban h2{font-size:clamp(30px,9.2vw,44px)}
 }
 
+/* lookbook em vídeo vertical dos modelos acima de Produtos oficiais */
+.lbook{position:relative;padding:clamp(42px,6vw,74px) 0 clamp(24px,4vw,44px);background:radial-gradient(ellipse 60% 62% at 28% 50%,rgba(33,43,166,.26),transparent 72%),var(--bg);overflow:hidden}
+.lbook-grid{display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;max-width:960px;margin:0 auto}
+.lbook-frame{position:relative;width:100%;aspect-ratio:9/15;border-radius:16px;overflow:hidden;background:#07081c;border:1px solid rgba(242,194,48,.34);box-shadow:0 28px 60px rgba(2,3,16,.72),0 0 0 1px rgba(255,255,255,.05) inset}
+.lbook-vid{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.lbook-fade{position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(180deg,transparent,rgba(7,8,28,.72));pointer-events:none}
+.lbook-mute{position:absolute;right:12px;bottom:12px;z-index:2;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(11,12,44,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:background .16s ease,border-color .16s ease}
+.lbook-mute:hover{background:rgba(11,12,44,.9);border-color:rgba(242,194,48,.55)}
+.lbook-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.lbook-copy h2{font-size:clamp(34px,5vw,56px);line-height:.98;color:#fff;margin:0;text-wrap:balance}
+.lbook-copy h2 em{font-style:normal;color:var(--gold)}
+.lbook-copy p{margin:0;font-size:clamp(15px,1.5vw,17px);line-height:1.55;color:#cfd4f4;max-width:44ch}
+.lbook-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.lbook-acts .b-gold{min-height:46px;padding:0 22px}
+.lbook+#s-produto{border-top:0;padding-top:clamp(18px,3vw,36px)}
+@media(max-width:760px){
+  .lbook{padding:34px 0 18px}
+  .lbook-grid{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px}
+  .lbook-frame{width:min(100%,330px);aspect-ratio:9/14.5}
+  .lbook-copy{align-items:center}
+  .lbook-copy h2{font-size:clamp(30px,9vw,42px)}
+}
+
 /* ingressos: passes físicos picotados */
 #g-ingresso{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;max-width:960px}
 #g-ingresso .card{position:relative;display:flex;flex-direction:column;gap:0;border-radius:12px;background:linear-gradient(175deg,#191d5b 0%,var(--card) 58%,#111342 100%);border:1px solid rgba(214,218,255,.2);transition:transform .2s var(--ease),border-color .2s ease}
@@ -488,19 +511,6 @@ section.sec{padding:clamp(54px,6.5vw,76px) 0;border-top:1px solid var(--line);sc
   .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,74vw);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
   .steps::-webkit-scrollbar{display:none}
 }
-/* faq em acordeão (sanfona) antes do rodapé */
-.faq-acc{padding:52px 0}
-.acclist{display:grid;gap:10px;max-width:860px}
-.acitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s ease}
-.acitem.open{border-color:rgba(242,194,48,.42)}
-.acbtn{width:100%;min-height:54px;padding:14px 18px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;font-size:16px;font-weight:700;border-radius:0}
-.acbtn:active{transform:none}
-.acico{width:28px;height:28px;border-radius:6px;background:rgba(242,194,48,.1);border:1px solid rgba(242,194,48,.24);color:var(--gold);display:grid;place-items:center;flex:none;transition:transform .28s var(--ease),background-color .2s ease}
-.acitem.open .acico{transform:rotate(45deg);background:var(--gold);color:var(--navy)}
-.acpanel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--ease)}
-.acitem.open .acpanel{grid-template-rows:1fr}
-.acpanel>div{overflow:hidden}
-.acpanel p{margin:0;padding:0 18px 16px;color:var(--mute);font-size:14.5px;line-height:1.55}
 
 footer{background:var(--navy-2);color:var(--mute);padding:36px 0 40px;font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:18px 28px;align-items:center}
@@ -974,7 +984,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
   button:active:not(:disabled){transform:none}.dd-m,.modal .box,.card .pic,.card3d,.mq-track{transform:none!important}
   .drawer{transition:visibility 0s .2s,opacity .2s ease;opacity:0}.drawer.on{opacity:1;transition:visibility 0s,opacity .2s ease}
-  .resbar-fill,.rewbar-fill,.acpanel,.acico,.splash{transition:none}
+  .resbar-fill,.rewbar-fill,.splash{transition:none}
   .gflash.ok,.gflash.bad{opacity:.85}
   .toast,.toast.on{transform:translateX(-50%)}}
 
@@ -1003,7 +1013,7 @@ html.lenis,html.lenis body{height:auto}
 .atabs:has(button:nth-child(2)[aria-selected=true])::before{transform:translateX(calc(100% + 4px))}
 .atabs button{position:relative;z-index:1;transition:color .25s ease}
 .atabs button[aria-selected=true]{background:transparent}
-.prod-subtabs button,.sz,.tabs button,nav a,.acbtn{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .16s var(--ease)}
+.prod-subtabs button,.sz,.tabs button,nav a{transition:background-color .22s ease,border-color .22s ease,color .22s ease,transform .16s var(--ease)}
 @media(prefers-reduced-motion:no-preference){
   .resbar,.rewbar{animation:fluIn .34s var(--ease)}
   .prod-subtabs:not([hidden]),#gateOn:not([hidden]),#cam:not([hidden]){animation:fluIn .32s var(--ease)}
@@ -1340,6 +1350,29 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
       <div class="mq-group"><b>Crocs Store</b><i></i><span>Coleção oficial 2027</span><i></i><b>Desconto Sócio Croco</b><i></i><span>Tudo no Pix</span><i></i><b>Vista o Crocodilo</b><i></i><span>A.A.A.M.U.</span><i></i></div>
     </div>
   </div>
+  <section class="lbook" id="lbookProd" aria-label="Ensaio oficial com os produtos da A.A.A.M.U.">
+    <div class="wrap">
+      <div class="lbook-grid rv">
+        <div class="lbook-frame">
+          <video class="lbook-vid" id="lbookVid"
+            src="assets/aistudio/SaveClip.App_AQOiNopgqYURCuIGQrZjIlXJxdN_5diWvLflcFAbeyLEWjidnll_AZQkOZacTNCq6GPNxYIcfIPmKweuIM2p56FHvwf9wkyf5ItNbnE_bfbf6c58.mp4"
+            autoplay muted loop playsinline preload="metadata"
+            aria-label="Vídeo dos modelos usando os produtos oficiais da Atlética Medicina Univaço"></video>
+          <div class="lbook-fade" aria-hidden="true"></div>
+          <button type="button" class="lbook-mute" id="lbookMute" aria-pressed="false" aria-label="Ativar som do vídeo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            <span>Ativar som</span>
+          </button>
+        </div>
+        <div class="lbook-copy">
+          <h2>O caimento real das <em>nossas peças</em>.</h2>
+          <div class="lbook-acts">
+            <button type="button" class="b-gold" data-go="s-produto">Ver produtos abaixo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="sec" id="s-produto"><div class="wrap">
     <div class="sec-h rv"><h2>Produtos oficiais</h2><p>Escolha entre coleções sob encomenda (sem risco de esgotar) ou peças em estoque para pronta entrega.</p></div>
     <div class="pmode-tabs rv" role="tablist" aria-label="Formato de venda dos produtos">
@@ -1417,31 +1450,6 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
         <p>Quando o pedido chegar, você tem 30 dias para retirar com a diretoria.</p>
       </li>
     </ol>
-  </div></section>
-  <section class="sec faq-acc" id="s-faq"><div class="wrap">
-    <div class="sec-h rv"><h2>Perguntas frequentes</h2><p>Respostas rápidas sobre retirada, ingressos e benefícios de Sócio Croco.</p></div>
-    <div class="acclist rvg" id="faqList">
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-1" data-faq><span>Como retiro meu produto da Crocs Store?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-1"><div><p>Os produtos são feitos sob encomenda. Assim que o lote chegar na faculdade, avisamos no Instagram @atleticamedunivaco e na sua conta, e você tem até 30 dias para retirar com a diretoria apresentando seu nome ou pedido.</p></div></div>
-      </div>
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-2" data-faq><span>Posso transferir meu ingresso para outra pessoa?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-2"><div><p>Cada QR Code é nominal e validado junto ao documento com foto na portaria. Se precisar alterar a titularidade antes do evento, fale com a diretoria no Instagram ou WhatsApp oficial informando o código do pedido.</p></div></div>
-      </div>
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-3" data-faq><span>Como funciona o desconto de Sócio Croco?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-3"><div><p>Quem já é Sócio Croco ativo — ou adiciona um plano de sócio no mesmo carrinho — recebe o valor com desconto automaticamente nos ingressos e produtos elegíveis antes mesmo de gerar o Pix.</p></div></div>
-      </div>
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-4" data-faq><span>O que acontece se o tempo de reserva de 15 minutos acabar?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-4"><div><p>Enquanto o relógio está rodando, seus itens ficam bloqueados para ninguém comprar na sua frente. Se o tempo zerar sem pagamento confirmado, eles voltam automaticamente para o estoque da loja e você pode montar o carrinho novamente.</p></div></div>
-      </div>
-      <div class="acitem">
-        <button type="button" class="acbtn" aria-expanded="false" aria-controls="faq-5" data-faq><span>Preciso imprimir o ingresso ou a carteirinha?</span><span class="acico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="acpanel" id="faq-5"><div><p>Não precisa imprimir nada. Basta abrir a aba Minha conta no celular, tocar no ingresso para abrir o Modo Foco no QR Code em tela cheia e mostrar na portaria com um documento com foto.</p></div></div>
-      </div>
-    </div>
   </div></section>
   <section class="sec contatos-sec" id="s-contatos"><div class="wrap">
     <div class="sec-h rv treinos-head">
@@ -4909,7 +4917,6 @@ document.addEventListener('click',e=>{
   if(b.id==='toastAct'){const fn=toastActFn;toastActFn=null;clearTimeout(tt);$('#toast').classList.remove('on','has-act');b.hidden=true;if(fn)fn();return}
   if(d.sizeOut){haptic([12,30,12]);toast(`Tamanho ${d.sizeOut} indisponível.`,'warn');return}
   if(d.size){haptic(10);const [id,t]=d.size.split(':');pickSize[id]=pickSize[id]===t?'':t;renderShop();if(sheetProdId===id&&$('#modal').classList.contains('on'))openProductSheet(id);return}
-  if(d.faq!==undefined){haptic(10);const it=b.closest('.acitem'),was=it.classList.contains('open');document.querySelectorAll('#faqList .acitem.open').forEach(x=>{x.classList.remove('open');x.querySelector('.acbtn')?.setAttribute('aria-expanded','false')});if(!was){it.classList.add('open');b.setAttribute('aria-expanded','true')}return}
   if(d.plantaoIcs!==undefined){downloadPlantaoIcs(d.plantaoIcs);return}
   if(d.ics){downloadTicketIcs(d.ics);return}
   if(b.id==='qrfClose'){haptic(10);closeQrFocus();return}
@@ -5231,6 +5238,35 @@ bindCard3d($('#card3dStage'),$('#card3d'),'p-loja',$('#card3dIosHint'));
   if(!reduced)addEventListener('scroll',()=>{if(inView&&!rafV)rafV=requestAnimationFrame(drawV)},{passive:true});
   document.addEventListener('visibilitychange',syncPlay);
   addEventListener('hashchange',syncPlay);
+})();
+/* lookbook em vídeo vertical dos produtos: play/pause sob demanda e controle de som */
+(()=>{
+  const sec=$('#lbookProd'),vid=$('#lbookVid'),muteBtn=$('#lbookMute');
+  if(!sec||!vid)return;
+  let inView=false;
+  const syncPlay=()=>{
+    const ok=inView&&!document.hidden&&$('#p-loja').classList.contains('on');
+    if(ok)vid.play().catch(()=>{});
+    else vid.pause();
+  };
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es=>{inView=es[0]?.isIntersecting||false;syncPlay()},{threshold:0.05,rootMargin:'80px 0px'}).observe(sec);
+  }else{inView=true;syncPlay()}
+  document.addEventListener('visibilitychange',syncPlay);
+  addEventListener('hashchange',syncPlay);
+  if(muteBtn){
+    muteBtn.addEventListener('click',()=>{
+      haptic(10);
+      vid.muted=!vid.muted;
+      if(!vid.muted)vid.play().catch(()=>{});
+      const on=!vid.muted;
+      muteBtn.setAttribute('aria-pressed',String(on));
+      muteBtn.setAttribute('aria-label',on?'Silenciar vídeo':'Ativar som do vídeo');
+      muteBtn.innerHTML=on
+        ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Silenciar</span>'
+        :'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Ativar som</span>';
+    });
+  }
 })();
 
 /* bottom sheet no celular: arrastar para baixo para fechar */
