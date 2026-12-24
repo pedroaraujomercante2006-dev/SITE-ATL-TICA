@@ -1238,6 +1238,27 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
   header,.dd-m{background:rgba(11,12,44,.96)}
   .b-ghost,button:not([class]),.close{background:var(--card-2)}
 }
+/* dados obrigatórios do titular por ingresso no carrinho */
+.tk-holders{margin:14px 0 6px;display:flex;flex-direction:column;gap:10px}
+.tk-holders-hd{display:flex;flex-direction:column;gap:3px}
+.tk-holders-hd b{font-size:14.5px;color:var(--ink)}
+.tk-holders-hd span{font-size:12.5px;color:var(--mute);line-height:1.4}
+.tk-hcard{padding:12px;border-radius:var(--r);background:var(--field);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.tk-hcard.invalid{border-color:rgba(248,113,113,.65);box-shadow:0 0 0 1px rgba(248,113,113,.22)}
+.tk-hcard-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tk-hcard-title{font-size:13px;font-weight:800;color:var(--gold-2);letter-spacing:.01em;line-height:1.3}
+.tk-hacts{display:flex;gap:6px;flex-wrap:wrap}
+.tk-hacts button{min-height:28px;padding:3px 9px;font-size:11.5px;border-radius:8px}
+.tk-hgrid{display:grid;grid-template-columns:1fr;gap:8px}
+.tk-hgrid label{margin:0 0 3px;font-size:12px;font-weight:700;color:var(--mute)}
+.tk-hgrid input{margin:0;min-height:40px;font-size:14px}
+.tk-hrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:440px){.tk-hrow2{grid-template-columns:1fr}}
+.tk-sub{margin:3px 0 6px;font-size:12.5px;color:var(--mute);line-height:1.4}
+.tk-sub strong{color:var(--ink);font-weight:700}
+.ing-adm-filters{display:grid;grid-template-columns:minmax(200px,1.5fr) minmax(170px,1fr) minmax(150px,.85fr);gap:10px;margin:12px 0 14px;align-items:end}
+.ing-adm-filters label{margin-top:0;font-size:12px}
+@media(max-width:740px){.ing-adm-filters{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1742,9 +1763,9 @@ function seed(){
   return {items,orders:[],tickets:[],pickups:[],fin,user:null,customers:[],members:[],me:null,plantao:{data:'',horario:'',local:''},fotos:Array.isArray(D.fotosEventos)?D.fotosEventos.map(x=>({...x})):[],treinos:Array.isArray(D.treinos)?D.treinos.map(x=>({...x,horarios:Array.isArray(x.horarios)?x.horarios.map(h=>({...h})):[]})):[],contatos:Array.isArray(D.contatos)?D.contatos.map(x=>({...x})):[]};
 }
 const TEST_TICKETS=[
-  {code:'ING-MJUQU9V3DC4CC9U6',orderId:'P-TESTE',nome:'Ana Beatriz Lima',evento:'Calourada 2027/1 · 1º lote',usado:false,teste:true},
-  {code:'ING-LS3FLB7WUQVKNDRT',orderId:'P-TESTE',nome:'Lucas Ferreira',evento:'Croco Pass · Copa Crocodilo',usado:false,teste:true},
-  {code:'ING-HDXDH6WHL9R5D6M9',orderId:'P-TESTE',nome:'Rafael Costa',evento:'Calourada 2027/1 · 1º lote',usado:true,usadoEm:Date.now()-3600000,teste:true}
+  {code:'ING-MJUQU9V3DC4CC9U6',orderId:'P-TESTE',nome:'Ana Beatriz Lima',email:'ana.beatriz@exemplo.com',telefone:'31991234567',compradorNome:'Ana Beatriz Lima',compradorEmail:'ana.beatriz@exemplo.com',evento:'Calourada 2027/1 · 1º lote',criadoEm:Date.now()-86400000*2,usado:false,teste:true},
+  {code:'ING-LS3FLB7WUQVKNDRT',orderId:'P-TESTE',nome:'Lucas Ferreira',email:'lucas.ferreira@exemplo.com',telefone:'31998765432',compradorNome:'Ana Beatriz Lima',compradorEmail:'ana.beatriz@exemplo.com',evento:'Croco Pass · Copa Crocodilo',criadoEm:Date.now()-86400000,usado:false,teste:true},
+  {code:'ING-HDXDH6WHL9R5D6M9',orderId:'P-TESTE',nome:'Rafael Costa',email:'rafael.costa@exemplo.com',telefone:'31994455667',compradorNome:'Rafael Costa',compradorEmail:'rafael.costa@exemplo.com',evento:'Calourada 2027/1 · 1º lote',criadoEm:Date.now()-10800000,usado:true,usadoEm:Date.now()-3600000,teste:true}
 ];
 const TEST_PICKUPS=[
   {code:'RET-CROCO2027PLANT',orderId:'P-TESTE1',nome:'Maria Clara Mendes',turma:'3º período',itens:[{id:'p-saia:P',qtd:1,nome:'Saia de suplex com cauda no tule · Tam. P',tipoVenda:'estoque'},{id:'p-faixa',qtd:1,nome:'Faixa de cabeça dupla face',tipoVenda:'estoque'}],status:'pronto',criadoEm:Date.now()-7200000,retiradoEm:null,teste:true},
@@ -1753,7 +1774,7 @@ const TEST_PICKUPS=[
 ];
 function addTestTickets(reset){
   S.tickets=S.tickets.filter(t=>!t.teste);
-  S.tickets.unshift(...TEST_TICKETS.map(t=>({...t,usadoEm:t.usado?Date.now()-3600000:undefined})));
+  S.tickets.unshift(...TEST_TICKETS.map((t,idx)=>({...t,criadoEm:Date.now()-(idx+1)*14400000,usadoEm:t.usado?Date.now()-3600000:undefined})));
   S.pickups=(S.pickups||[]).filter(p=>!p.teste);
   S.pickups.unshift(...TEST_PICKUPS.map(p=>({...p,itens:p.itens.map(x=>({...x})),criadoEm:Date.now()-7200000,retiradoEm:null})));
   save();
@@ -1916,7 +1937,6 @@ async function dbConta(){
   let q=sb.from('pedidos').select('*,pedido_itens(*)').order('criado_em',{ascending:false}).limit(1000);
   if(!(can('pedidos')||can('financeiro')))q=q.eq('cliente_id',uid);
   let qt=sb.from('ingressos').select('*').order('criado_em',{ascending:true}).limit(5000);
-  if(!(can('pedidos')||can('portaria')))qt=qt.eq('cliente_id',uid);
   let qs=sb.from('socios').select('*').order('criado_em',{ascending:false});
   if(!can('pedidos'))qs=qs.eq('cliente_id',uid);
   let qp=sb.from('retiradas').select('*').order('criado_em',{ascending:false}).limit(2000);
@@ -1925,7 +1945,7 @@ async function dbConta(){
   const [o,t,s,f,eq,pk,pf]=await Promise.all([q,qt,qs,can('financeiro')?sb.from('financeiro').select('*').order('data',{ascending:false}).limit(5000):none,can('usuarios')?sb.from('equipe').select('*').order('criado_em'):none,qp,qpf]);
   for(const r of [o,t,s,f,eq,pk])if(r.error)throw r.error;
   S.orders=o.data.map(mapOrder);
-  S.tickets=t.data.map(x=>{const i=item(x.item_id);return {code:x.codigo,orderId:x.pedido_id,itemId:x.item_id,nome:x.nome,evento:x.evento,data:i?.data||'',hora:i?.hora||'',local:i?.local||'',usado:!!x.usado_em,usadoEm:ms(x.usado_em)}});
+  S.tickets=t.data.map(x=>{const i=item(x.item_id);return {code:x.codigo,orderId:x.pedido_id,customerId:x.cliente_id||null,titularId:x.titular_id||null,itemId:x.item_id,nome:x.nome,email:x.email_titular||'',telefone:x.telefone_titular||'',compradorNome:x.comprador_nome||'',compradorEmail:x.comprador_email||'',evento:x.evento,data:i?.data||'',hora:i?.hora||'',local:i?.local||'',criadoEm:ms(x.criado_em),usado:!!x.usado_em,usadoEm:ms(x.usado_em)}});
   S.members=s.data.map(x=>({code:x.codigo,customerId:x.cliente_id,orderId:x.pedido_id,nome:x.nome,plano:x.plano,validade:DT(x.validade),validadeIso:String(x.validade||'').slice(0,10),criadoEm:ms(x.criado_em)}));
   S.fin=f.data.map(x=>({id:x.id,tipo:x.tipo,cat:x.categoria,forma:x.forma,valor:+x.valor,data:String(x.data).slice(0,10),desc:x.descricao,auto:x.automatico}));
   S.equipe=eq.data;
@@ -2197,19 +2217,29 @@ async function salvarDadosDb(){
   await carregar();toast('Dados salvos.','ok');
 }
 async function checkoutDb(){
+  const holdersRes=collectAndValidateHolders();
+  if(!holdersRes.ok){
+    if($('#cErr'))$('#cErr').textContent=holdersRes.err;
+    holdersRes.focus?.focus();
+    return;
+  }
   const btn=document.querySelector('[form="fCheck"]');if(btn){btn.disabled=true;btn.textContent='Reservando…'}
   await cartSyncQ.catch(()=>{});
   const itens=cartPayload(cart);
   if(!itens.length){renderCart();return}
   const turma=cleanTurma(me()?.turma||'');
   const baseArgs={p_itens:itens,p_avisar_whats:!!$('#cWaOk')?.checked};
-  let {data,error}=await sb.rpc('criar_pedido',{...baseArgs,...(dbResCapable?{p_sessao:RES_SID}:{}),p_turma:turma||null});
+  const payloadHolders=holdersRes.holders.map(h=>({item_id:h.itemId,nome:h.nome,email:h.email,telefone:h.telefone}));
+  let {data,error}=await sb.rpc('criar_pedido',{...baseArgs,...(dbResCapable?{p_sessao:RES_SID}:{}),p_turma:turma||null,p_titulares:payloadHolders});
   if(error&&isMissingRpc(error)){
-    if(dbResCapable)({data,error}=await sb.rpc('criar_pedido',{...baseArgs,p_sessao:RES_SID}));
-    if(error&&isMissingRpc(error)){dbResCapable=false;({data,error}=await sb.rpc('criar_pedido',baseArgs))}
+    ({data,error}=await sb.rpc('criar_pedido',{...baseArgs,...(dbResCapable?{p_sessao:RES_SID}:{}),p_turma:turma||null}));
+    if(error&&isMissingRpc(error)){
+      if(dbResCapable)({data,error}=await sb.rpc('criar_pedido',{...baseArgs,p_sessao:RES_SID}));
+      if(error&&isMissingRpc(error)){dbResCapable=false;({data,error}=await sb.rpc('criar_pedido',baseArgs))}
+    }
   }
   if(error){await dbItens().catch(()=>{});renderShop();renderCart();if($('#cErr'))$('#cErr').textContent=dbErr(error);return}
-  cart={};lastSyncedCart={};lastSyncedExp=0;cartHasSyncedOnce=false;cartExp=0;cartExpired=false;try{saveCart()}catch(e){}curOrder=data[0].id;
+  cart={};ticketHoldersDraft={};lastSyncedCart={};lastSyncedExp=0;cartHasSyncedOnce=false;cartExp=0;cartExpired=false;try{saveCart()}catch(e){}curOrder=data[0].id;
   await Promise.all([dbConta(),dbItens()]).catch(()=>{});
   renderShop();renderPix();
 }
@@ -2615,9 +2645,16 @@ function renderConta(){
   const c=me(),el=$('#mc');
   if(!c){$('#mcTitle').textContent='Minha conta';$('#mcSub').textContent='Seus ingressos, sua carteirinha de sócio e seus pedidos ficam aqui.';el.innerHTML=`<div class="panel login" style="text-align:center"><h2 style="font-size:28px">Entre na sua conta</h2><p>Para comprar e ver seus ingressos, entre com Google ou com um código no e-mail.</p><button class="b-royal" style="width:100%" id="loginBtn">Entrar ou criar conta</button></div>`;return}
   $('#mcTitle').textContent='Olá, '+c.nome.split(' ')[0];$('#mcSub').textContent=c.turma?`${c.email} · ${c.turma}`:c.email;
+  const myEmail=String(c.email||'').trim().toLowerCase();
   const mem=S.members.filter(m=>m.customerId===c.id);
   const ords=S.orders.filter(o=>o.customerId===c.id);
-  const tk=S.tickets.filter(t=>ords.some(o=>o.id===t.orderId)).sort((a,b)=>a.usado-b.usado);
+  const tk=S.tickets.filter(t=>{
+    if(ords.some(o=>o.id===t.orderId))return true;
+    if(t.customerId&&t.customerId===c.id)return true;
+    if(t.titularId&&t.titularId===c.id)return true;
+    if(myEmail&&t.email&&String(t.email).trim().toLowerCase()===myEmail)return true;
+    return false;
+  }).sort((a,b)=>a.usado-b.usado);
   const pk=(S.pickups||[]).filter(p=>ords.some(o=>o.id===p.orderId)||p.customerId===c.id).sort((a,b)=>(a.status==='retirado')-(b.status==='retirado'));
   const pl=nextPlantao();
   const badge={pago:'st-ok',aguardando:'st-wait',expirado:'st-out'};
@@ -2656,7 +2693,18 @@ function renderConta(){
       <button type="button" class="b-gold" data-qrfocus="${esc(m.code)}">Foco no QR</button>
     </div>
   </div>`).join('')}</div><p class="note">Toque no QR Code do cartão Black ou em "Foco no QR" para ampliar na hora de validar descontos e benefícios.</p>`:`<div class="panel"><p style="margin:0">Você ainda não é sócio. <a href="#socios">Ver planos</a></p></div>`}
-   <h2 class="h3">Meus ingressos</h2>${tk.length?`<div class="tickets">${tk.map((t,k)=>`<div class="ticket${t.usado?' used':''}"><h3>${esc(t.evento)}</h3><div>${esc(t.nome)}</div><div class="qrbox" id="tq${k}" data-qrfocus="${esc(t.code)}" role="button" tabindex="0" aria-label="Ampliar QR Code de ${esc(t.evento)}"></div><code>${esc(t.code)}</code><b>${t.usado?'Já usado na portaria':'Válido para 1 entrada'}</b><div class="tk-acts"><button type="button" class="b-gold" data-qrfocus="${esc(t.code)}">Foco no QR</button><button type="button" class="b-ghost" data-ics="${esc(t.code)}">Calendário</button></div></div>`).join('')}</div><p class="note">Toque no QR Code para abrir em tela cheia na portaria. Cada ingresso vale uma entrada só.</p>`:'<div class="panel"><p style="margin:0">Nenhum ingresso ainda.</p></div>'}
+   <h2 class="h3">Meus ingressos</h2>${tk.length?`<div class="tickets">${tk.map((t,k)=>{
+     const boughtByMe=ords.some(o=>o.id===t.orderId)||(t.customerId&&t.customerId===c.id);
+     const holderEmail=String(t.email||'').trim().toLowerCase();
+     const isForOther=boughtByMe&&holderEmail&&myEmail&&holderEmail!==myEmail;
+     const isGiftToMe=!boughtByMe;
+     const subInfo=isGiftToMe&&t.compradorNome
+       ?`<div class="tk-sub">Comprado por <strong>${esc(t.compradorNome)}</strong>${t.compradorEmail?` (${esc(t.compradorEmail)})`:''}</div>`
+       :isForOther
+       ?`<div class="tk-sub">Titular: <strong>${esc(t.nome)}</strong> · ${esc(t.email)}${t.telefone?' · '+esc(maskWa(t.telefone)):''}<br>Disponível também na conta do titular.</div>`
+       :(t.email?`<div class="tk-sub">${esc(t.email)}${t.telefone?' · '+esc(maskWa(t.telefone)):''}</div>`:'');
+     return `<div class="ticket${t.usado?' used':''}"><h3>${esc(t.evento)}</h3><div>${esc(t.nome)}</div>${subInfo}<div class="qrbox" id="tq${k}" data-qrfocus="${esc(t.code)}" role="button" tabindex="0" aria-label="Ampliar QR Code de ${esc(t.evento)}"></div><code>${esc(t.code)}</code><b>${t.usado?'Já usado na portaria':'Válido para 1 entrada'}</b><div class="tk-acts"><button type="button" class="b-gold" data-qrfocus="${esc(t.code)}">Foco no QR</button><button type="button" class="b-ghost" data-ics="${esc(t.code)}">Calendário</button></div></div>`;
+   }).join('')}</div><p class="note">Toque no QR Code para abrir em tela cheia na portaria. Cada ingresso vale uma entrada só. Ingressos comprados para outra pessoa com conta no site também aparecem automaticamente na conta dela.</p>`:'<div class="panel"><p style="margin:0">Nenhum ingresso ainda.</p></div>'}
    <h2 class="h3">Retirada de produtos (QR Code)</h2>
    ${pk.length?`<div class="pickups">${pk.map((p,k)=>{
      const done=p.status==='retirado';
@@ -3244,11 +3292,100 @@ function syncRewardBar(total){
   <div class="rewbar-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso para ganhar brinde exclusivo"><div class="rewbar-fill" style="transform:scaleX(${(pct/100).toFixed(4)})"></div></div>`;
 }
 function lines(list){return list.map(x=>{const i=item(x.id)||x;const tg=i?.sec==='produto'?' '+vendaTagHtml(isEncomenda(i)):'';return `<div class="line"><div class="th">${pic(i)}</div><div><div class="nm">${esc(x.nome||i.nome)}</div><div class="sm" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px"><span>${x.qtd} × ${brl(x.preco??i.preco)}</span>${tg}</div></div><b>${brl(x.qtd*(x.preco??i.preco))}</b></div>`}).join('')}
+let ticketHoldersDraft={};
+function ticketUnitsFromCart(){
+  const units=[];
+  for(const k of Object.keys(cart)){
+    const it=item(k);
+    if(!it||it.sec!=='ingresso')continue;
+    const qtd=Math.max(0,Number(cart[k])||0);
+    for(let idx=0;idx<qtd;idx++){
+      units.push({key:`${k}#${idx}`,cartKey:k,itemId:it.id,evento:nomeVar(k),unitIdx:idx,totalOfEvent:qtd});
+    }
+  }
+  return units;
+}
+function renderTicketHoldersForm(){
+  const units=ticketUnitsFromCart();
+  if(!units.length)return '';
+  const c=me();
+  return `<div class="tk-holders" id="tkHoldersWrap">
+    <div class="tk-holders-hd">
+      <b>Dados obrigatórios do titular ${units.length>1?`(${units.length} ingressos)`:'(1 ingresso)'}</b>
+      <span>Informe nome completo, e-mail e telefone de quem vai usar cada ingresso. Se a pessoa já tiver conta no site com esse e-mail, o ingresso aparece automaticamente na conta dela também.</span>
+    </div>
+    ${units.map((u,i)=>{
+      let d=ticketHoldersDraft[u.key];
+      if(!d){
+        d=(i===0&&c)?{nome:c.nome||'',email:c.email||'',telefone:maskWa(c.whats||'')}:{nome:'',email:'',telefone:''};
+        ticketHoldersDraft[u.key]=d;
+      }
+      const badge=units.length>1?`Ingresso ${i+1} de ${units.length} · ${u.evento}`:`Ingresso · ${u.evento}`;
+      return `<div class="tk-hcard" data-tk-card="${esc(u.key)}">
+        <div class="tk-hcard-hd">
+          <span class="tk-hcard-title">${esc(badge)}</span>
+          <div class="tk-hacts">
+            <button type="button" class="b-ghost" data-tk-me="${esc(u.key)}">Usar meus dados</button>
+            <button type="button" class="b-ghost" data-tk-clr="${esc(u.key)}">Limpar</button>
+          </div>
+        </div>
+        <div class="tk-hgrid">
+          <div>
+            <label for="tkN_${i}">Nome completo do titular *</label>
+            <input id="tkN_${i}" class="tk-h-in" data-tk-key="${esc(u.key)}" data-tk-field="nome" autocomplete="name" placeholder="Nome e sobrenome" value="${esc(d.nome||'')}" required>
+          </div>
+          <div class="tk-hrow2">
+            <div>
+              <label for="tkE_${i}">E-mail do titular *</label>
+              <input id="tkE_${i}" class="tk-h-in" data-tk-key="${esc(u.key)}" data-tk-field="email" type="email" inputmode="email" autocomplete="email" placeholder="email@exemplo.com" value="${esc(d.email||'')}" required>
+            </div>
+            <div>
+              <label for="tkT_${i}">Telefone com DDD *</label>
+              <input id="tkT_${i}" class="tk-h-in" data-tk-key="${esc(u.key)}" data-tk-field="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999" value="${esc(maskWa(d.telefone||''))}" required>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+function collectAndValidateHolders(){
+  const units=ticketUnitsFromCart();
+  if(!units.length)return {ok:true,holders:[]};
+  document.querySelectorAll('.tk-hcard.invalid').forEach(el=>el.classList.remove('invalid'));
+  const holders=[];
+  for(let i=0;i<units.length;i++){
+    const u=units[i];
+    const card=document.querySelector(`.tk-hcard[data-tk-card="${CSS.escape(u.key)}"]`);
+    const inpN=$(`#tkN_${i}`),inpE=$(`#tkE_${i}`),inpT=$(`#tkT_${i}`);
+    const nome=String(inpN?inpN.value:(ticketHoldersDraft[u.key]?.nome||'')).trim().replace(/\s+/g,' ');
+    const email=String(inpE?inpE.value:(ticketHoldersDraft[u.key]?.email||'')).trim().toLowerCase();
+    const telRaw=String(inpT?inpT.value:(ticketHoldersDraft[u.key]?.telefone||''));
+    const tel=telRaw.replace(/\D/g,'');
+    ticketHoldersDraft[u.key]={nome,email,telefone:maskWa(tel)};
+    const label=units.length>1?`Ingresso ${i+1} (${u.evento})`:`Ingresso (${u.evento})`;
+    if(!nome||nome.split(/\s+/).length<2){
+      card?.classList.add('invalid');
+      return {ok:false,err:`${label}: informe nome e sobrenome do titular.`,focus:inpN};
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      card?.classList.add('invalid');
+      return {ok:false,err:`${label}: informe um e-mail válido para o titular.`,focus:inpE};
+    }
+    if(tel.length<10||tel.length>11){
+      card?.classList.add('invalid');
+      return {ok:false,err:`${label}: informe o telefone com DDD do titular.`,focus:inpT};
+    }
+    holders.push({key:u.key,itemId:u.itemId,evento:u.evento,nome,email,telefone:tel});
+  }
+  return {ok:true,holders};
+}
 function renderCart(){
   view='cart';$('#dTitle').textContent='Carrinho';
   expireCart(false);
   const ids=Object.keys(cart);
   if(!ids.length){
+    ticketHoldersDraft={};
     $('#dBody').innerHTML=cartExpired?`<div class="result r-warn" style="margin-top:0"><h2>Reserva expirou</h2><p>Passaram os ${RES_MIN} minutos e os itens voltaram para a loja. Monte o carrinho de novo.</p></div>`:'<p style="margin:8px 0 4px;font-weight:700">Seu carrinho está vazio.</p><p class="note" style="margin:0">Escolha um plano de sócio, um ingresso ou um produto e ele aparece aqui.</p>';
     $('#dFoot').innerHTML='<button class="b-gold" style="width:100%" id="keep">Ver a loja</button>';
     syncResBar();syncRewardBar(0);
@@ -3269,6 +3406,7 @@ function renderCart(){
   (hasEstoque?plantaoNoticeHtml(pl):'')+
   (hasEnc?encomendaNoticeHtml():'')+
   (me()?`<form id="fCheck" novalidate><div class="panel" style="margin:14px 0 0;padding:12px">Comprando como <b>${esc(me().nome)}</b><br><span class="note">${esc(me().email)}${me().turma?' · '+esc(me().turma):''}</span></div>
+   ${renderTicketHoldersForm()}
    <label class="chk"><input type="checkbox" id="cWaOk" ${me().whats&&me().waOk?'checked':''} ${me().whats?'':'disabled'}>${me().whats?`Avisar também no WhatsApp ${esc(maskWa(me().whats))}`:'Sem WhatsApp cadastrado: o aviso fica só na sua conta'}</label>
    <p class="note">Seus ingressos, passe de retirada e carteirinha ficam em Minha conta assim que o Pix for confirmado.</p><p class="err" id="cErr"></p></form>`:`<div class="panel" style="margin-top:14px;padding:12px"><b>Entre para finalizar.</b><p class="note" style="margin:4px 0 0">A compra fica ligada à sua conta, e é lá que aparecem seus ingressos, retiradas e carteirinha de sócio.</p></div>`);
   $('#dFoot').innerHTML=(soc&&economia>0?`<div class="tot-save"><span>Desconto Sócio Croco</span><span>− ${brl(economia)}</span></div>`:'')+`<div class="tot"><span>Total</span><span>${brl(total)}</span></div>`+(me()?`<button class="b-lime" style="width:100%" form="fCheck" type="submit">Gerar Pix</button><p class="pass-sim" style="text-align:center;margin-top:8px">${sb?'O login é real. Pix e WhatsApp ainda são simulados: nada é cobrado.':'Versão de teste: login, Pix e WhatsApp são simulados.'}</p>`:`<button class="b-gold" style="width:100%" id="loginCart">Entrar ou criar conta</button>`);
@@ -3280,6 +3418,12 @@ function checkout(e){
   if(expireCart())return;
   const c=me();if(!c)return openAuth('cart');
   if(sb)return checkoutDb();
+  const holdersRes=collectAndValidateHolders();
+  if(!holdersRes.ok){
+    if($('#cErr'))$('#cErr').textContent=holdersRes.err;
+    holdersRes.focus?.focus();
+    return;
+  }
   const nome=c.nome,turma=cleanTurma(c.turma||''),wa=$('#cWaOk')?.checked?c.whats:'';
   expire();
   // reserva "atômica": confere tudo antes de gravar
@@ -3289,11 +3433,12 @@ function checkout(e){
   const itens=Object.keys(cart).map(id=>{const it=item(id);return {id,qtd:cart[id],preco:unitPrice(it),precoOriginal:it.preco,nome:nomeVar(id)}});
   const valorOriginal=itens.reduce((a,x)=>a+x.qtd*x.precoOriginal,0);
   const total=itens.reduce((a,x)=>a+x.qtd*x.preco,0);
-  const o={id:'P-'+rid(5),customerId:c.id,email:c.email,nome,turma,whats:wa,isSocio:soc,valorOriginal,descontoSocio:Math.max(0,valorOriginal-total),itens,total,criado:Date.now(),expira,status:'aguardando',origem:'site',forma:'Pix'};
+  const titulares=holdersRes.holders.map(h=>({itemId:h.itemId,nome:h.nome,email:h.email,telefone:h.telefone}));
+  const o={id:'P-'+rid(5),customerId:c.id,email:c.email,nome,turma,whats:wa,isSocio:soc,valorOriginal,descontoSocio:Math.max(0,valorOriginal-total),itens,titulares,total,criado:Date.now(),expira,status:'aguardando',origem:'site',forma:'Pix'};
   if(o.total>=REWARD_GOAL)o.brinde=REWARD_GIFT;
   o.pix='00020126580014BR.GOV.BCB.PIX0136exemplo-atletica-univaco5204000053039865405'+o.total.toFixed(2)+'5802BR5925ATLETICA MEDICINA UNIVACO6008IPATINGA62090505'+o.id.replace('-','')+'6304'+rid(4);
   S.orders.unshift(o);save();
-  cart={};cartExp=0;cartExpired=false;curOrder=o.id;renderShop();renderPix();
+  cart={};ticketHoldersDraft={};cartExp=0;cartExpired=false;curOrder=o.id;renderShop();renderPix();
 }
 function renderPix(){
   view='pix';const o=S.orders.find(x=>x.id===curOrder);if(!o)return;o.pix||=pixFake(o);
@@ -3317,7 +3462,40 @@ function confirmPay(o,forma){
   if(o.status==='pago')return;
   for(const x of o.itens){const i=item(x.id);if(i&&i.estoque!=null&&!isEncomenda(i)){i.estoque=Math.max(0,i.estoque-x.qtd);const t=sz(x.id);if(t&&i.tamanhos)i.tamanhos[t]=Math.max(0,(+i.tamanhos[t]||0)-x.qtd)}}
   o.status='pago';o.pagoEm=Date.now();
-  for(const x of o.itens){const i=item(x.id);if(i&&i.sec==='ingresso')for(let k=0;k<x.qtd;k++)S.tickets.push({code:'ING-'+rid(16),orderId:o.id,itemId:i.id,nome:o.nome,evento:x.nome,data:i.data||'',hora:i.hora||'',local:i.local||'',usado:false})}
+  const holdersPool=Array.isArray(o.titulares)?o.titulares.slice():[];
+  let holderSeq=0;
+  for(const x of o.itens){
+    const i=item(x.id);
+    if(i&&i.sec==='ingresso'){
+      const matching=holdersPool.filter(h=>h.itemId===i.id);
+      for(let k=0;k<x.qtd;k++){
+        const h=matching[k]||holdersPool[holderSeq]||null;
+        holderSeq++;
+        const hNome=(h?.nome||o.nome||'').trim();
+        const hEmail=String(h?.email||o.email||'').trim().toLowerCase();
+        const hTel=String(h?.telefone||o.whats||'').replace(/\D/g,'');
+        const matchedCust=hEmail?(S.customers||[]).find(u=>String(u.email||'').trim().toLowerCase()===hEmail):null;
+        S.tickets.push({
+          code:'ING-'+rid(16),
+          orderId:o.id,
+          customerId:o.customerId||null,
+          titularId:matchedCust?.id||(hEmail&&hEmail===String(o.email||'').trim().toLowerCase()?o.customerId||null:null),
+          itemId:i.id,
+          nome:hNome,
+          email:hEmail,
+          telefone:hTel,
+          compradorNome:o.nome||'',
+          compradorEmail:String(o.email||'').trim().toLowerCase(),
+          evento:x.nome,
+          data:i.data||'',
+          hora:i.hora||'',
+          local:i.local||'',
+          criadoEm:o.pagoEm||Date.now(),
+          usado:false
+        });
+      }
+    }
+  }
   for(const x of o.itens){const i=item(x.id);if(i&&i.sec==='socio'){const y=new Date().getFullYear()+(new Date().getMonth()>=10?1:0);const anual=/anual/i.test(x.nome);S.members.push({code:'SOC-'+rid(16),customerId:o.customerId||null,orderId:o.id,nome:o.nome,plano:x.nome,validade:anual?'31/12/'+y:'30/06/'+y,validadeIso:anual?y+'-12-31':y+'-06-30',criadoEm:o.pagoEm||Date.now()})}}
   const phys=o.itens.filter(x=>item(x.id)?.sec==='produto').map(x=>({id:x.id,qtd:x.qtd,nome:x.nome,tipoVenda:isEncomenda(item(x.id))?'encomenda':'estoque'}));
   if(o.brinde)phys.push({id:'brinde',qtd:1,nome:o.brinde,brinde:true,tipoVenda:'estoque'});
@@ -4056,7 +4234,7 @@ function tFin(){
   const semDados=!F.allSales.length&&!L.length;
   $('#tabBody').innerHTML=`<div class="row" style="margin-top:16px;align-items:flex-end">
       <div style="flex:0 1 240px"><label for="fMes">Período</label><select id="fMes">${['todos',...months].map(m=>`<option value="${m}" ${m===finMonth?'selected':''}>${mname(m)}</option>`).join('')}</select></div>
-      <button type="button" class="b-gold" id="finPdf" ${semDados?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>Baixar PDF (Vendas + Caixa)</button>
+      <button type="button" class="b-gold" id="finPdf" ${semDados?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>Baixar PDF do Financeiro</button>
       <button type="button" class="b-lime" data-newfin>+ Lançamento</button>
       <button type="button" class="b-ghost" data-csv>Exportar CSV</button>
     </div>
@@ -4894,10 +5072,241 @@ function exportSociosCsv(){
   setTimeout(()=>URL.revokeObjectURL(url),1500);
   toast('Planilha CSV baixada.','ok');
 }
+let ingEvento='todos',ingStatus='todos',ingBusca='';
+function getIngressosAdmData(){
+  const ordById=new Map((S.orders||[]).map(o=>[o.id,o]));
+  const custById=new Map((S.customers||[]).map(c=>[c.id,c]));
+  const all=(S.tickets||[]).map(t=>{
+    const o=ordById.get(t.orderId);
+    const cu=o?.customerId?custById.get(o.customerId):(t.customerId?custById.get(t.customerId):null);
+    const compradorNome=String(t.compradorNome||o?.nome||cu?.nome||t.nome||'—').trim();
+    const compradorEmail=String(t.compradorEmail||o?.email||cu?.email||t.email||'').trim().toLowerCase();
+    const titularEmail=String(t.email||compradorEmail||'').trim().toLowerCase();
+    const titularTel=String(t.telefone||o?.whats||cu?.whats||'').replace(/\D/g,'');
+    const compradoEm=t.criadoEm||o?.pagoEm||o?.criado||0;
+    return {
+      code:String(t.code||''),
+      orderId:String(t.orderId||''),
+      evento:String(t.evento||'Evento'),
+      titularNome:String(t.nome||'Sem nome').trim(),
+      titularEmail,
+      titularTel,
+      compradorNome,
+      compradorEmail,
+      compradoEm,
+      usado:!!t.usado,
+      usadoEm:t.usadoEm||0
+    };
+  }).sort((a,b)=>(b.compradoEm||0)-(a.compradoEm||0)||a.titularNome.localeCompare(b.titularNome,'pt-BR'));
+  const eventos=[...new Set(all.map(r=>r.evento))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const q=normTxt(ingBusca);
+  const filtered=all.filter(r=>{
+    if(ingEvento!=='todos'&&r.evento!==ingEvento)return false;
+    if(ingStatus==='validos'&&r.usado)return false;
+    if(ingStatus==='usados'&&!r.usado)return false;
+    if(q){
+      const hay=normTxt([r.titularNome,r.titularEmail,r.titularTel,r.compradorNome,r.compradorEmail,r.evento,r.code,r.orderId].join(' '));
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  });
+  const byEv={};
+  for(const r of all){byEv[r.evento]??={v:0,u:0};byEv[r.evento].v++;if(r.usado)byEv[r.evento].u++}
+  return {all,filtered,eventos,byEv,usados:all.filter(r=>r.usado).length};
+}
+function renderIngressosTable(D){
+  if(!D.all.length)return '<p class="note" style="margin:6px 0">Nenhum ingresso vendido ainda.</p>';
+  if(!D.filtered.length)return `<p class="note" style="margin:6px 0">Nenhum ingresso encontrado com os filtros atuais${ingBusca?` ("${esc(ingBusca)}")`:''}.</p>`;
+  return `<table class="stack"><thead><tr><th>#</th><th>Titular do ingresso</th><th>Comprador</th><th>Evento</th><th>Quando comprou</th><th>Status</th><th>Código</th></tr></thead><tbody>${D.filtered.map((r,i)=>{
+    const outroComprador=r.compradorEmail&&r.titularEmail&&r.compradorEmail!==r.titularEmail;
+    return `<tr>
+      <td>${i+1}</td>
+      <td><b>${esc(r.titularNome)}</b>${r.titularEmail?`<br><span class="note">${esc(r.titularEmail)}</span>`:''}${r.titularTel?`<br><span class="note">${esc(maskWa(r.titularTel))}</span>`:''}</td>
+      <td><b>${esc(r.compradorNome)}</b>${r.compradorEmail?`<br><span class="note">${esc(r.compradorEmail)}</span>`:''}${outroComprador?'<br><span class="vtag enc" style="margin-top:3px">Comprou para outro</span>':''}</td>
+      <td>${esc(r.evento)}</td>
+      <td>${r.compradoEm?esc(fmtDateTimeBR(r.compradoEm)):'—'}</td>
+      <td><span class="st ${r.usado?'st-wait':'st-ok'}">${r.usado?'Usado':'Válido'}</span></td>
+      <td><code class="soc-code">${esc(r.code)}</code></td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+function syncIngressosListView(){
+  const D=getIngressosAdmData();
+  const wrap=$('#ingTableWrap');
+  if(wrap)wrap.innerHTML=renderIngressosTable(D);
+  const pdfBtn=$('#ingPdf'),csvBtn=$('#ingCsv');
+  if(pdfBtn){
+    pdfBtn.disabled=!D.filtered.length;
+    const svg=pdfBtn.querySelector('svg');
+    pdfBtn.textContent='';
+    if(svg)pdfBtn.appendChild(svg);
+    pdfBtn.appendChild(document.createTextNode(`Baixar PDF dos ingressos (${D.filtered.length})`));
+  }
+  if(csvBtn)csvBtn.disabled=!D.filtered.length;
+}
 function tIngressos(){
-  const ev={};for(const t of S.tickets){ev[t.evento]??={v:0,u:0};ev[t.evento].v++;if(t.usado)ev[t.evento].u++}
-  $('#tabBody').innerHTML=`<div class="kpis"><div class="kpi"><span>Ingressos vendidos</span><b>${S.tickets.length}</b></div><div class="kpi"><span>Já usados na portaria</span><b>${S.tickets.filter(t=>t.usado).length}</b></div></div>
-   <div class="panel scroll">${Object.keys(ev).length?`<table class="stack"><thead><tr><th>Evento</th><th class="n">Vendidos</th><th class="n">Usados</th><th class="n">Faltam entrar</th></tr></thead><tbody>${Object.entries(ev).map(([k,x])=>`<tr><td>${esc(k)}</td><td class="n">${x.v}</td><td class="n">${x.u}</td><td class="n">${x.v-x.u}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum ingresso vendido ainda.</p>'}</div>`;
+  expire();
+  const D=getIngressosAdmData();
+  const vazio=!D.filtered.length;
+  const evEntries=Object.entries(D.byEv);
+  $('#tabBody').innerHTML=`<div class="kpis">
+      <div class="kpi"><span>Ingressos vendidos</span><b>${D.all.length}</b></div>
+      <div class="kpi pos"><span>Válidos (faltam entrar)</span><b>${D.all.length-D.usados}</b></div>
+      <div class="kpi"><span>Já usados na portaria</span><b>${D.usados}</b></div>
+      <div class="kpi"><span>Eventos com vendas</span><b>${evEntries.length}</b></div>
+    </div>
+    <div class="panel scroll">
+      <h3 style="font-size:22px;margin-bottom:10px">Resumo por evento</h3>
+      ${evEntries.length?`<table class="stack"><thead><tr><th>Evento</th><th class="n">Vendidos</th><th class="n">Usados</th><th class="n">Faltam entrar</th></tr></thead><tbody>${evEntries.map(([k,x])=>`<tr><td>${esc(k)}</td><td class="n">${x.v}</td><td class="n">${x.u}</td><td class="n">${x.v-x.u}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum ingresso vendido ainda.</p>'}
+    </div>
+    <div class="panel">
+      <div class="soc-adm-hd">
+        <div>
+          <h3>Lista nominal de ingressos</h3>
+          <p class="note" style="margin:4px 0 0">Consulte titular, quem comprou, e-mail, telefone e data/hora da compra, e baixe o relatório em PDF.</p>
+        </div>
+        <div class="soc-adm-acts">
+          <button type="button" class="b-gold" id="ingPdf" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>Baixar PDF dos ingressos (${D.filtered.length})</button>
+          <button type="button" class="b-ghost" id="ingCsv" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Exportar CSV</button>
+        </div>
+      </div>
+      <div class="ing-adm-filters">
+        <div>
+          <label for="ingBusca">Buscar ingresso</label>
+          <div class="ent-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="ingBusca" type="search" placeholder="Titular, comprador, e-mail, telefone ou código…" value="${esc(ingBusca)}" aria-label="Buscar ingresso por titular, comprador, e-mail, telefone ou código">
+          </div>
+        </div>
+        <div>
+          <label for="ingEvento">Evento</label>
+          <select id="ingEvento">
+            <option value="todos" ${ingEvento==='todos'?'selected':''}>Todos os eventos</option>
+            ${D.eventos.map(ev=>`<option value="${esc(ev)}" ${ingEvento===ev?'selected':''}>${esc(ev)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label for="ingStatus">Status</label>
+          <select id="ingStatus">
+            <option value="todos" ${ingStatus==='todos'?'selected':''}>Todos</option>
+            <option value="validos" ${ingStatus==='validos'?'selected':''}>Válidos</option>
+            <option value="usados" ${ingStatus==='usados'?'selected':''}>Já usados</option>
+          </select>
+        </div>
+      </div>
+      <div class="scroll" id="ingTableWrap">${renderIngressosTable(D)}</div>
+    </div>`;
+}
+function fmtDateTimeShortBR(ts){
+  if(!ts)return '—';
+  const d=new Date(ts);
+  if(isNaN(d))return '—';
+  const p=n=>String(n).padStart(2,'0');
+  return `${p(d.getDate())}/${p(d.getMonth()+1)}/${String(d.getFullYear()).slice(-2)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function buildIngressosPdf(rows,meta){
+  const W=841.89,H=595.28,ML=32,MR=32,TW=W-ML-MR;
+  const cols=[
+    {lbl:'#',x:ML+4,max:4},
+    {lbl:'Titular',x:ML+24,max:19},
+    {lbl:'E-mail titular',x:ML+132,max:23},
+    {lbl:'Telefone',x:ML+258,max:15},
+    {lbl:'Comprador',x:ML+334,max:18},
+    {lbl:'E-mail comprador',x:ML+434,max:23},
+    {lbl:'Evento',x:ML+560,max:19},
+    {lbl:'Quando comprou',x:ML+660,max:16},
+    {lbl:'Status',x:ML+734,max:8}
+  ];
+  const firstPerPage=18,nextPerPage=24;
+  const pages=[];
+  let offset=0;
+  while(offset<rows.length||pages.length===0){
+    const cap=pages.length===0?firstPerPage:nextPerPage;
+    pages.push(rows.slice(offset,offset+cap));
+    offset+=cap;
+    if(offset>=rows.length)break;
+  }
+  const totalPages=pages.length;
+  const usados=rows.filter(r=>r.usado).length;
+  const validos=rows.length-usados;
+  const txt=(font,size,x,y,s,rgb='0.06 0.07 0.22')=>`BT /${font} ${size} Tf ${rgb} rg 1 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)} Tm (${pdfWinAnsi(s)}) Tj ET`;
+  const rect=(x,y,w,h,rgb)=>`${rgb} rg ${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`;
+  const line=(x1,y1,x2,y2,rgb='0.86 0.88 0.94',lw=0.6)=>`${rgb} RG ${lw} w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`;
+  const streams=pages.map((chunk,pi)=>{
+    const ops=[];
+    let y=H-30;
+    if(pi===0){
+      ops.push(rect(ML,y-64,TW,64,'0.043 0.047 0.173'));
+      ops.push(rect(ML,y-64,TW,3.5,'0.949 0.761 0.188'));
+      ops.push(txt('F2',14.5,ML+16,y-22,'A.A.A.M.U. — LISTA NOMINAL DE INGRESSOS','1 1 1'));
+      ops.push(txt('F1',9.2,ML+16,y-37,'Atlética Medicina Univaço · Relatório de titulares, compradores, e-mails e datas de compra','0.84 0.86 0.96'));
+      ops.push(txt('F1',8.4,ML+16,y-51,`Emitido em ${meta.emitido} · Filtro: ${meta.filtro}`,'0.95 0.84 0.44'));
+      y-=76;
+      ops.push(rect(ML,y-26,TW,26,'0.95 0.96 0.99'));
+      ops.push(line(ML,y-26,ML+TW,y-26,'0.85 0.87 0.94',0.7));
+      ops.push(txt('F2',9.0,ML+12,y-16,`Total listado: ${rows.length}`,'0.06 0.07 0.22'));
+      ops.push(txt('F2',9.0,ML+160,y-16,`Válidos (faltam entrar): ${validos}`,'0.09 0.48 0.23'));
+      ops.push(txt('F2',9.0,ML+360,y-16,`Já usados na portaria: ${usados}`,'0.72 0.38 0.04'));
+      y-=36;
+    }else{
+      ops.push(txt('F2',11,ML,y-12,'A.A.A.M.U. — Lista Nominal de Ingressos (continuação)','0.06 0.07 0.22'));
+      ops.push(txt('F1',8.4,ML+TW-148,y-12,`Emitido em ${meta.emitido}`,'0.42 0.45 0.58'));
+      ops.push(line(ML,y-19,ML+TW,y-19,'0.949 0.761 0.188',1.2));
+      y-=28;
+    }
+    ops.push(rect(ML,y-19,TW,19,'0.10 0.12 0.34'));
+    for(const c of cols)ops.push(txt('F2',7.6,c.x,y-12.5,c.lbl,'1 1 1'));
+    y-=19;
+    const rowH=19.5;
+    const startIdx=pi===0?0:firstPerPage+(pi-1)*nextPerPage;
+    chunk.forEach((r,idx)=>{
+      const ry=y-rowH;
+      if(idx%2===1)ops.push(rect(ML,ry,TW,rowH,'0.965 0.97 0.992'));
+      ops.push(line(ML,ry,ML+TW,ry,'0.88 0.90 0.95',0.5));
+      const baseY=ry+6.2;
+      ops.push(txt('F1',7.4,cols[0].x,baseY,String(startIdx+idx+1),'0.42 0.45 0.58'));
+      ops.push(txt('F2',7.5,cols[1].x,baseY,pdfClip(r.titularNome,cols[1].max),'0.06 0.07 0.22'));
+      ops.push(txt('F1',7.2,cols[2].x,baseY,pdfClip(r.titularEmail||'—',cols[2].max),'0.22 0.25 0.40'));
+      ops.push(txt('F1',7.2,cols[3].x,baseY,pdfClip(r.titularTel?maskWa(r.titularTel):'—',cols[3].max),'0.22 0.25 0.40'));
+      ops.push(txt('F2',7.4,cols[4].x,baseY,pdfClip(r.compradorNome,cols[4].max),'0.10 0.12 0.30'));
+      ops.push(txt('F1',7.2,cols[5].x,baseY,pdfClip(r.compradorEmail||'—',cols[5].max),'0.22 0.25 0.40'));
+      ops.push(txt('F1',7.3,cols[6].x,baseY,pdfClip(r.evento,cols[6].max),'0.12 0.15 0.32'));
+      ops.push(txt('F1',7.2,cols[7].x,baseY,fmtDateTimeShortBR(r.compradoEm),'0.22 0.25 0.40'));
+      ops.push(txt('F2',7.4,cols[8].x,baseY,r.usado?'Usado':'Válido',r.usado?'0.72 0.38 0.04':'0.09 0.48 0.23'));
+      y=ry;
+    });
+    ops.push(line(ML,34,ML+TW,34,'0.85 0.87 0.94',0.6));
+    ops.push(txt('F1',8,ML,21,'Atlética Medicina Univaço (A.A.A.M.U.) · Controle de Ingressos da Diretoria','0.45 0.48 0.60'));
+    ops.push(txt('F1',8,ML+TW-68,21,`Página ${pi+1} de ${totalPages}`,'0.45 0.48 0.60'));
+    return ops.join('\n');
+  });
+  return assemblePdf(streams,W,H);
+}
+function downloadIngressosPdf(){
+  const D=getIngressosAdmData();
+  if(!D.filtered.length)return toast('Nenhum ingresso para gerar PDF neste filtro.','warn');
+  const stLbl={todos:'Todos os status',validos:'Somente válidos',usados:'Somente usados'};
+  const parts=[ingEvento==='todos'?'Todos os eventos':ingEvento,stLbl[ingStatus]||'Todos'];
+  if(ingBusca.trim())parts.push(`Busca: "${ingBusca.trim()}"`);
+  const pdfStr=buildIngressosPdf(D.filtered,{emitido:fmtDateTimeBR(Date.now()),filtro:parts.join(' · ')});
+  triggerPdfDownload(pdfStr,`ingressos-aaamu-${today()}.pdf`);
+  toast(`PDF baixado com ${D.filtered.length} ingresso${D.filtered.length===1?'':'s'}.`,'ok');
+}
+function exportIngressosCsv(){
+  const D=getIngressosAdmData();
+  if(!D.filtered.length)return toast('Nenhum ingresso para exportar neste filtro.','warn');
+  const cell=v=>{let s=String(v??'').replace(/[\r\n]+/g,' ');if(/^[=+\-@\t]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const linhas=[
+    ['#','Titular','E-mail do titular','Telefone do titular','Comprador','E-mail do comprador','Evento','Quando comprou','Status','Código','Pedido'].map(cell),
+    ...D.filtered.map((r,i)=>[i+1,cell(r.titularNome),cell(r.titularEmail),cell(r.titularTel?maskWa(r.titularTel):''),cell(r.compradorNome),cell(r.compradorEmail),cell(r.evento),cell(fmtDateTimeBR(r.compradoEm)),cell(r.usado?'Usado':'Válido'),cell(r.code),cell(r.orderId)])
+  ];
+  const blob=new Blob(['\uFEFF'+linhas.map(l=>l.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`ingressos-aaamu-${today()}.csv`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast('Planilha CSV de ingressos baixada.','ok');
 }
 function tUsuarios(){
   if(sb)return tEquipeDb();
@@ -5371,6 +5780,30 @@ document.addEventListener('click',e=>{
   else if(d.socStatus){haptic(10);socStatus=d.socStatus;if(socStatus==='nao_socio'){socPlano='todos';if($('#socPlano'))$('#socPlano').value='todos'}syncSociosListView()}
   else if(b.id==='socPdf'){haptic(10);downloadSociosPdf()}
   else if(b.id==='socCsv'){haptic(10);exportSociosCsv()}
+  else if(b.id==='ingPdf'){haptic(10);downloadIngressosPdf()}
+  else if(b.id==='ingCsv'){haptic(10);exportIngressosCsv()}
+  else if(d.tkMe){
+    haptic(10);const c=me();if(!c)return;
+    ticketHoldersDraft[d.tkMe]={nome:c.nome||'',email:c.email||'',telefone:maskWa(c.whats||'')};
+    const card=document.querySelector(`.tk-hcard[data-tk-card="${CSS.escape(d.tkMe)}"]`);
+    if(card){
+      const n=card.querySelector('[data-tk-field="nome"]'),em=card.querySelector('[data-tk-field="email"]'),tl=card.querySelector('[data-tk-field="telefone"]');
+      if(n)n.value=c.nome||'';if(em)em.value=c.email||'';if(tl)tl.value=maskWa(c.whats||'');
+      card.classList.remove('invalid');
+    }
+    if($('#cErr'))$('#cErr').textContent='';
+  }
+  else if(d.tkClr){
+    haptic(10);
+    ticketHoldersDraft[d.tkClr]={nome:'',email:'',telefone:''};
+    const card=document.querySelector(`.tk-hcard[data-tk-card="${CSS.escape(d.tkClr)}"]`);
+    if(card){
+      card.querySelectorAll('.tk-h-in').forEach(inp=>inp.value='');
+      card.classList.remove('invalid');
+      card.querySelector('[data-tk-field="nome"]')?.focus();
+    }
+    if($('#cErr'))$('#cErr').textContent='';
+  }
   else if(b.id==='repDemoToggle'){haptic(10);setRepDemo(!repDemoOn);tRelatorio();toast(repDemoOn?'11 vendas simuladas ativadas para teste.':'Vendas simuladas desativadas. Exibindo apenas pedidos reais.',repDemoOn?'ok':undefined)}
   else if(d.edit!==undefined){haptic(10);editItem(d.edit)}
   else if(d.del&&sb){removerDb(d.del)}
@@ -5405,11 +5838,19 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('input',e=>{
   if(['pWa','dWa','ctTel'].includes(e.target.id))e.target.value=maskWa(e.target.value);
+  if(e.target.classList?.contains('tk-h-in')){
+    const key=e.target.dataset.tkKey,field=e.target.dataset.tkField;
+    if(field==='telefone')e.target.value=maskWa(e.target.value);
+    if(key&&field){ticketHoldersDraft[key]??={nome:'',email:'',telefone:''};ticketHoldersDraft[key][field]=e.target.value}
+    e.target.closest('.tk-hcard')?.classList.remove('invalid');
+    if($('#cErr'))$('#cErr').textContent='';
+  }
   if(e.target.id==='entBusca'){entBusca=e.target.value;const el=$('#entList');if(el)el.innerHTML=renderEntregasList(buildEntregasQueue())}
   if(e.target.id==='socBusca'){socBusca=e.target.value;syncSociosListView()}
   if(e.target.id==='finBusca'){finBusca=e.target.value;syncFinVendasView()}
+  if(e.target.id==='ingBusca'){ingBusca=e.target.value;syncIngressosListView()}
 });
-document.addEventListener('change',e=>{if(e.target.id==='socPlano'||e.target.id==='socStatus'){socPlano=$('#socPlano')?.value||socPlano;socStatus=$('#socStatus')?.value||socStatus;syncSociosListView();return}if(e.target.id==='ctFotoFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const side=Math.min(im.width,im.height),sx=Math.round((im.width-side)/2),sy=Math.round(Math.max(0,(im.height-side)*0.25)),out=Math.min(480,side),c=document.createElement('canvas');c.width=out;c.height=out;c.getContext('2d').drawImage(im,sx,sy,side,side,0,0,out,out);contatoDraftFoto=c.toDataURL('image/jpeg',.80);const prev=document.querySelector('#fContato .ct-foto-prev img');if(prev)prev.src=contatoDraftFoto;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ct-foto-prev';d.innerHTML=`<img src="${esc(contatoDraftFoto)}" alt=""><button type="button" class="mini b-ghost" id="ctFotoClear">Remover foto</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='ftCapaFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fotoDraftCapa=c.toDataURL('image/jpeg',.78);const prev=document.querySelector('#fFoto .ft-capa-prev img');if(prev)prev.src=fotoDraftCapa;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ft-capa-prev';d.innerHTML=`<img src="${esc(fotoDraftCapa)}" alt=""><button type="button" class="mini b-ghost" id="ftCapaClear">Usar capa padrão</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
+document.addEventListener('change',e=>{if(e.target.id==='ingEvento'||e.target.id==='ingStatus'){ingEvento=$('#ingEvento')?.value||ingEvento;ingStatus=$('#ingStatus')?.value||ingStatus;syncIngressosListView();return}if(e.target.id==='socPlano'||e.target.id==='socStatus'){socPlano=$('#socPlano')?.value||socPlano;socStatus=$('#socStatus')?.value||socStatus;syncSociosListView();return}if(e.target.id==='ctFotoFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const side=Math.min(im.width,im.height),sx=Math.round((im.width-side)/2),sy=Math.round(Math.max(0,(im.height-side)*0.25)),out=Math.min(480,side),c=document.createElement('canvas');c.width=out;c.height=out;c.getContext('2d').drawImage(im,sx,sy,side,side,0,0,out,out);contatoDraftFoto=c.toDataURL('image/jpeg',.80);const prev=document.querySelector('#fContato .ct-foto-prev img');if(prev)prev.src=contatoDraftFoto;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ct-foto-prev';d.innerHTML=`<img src="${esc(contatoDraftFoto)}" alt=""><button type="button" class="mini b-ghost" id="ctFotoClear">Remover foto</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='ftCapaFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fotoDraftCapa=c.toDataURL('image/jpeg',.78);const prev=document.querySelector('#fFoto .ft-capa-prev img');if(prev)prev.src=fotoDraftCapa;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ft-capa-prev';d.innerHTML=`<img src="${esc(fotoDraftCapa)}" alt=""><button type="button" class="mini b-ghost" id="ftCapaClear">Usar capa padrão</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
 $('#scrim').onclick=()=>{closeDrawer();closeModal()};
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 $('#qrFocus').onclick=e=>{if(e.target.id==='qrFocus')closeQrFocus()};
@@ -5451,7 +5892,7 @@ addEventListener('resize',()=>{if(!indRaf)indRaf=requestAnimationFrame(indTodos)
 document.fonts?.ready.then(indTodos);
 
 addEventListener('hashchange',route);
-if(sb){$('#protoTxt').textContent='o login é real; o Pix e o WhatsApp ainda são simulados (nada é cobrado).';iniciarDb();setInterval(()=>{if(!document.hidden&&curPage==='loja'&&!$('#modal').classList.contains('on'))dbItens().then(()=>{renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart()},()=>{})},20000)}
+if(sb){$('#protoTxt').textContent='o login é real; o Pix e o WhatsApp ainda são simulados (nada é cobrado).';iniciarDb();setInterval(()=>{if(!document.hidden&&curPage==='loja'&&!$('#modal').classList.contains('on'))dbItens().then(()=>{renderShop();if($('#drawer').classList.contains('on')&&view==='cart'&&!document.activeElement?.closest?.('#dBody'))renderCart()},()=>{})},20000)}
 
 /* menu suspenso da Loja (telas <= 1020px) */
 const dd=$('#dd'),ddT=$('#ddT');
@@ -5475,7 +5916,7 @@ function markSec(){
 }
 addEventListener('scroll',()=>{if(!secRaf)secRaf=requestAnimationFrame(markSec)},{passive:true});
 setInterval(()=>{const before=S.orders.filter(o=>o.status==='aguardando').length;expire();if(S.orders.filter(o=>o.status==='aguardando').length!==before&&location.hash.slice(1)!=='diretoria')renderShop()},15000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncResBar();if(sb&&curPage==='loja')dbItens().then(()=>{renderShop();if($('#drawer').classList.contains('on')&&view==='cart')renderCart()},()=>{})}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncResBar();if(sb&&curPage==='loja')dbItens().then(()=>{renderShop();if($('#drawer').classList.contains('on')&&view==='cart'&&!document.activeElement?.closest?.('#dBody'))renderCart()},()=>{})}});
 renderAcctBtn();
 route();
 syncResBar();
