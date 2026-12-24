@@ -877,10 +877,28 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .soc-adm-filters label{margin-top:0;font-size:12px;color:var(--mute)}
 .soc-adm-filters select,.soc-adm-filters input{min-height:42px}
 .soc-code{font-size:11.5px;color:var(--mute);letter-spacing:.02em;white-space:nowrap}
+.soc-stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.soc-stabs button{min-height:38px;padding:0 13px;border-radius:8px;font-size:13px;font-weight:700;background:rgba(11,12,44,.65);color:var(--mute);border:1px solid var(--line)}
+.soc-stabs button[aria-selected="true"]{background:var(--gold);color:#0b0c2c;border-color:var(--gold)}
+.st-none{background:rgba(167,172,217,.14);color:#c5cae9;border:1px solid rgba(167,172,217,.26)}
+.fin-sales-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.fin-skpi{padding:12px 14px;border-radius:10px;background:rgba(11,12,44,.58);border:1px solid var(--line);display:grid;gap:3px}
+.fin-skpi small{font-size:11.5px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.fin-skpi b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;line-height:1.05;color:#fff;font-variant-numeric:tabular-nums}
+.fin-skpi span{font-size:12px;color:var(--mute)}
+.fin-skpi.is-soc{border-color:rgba(242,194,48,.38)}.fin-skpi.is-soc b{color:var(--gold)}
+.fin-skpi.is-ing{border-color:rgba(96,165,250,.36)}.fin-skpi.is-ing b{color:#93c5fd}
+.fin-skpi.is-prod{border-color:rgba(159,210,44,.36)}.fin-skpi.is-prod b{color:var(--lime)}
+.vcat{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.vcat-socio{background:rgba(242,194,48,.16);color:var(--gold);border:1px solid rgba(242,194,48,.42)}
+.vcat-ingresso{background:rgba(59,130,246,.16);color:#93c5fd;border:1px solid rgba(59,130,246,.4)}
+.vcat-produto{background:rgba(159,210,44,.14);color:var(--lime);border:1px solid rgba(159,210,44,.38)}
+.fin-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
 @media(max-width:760px){
   .soc-adm-filters{grid-template-columns:1fr}
   .soc-adm-acts{width:100%}
   .soc-adm-acts button{flex:1 1 160px;justify-content:center}
+  .fin-sales-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* tela de abertura relâmpago (preloader 1x por sessão) */
 .splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(ellipse 68% 54% at 50% 46%,rgba(33,43,166,.34),rgba(11,12,44,.98) 72%),#0b0c2c;transition:opacity .28s var(--ease),transform .32s var(--ease);pointer-events:auto}
@@ -1903,7 +1921,8 @@ async function dbConta(){
   if(!can('pedidos'))qs=qs.eq('cliente_id',uid);
   let qp=sb.from('retiradas').select('*').order('criado_em',{ascending:false}).limit(2000);
   if(!(can('pedidos')||can('portaria')))qp=qp.eq('cliente_id',uid);
-  const [o,t,s,f,eq,pk]=await Promise.all([q,qt,qs,can('financeiro')?sb.from('financeiro').select('*').order('data',{ascending:false}).limit(5000):none,can('usuarios')?sb.from('equipe').select('*').order('criado_em'):none,qp]);
+  const qpf=can('pedidos')?sb.from('perfis').select('*').order('criado_em',{ascending:false}).limit(3000):none;
+  const [o,t,s,f,eq,pk,pf]=await Promise.all([q,qt,qs,can('financeiro')?sb.from('financeiro').select('*').order('data',{ascending:false}).limit(5000):none,can('usuarios')?sb.from('equipe').select('*').order('criado_em'):none,qp,qpf]);
   for(const r of [o,t,s,f,eq,pk])if(r.error)throw r.error;
   S.orders=o.data.map(mapOrder);
   S.tickets=t.data.map(x=>{const i=item(x.item_id);return {code:x.codigo,orderId:x.pedido_id,itemId:x.item_id,nome:x.nome,evento:x.evento,data:i?.data||'',hora:i?.hora||'',local:i?.local||'',usado:!!x.usado_em,usadoEm:ms(x.usado_em)}});
@@ -1911,6 +1930,23 @@ async function dbConta(){
   S.fin=f.data.map(x=>({id:x.id,tipo:x.tipo,cat:x.categoria,forma:x.forma,valor:+x.valor,data:String(x.data).slice(0,10),desc:x.descricao,auto:x.automatico}));
   S.equipe=eq.data;
   S.pickups=pk.data.map(x=>({code:x.codigo,orderId:x.pedido_id,customerId:x.cliente_id,nome:x.nome,itens:x.itens||[],status:x.status,criadoEm:ms(x.criado_em),retiradoEm:ms(x.retirado_em)}));
+  if(!pf.error&&Array.isArray(pf.data)&&pf.data.length){
+    const myEmail=String(sess.user.email||'').toLowerCase();
+    const byId=new Map((S.customers||[]).map(c=>[c.id,c]));
+    for(const x of pf.data){
+      const prev=byId.get(x.id);
+      byId.set(x.id,{
+        id:x.id,
+        email:prev?.email||(x.id===uid?myEmail:''),
+        nome:x.nome||prev?.nome||'',
+        turma:x.turma||prev?.turma||'',
+        whats:x.whatsapp||prev?.whats||'',
+        waOk:!!x.whatsapp_ok,
+        criadoEm:ms(x.criado_em)||prev?.criadoEm||0
+      });
+    }
+    S.customers=[...byId.values()];
+  }
 }
 async function dbPlantao(){
   try{
@@ -3934,20 +3970,334 @@ function doVenda(e){
   S.orders.unshift(o);confirmPay(o,o.forma);renderAdm();
   $('#vRes').innerHTML=`<div class="result r-ok"><h2>Venda registrada</h2><p>${esc(o.id)} · ${q}× ${esc(nomeVar(k))} · ${brl(o.total)} (${esc(o.forma)})</p></div>`;renderShop();
 }
-function tFin(){
-  const months=[...new Set(S.fin.map(f=>f.data.slice(0,7)).concat(today().slice(0,7)))].sort().reverse();
+let finCat='todos',finBusca='';
+function vendaCatOf(x){
+  const it=item(x.id);
+  if(it?.sec==='socio'||String(x.id||'').startsWith('socio')||/s[oó]cio/i.test(String(x.nome||'')))return 'socio';
+  if(it?.sec==='ingresso'||String(x.id||'').startsWith('ing'))return 'ingresso';
+  return 'produto';
+}
+const VCAT_LBL={todos:'Todas as vendas',socio:'Sócio',ingresso:'Ingresso',produto:'Produto'};
+function getFinUnifiedData(){
+  expire();
+  const orderMonths=(S.orders||[]).filter(o=>o.status==='pago').map(o=>ymd(o.pagoEm||o.criado).slice(0,7)).filter(Boolean);
+  const months=[...new Set([...S.fin.map(f=>f.data.slice(0,7)),...orderMonths,today().slice(0,7)])].sort().reverse();
   const L=S.fin.filter(f=>finMonth==='todos'||f.data.startsWith(finMonth)).sort((a,b)=>b.data.localeCompare(a.data));
   const ent=L.filter(f=>f.tipo==='entrada'),sai=L.filter(f=>f.tipo==='saida');
   const E=ent.reduce((a,f)=>a+f.valor,0),Sd=sai.reduce((a,f)=>a+f.valor,0);
+  const allSales=[];
+  for(const o of (S.orders||[])){
+    if(o.status!=='pago')continue;
+    const ts=o.pagoEm||o.criado||0;
+    const dIso=ymd(ts);
+    if(finMonth!=='todos'&&!dIso.startsWith(finMonth))continue;
+    for(const x of (o.itens||[])){
+      const cat=vendaCatOf(x);
+      const qtd=Math.max(1,Number(x.qtd)||1);
+      const unit=Number(x.preco)||0;
+      const val=qtd*unit;
+      allSales.push({
+        ts,dataIso:dIso,orderId:o.id||'',nome:String(o.nome||'Sem nome').trim(),turma:String(o.turma||'').trim(),
+        cat,item:String(x.nome||'Item').trim(),qtd,unit,val,forma:String(o.forma||'Pix'),origem:o.origem==='site'?'Site':'Manual'
+      });
+    }
+  }
+  allSales.sort((a,b)=>b.ts-a.ts);
+  const sums={todos:{val:0,qtd:0,linhas:0},socio:{val:0,qtd:0,linhas:0},ingresso:{val:0,qtd:0,linhas:0},produto:{val:0,qtd:0,linhas:0}};
+  for(const r of allSales){
+    sums.todos.val+=r.val;sums.todos.qtd+=r.qtd;sums.todos.linhas++;
+    sums[r.cat].val+=r.val;sums[r.cat].qtd+=r.qtd;sums[r.cat].linhas++;
+  }
+  const q=normTxt(finBusca);
+  const sales=allSales.filter(r=>{
+    if(finCat!=='todos'&&r.cat!==finCat)return false;
+    if(q){
+      const hay=normTxt([r.nome,r.turma,r.orderId,r.item,VCAT_LBL[r.cat],r.forma,r.origem].join(' '));
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  });
+  return {months,L,ent,sai,E,Sd,allSales,sales,sums};
+}
+function renderFinVendasTable(F){
+  if(!F.allSales.length){
+    return '<p class="note" style="margin:6px 0">Nenhuma venda confirmada neste período.</p>';
+  }
+  if(!F.sales.length){
+    return `<p class="note" style="margin:6px 0">Nenhuma venda encontrada com os filtros atuais${finBusca?` ("${esc(finBusca)}")`:''}.</p>`;
+  }
+  const totFilt=F.sales.reduce((a,r)=>a+r.val,0);
+  const qtdFilt=F.sales.reduce((a,r)=>a+r.qtd,0);
+  return `<table class="stack"><thead><tr><th>Data</th><th>Pedido</th><th>Cliente</th><th>Tipo</th><th>Item</th><th class="n">Qtd</th><th>Forma</th><th class="n">Valor</th></tr></thead><tbody>${F.sales.map(r=>`<tr>
+    <td>${r.dataIso?fmtDateBR(r.dataIso):'—'}</td>
+    <td><code class="soc-code">${esc(r.orderId)}</code></td>
+    <td><b>${esc(r.nome)}</b>${r.turma?`<br><span class="note">${esc(r.turma)}</span>`:''}</td>
+    <td><span class="vcat vcat-${r.cat}">${VCAT_LBL[r.cat]}</span></td>
+    <td>${esc(r.item)}</td>
+    <td class="n">${r.qtd}</td>
+    <td>${esc(r.forma)} <span class="note">· ${r.origem}</span></td>
+    <td class="n" style="color:var(--ok);font-weight:700">${brl(r.val)}</td>
+  </tr>`).join('')}</tbody><tfoot><tr><td colspan="5"><b>Total listado (${F.sales.length} ${F.sales.length===1?'lançamento':'lançamentos'})</b></td><td class="n"><b>${qtdFilt}</b></td><td></td><td class="n"><b>${brl(totFilt)}</b></td></tr></tfoot></table>`;
+}
+function syncFinVendasView(){
+  const F=getFinUnifiedData();
+  const wrap=$('#finVendasWrap');
+  if(wrap)wrap.innerHTML=renderFinVendasTable(F);
+  const btn=$('#finVendasPdf');
+  if(btn)btn.disabled=!F.sales.length;
+}
+function tFin(){
+  const F=getFinUnifiedData();
+  const {months,L,ent,sai,E,Sd,sums}=F;
   const vendas=ent.filter(f=>f.cat==='Vendas'||f.cat==='Eventos');
   const byCat=CATS.map(c=>({c,e:ent.filter(f=>f.cat===c).reduce((a,f)=>a+f.valor,0),s:sai.filter(f=>f.cat===c).reduce((a,f)=>a+f.valor,0)}));
   const max=Math.max(1,...byCat.map(x=>Math.max(x.e,x.s)));
   const mname=m=>m==='todos'?'Todos os meses':new Date(m+'-02').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
-  $('#tabBody').innerHTML=`<div class="row" style="margin-top:16px"><div style="flex:0 1 240px"><label for="fMes">Mês</label><select id="fMes">${['todos',...months].map(m=>`<option value="${m}" ${m===finMonth?'selected':''}>${mname(m)}</option>`).join('')}</select></div><button class="b-lime" data-newfin>+ Lançamento</button><button class="b-ghost" data-csv>Exportar CSV</button></div>
-   <div class="kpis"><div class="kpi pos"><span>Entradas</span><b>${brl(E)}</b></div><div class="kpi neg"><span>Saídas</span><b>${brl(Sd)}</b></div><div class="kpi ${E-Sd>=0?'pos':'neg'}"><span>Saldo</span><b>${brl(E-Sd)}</b></div><div class="kpi"><span>Ticket médio das vendas</span><b>${brl(vendas.length?vendas.reduce((a,f)=>a+f.valor,0)/vendas.length:0)}</b></div></div>
-   <div class="panel"><h3 style="font-size:22px;margin-bottom:10px">Por categoria</h3><div class="bars">${byCat.filter(x=>x.e||x.s).map(x=>`${x.e?`<div class="bar"><span>${x.c}</span><i style="width:${x.e/max*100}%"></i><span class="v">+ ${brl(x.e)}</span></div>`:''}${x.s?`<div class="bar"><span>${x.e?'':x.c}</span><i class="out" style="width:${x.s/max*100}%"></i><span class="v">− ${brl(x.s)}</span></div>`:''}`).join('')||'<p class="note">Sem lançamentos neste mês.</p>'}</div><p class="note">Azul: entradas. Vermelho: saídas.</p></div>
+  const semDados=!F.allSales.length&&!L.length;
+  $('#tabBody').innerHTML=`<div class="row" style="margin-top:16px;align-items:flex-end">
+      <div style="flex:0 1 240px"><label for="fMes">Período</label><select id="fMes">${['todos',...months].map(m=>`<option value="${m}" ${m===finMonth?'selected':''}>${mname(m)}</option>`).join('')}</select></div>
+      <button type="button" class="b-gold" id="finPdf" ${semDados?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>Baixar PDF (Vendas + Caixa)</button>
+      <button type="button" class="b-lime" data-newfin>+ Lançamento</button>
+      <button type="button" class="b-ghost" data-csv>Exportar CSV</button>
+    </div>
+   <div class="kpis">
+     <div class="kpi pos"><span>Entradas</span><b>${brl(E)}</b></div>
+     <div class="kpi neg"><span>Saídas</span><b>${brl(Sd)}</b></div>
+     <div class="kpi ${E-Sd>=0?'pos':'neg'}"><span>Saldo</span><b>${brl(E-Sd)}</b></div>
+     <div class="kpi"><span>Ticket médio das vendas</span><b>${brl(vendas.length?vendas.reduce((a,f)=>a+f.valor,0)/vendas.length:0)}</b></div>
+   </div>
+   <div class="panel">
+     <div class="soc-adm-hd">
+       <div>
+         <h3>Todas as vendas em conjunto</h3>
+         <p class="note" style="margin:4px 0 0">Planos Sócio, ingressos e produtos consolidados em um só painel.</p>
+       </div>
+       <div class="soc-adm-acts">
+         <button type="button" class="b-gold" id="finVendasPdf" ${!F.sales.length?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>Baixar PDF das vendas</button>
+       </div>
+     </div>
+     <div class="fin-sales-kpis">
+       <div class="fin-skpi"><small>Total vendido</small><b>${brl(sums.todos.val)}</b><span>${sums.todos.qtd} ${sums.todos.qtd===1?'item':'itens'}</span></div>
+       <div class="fin-skpi is-soc"><small>Planos Sócio</small><b>${brl(sums.socio.val)}</b><span>${sums.socio.qtd} ${sums.socio.qtd===1?'adesão':'adesões'}</span></div>
+       <div class="fin-skpi is-ing"><small>Ingressos</small><b>${brl(sums.ingresso.val)}</b><span>${sums.ingresso.qtd} ${sums.ingresso.qtd===1?'ingresso':'ingressos'}</span></div>
+       <div class="fin-skpi is-prod"><small>Produtos</small><b>${brl(sums.produto.val)}</b><span>${sums.produto.qtd} ${sums.produto.qtd===1?'peça':'peças'}</span></div>
+     </div>
+     <div class="fin-toolbar">
+       <div class="soc-stabs" role="tablist" aria-label="Filtrar vendas por frente" style="margin-bottom:0">
+         <button type="button" role="tab" data-fin-cat="todos" aria-selected="${finCat==='todos'}">Todas (${sums.todos.linhas})</button>
+         <button type="button" role="tab" data-fin-cat="socio" aria-selected="${finCat==='socio'}">Sócios (${sums.socio.linhas})</button>
+         <button type="button" role="tab" data-fin-cat="ingresso" aria-selected="${finCat==='ingresso'}">Ingressos (${sums.ingresso.linhas})</button>
+         <button type="button" role="tab" data-fin-cat="produto" aria-selected="${finCat==='produto'}">Produtos (${sums.produto.linhas})</button>
+       </div>
+       <div class="ent-search" style="flex:1 1 240px;max-width:360px">
+         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+         <input id="finBusca" type="search" placeholder="Buscar cliente, turma, item ou pedido…" value="${esc(finBusca)}" aria-label="Buscar venda por cliente, turma, item ou pedido">
+       </div>
+     </div>
+     <div class="scroll" id="finVendasWrap">${renderFinVendasTable(F)}</div>
+   </div>
+   <div class="panel"><h3 style="font-size:22px;margin-bottom:10px">Por categoria (Caixa)</h3><div class="bars">${byCat.filter(x=>x.e||x.s).map(x=>`${x.e?`<div class="bar"><span>${x.c}</span><i style="width:${x.e/max*100}%"></i><span class="v">+ ${brl(x.e)}</span></div>`:''}${x.s?`<div class="bar"><span>${x.e?'':x.c}</span><i class="out" style="width:${x.s/max*100}%"></i><span class="v">− ${brl(x.s)}</span></div>`:''}`).join('')||'<p class="note">Sem lançamentos neste mês.</p>'}</div><p class="note">Azul: entradas. Vermelho: saídas.</p></div>
    <div id="newFin"></div><div id="csvOut"></div>
-   <div class="panel scroll"><table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th class="n">Valor</th></tr></thead><tbody>${L.map(f=>`<tr><td>${f.data.split('-').reverse().join('/')}</td><td>${esc(f.desc)}${f.auto?' <span class="st st-wait">automático</span>':''}</td><td>${esc(f.cat)}</td><td>${esc(f.forma)}</td><td class="n" style="color:${f.tipo==='entrada'?'var(--ok)':'var(--bad)'}">${f.tipo==='entrada'?'+':'−'} ${brl(f.valor)}</td></tr>`).join('')}</tbody></table></div>`;
+   <div class="panel scroll"><h3 style="font-size:22px;margin-bottom:10px">Lançamentos do caixa</h3>${L.length?`<table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th class="n">Valor</th></tr></thead><tbody>${L.map(f=>`<tr><td>${f.data.split('-').reverse().join('/')}</td><td>${esc(f.desc)}${f.auto?' <span class="st st-wait">automático</span>':''}</td><td>${esc(f.cat)}</td><td>${esc(f.forma)}</td><td class="n" style="color:${f.tipo==='entrada'?'var(--ok)':'var(--bad)'}">${f.tipo==='entrada'?'+':'−'} ${brl(f.valor)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Sem lançamentos no caixa para este período.</p>'}</div>`;
+}
+function buildFinanceiroPdf(F,opts){
+  const W=595.28,H=841.89,ML=34,MR=34,TW=W-ML-MR;
+  const txt=(font,size,x,y,s,rgb='0.06 0.07 0.22')=>`BT /${font} ${size} Tf ${rgb} rg 1 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)} Tm (${pdfWinAnsi(s)}) Tj ET`;
+  const rect=(x,y,w,h,rgb)=>`${rgb} rg ${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`;
+  const line=(x1,y1,x2,y2,rgb='0.86 0.88 0.94',lw=0.6)=>`${rgb} RG ${lw} w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`;
+  const pages=[];
+  let ops=[],y=H-34;
+  const newPage=(first=false)=>{
+    if(ops.length)pages.push(ops);
+    ops=[];y=H-34;
+    if(first){
+      ops.push(rect(ML,y-68,TW,68,'0.043 0.047 0.173'));
+      ops.push(rect(ML,y-68,TW,3.5,'0.949 0.761 0.188'));
+      ops.push(txt('F2',14.5,ML+14,y-24,opts.title,'1 1 1'));
+      ops.push(txt('F1',9.2,ML+14,y-40,'Atlética Medicina Univaço (A.A.A.M.U.) · Consolidado de Sócios, Ingressos e Produtos','0.84 0.86 0.96'));
+      ops.push(txt('F1',8.4,ML+14,y-54,`Emitido em ${opts.emitido} · Período: ${opts.periodo} · Filtro: ${opts.filtro}`,'0.95 0.84 0.44'));
+      y-=80;
+      const boxW=(TW-18)/4;
+      const cards=opts.includeCaixa
+        ?[
+          {t:'ENTRADAS (CAIXA)',v:brl(F.E),c:'0.09 0.48 0.23'},
+          {t:'SAÍDAS (CAIXA)',v:brl(F.Sd),c:'0.72 0.12 0.19'},
+          {t:'SALDO DO PERÍODO',v:brl(F.E-F.Sd),c:(F.E-F.Sd)>=0?'0.09 0.48 0.23':'0.72 0.12 0.19'},
+          {t:'TOTAL VENDAS',v:brl(F.sums.todos.val),c:'0.06 0.07 0.22'}
+        ]
+        :[
+          {t:'TOTAL VENDIDO',v:brl(F.sums.todos.val),c:'0.06 0.07 0.22'},
+          {t:'PLANOS SÓCIO',v:brl(F.sums.socio.val),c:'0.68 0.48 0.04'},
+          {t:'INGRESSOS',v:brl(F.sums.ingresso.val),c:'0.12 0.36 0.76'},
+          {t:'PRODUTOS',v:brl(F.sums.produto.val),c:'0.09 0.48 0.23'}
+        ];
+      cards.forEach((cd,i)=>{
+        const bx=ML+i*(boxW+6);
+        ops.push(rect(bx,y-36,boxW,36,'0.955 0.962 0.99'));
+        ops.push(line(bx,y-36,bx+boxW,y-36,'0.85 0.87 0.94',0.6));
+        ops.push(txt('F1',7.2,bx+8,y-12,cd.t,'0.40 0.43 0.56'));
+        ops.push(txt('F2',11,bx+8,y-27,cd.v,cd.c));
+      });
+      y-=46;
+      ops.push(rect(ML,y-22,TW,22,'0.975 0.978 0.995'));
+      ops.push(txt('F1',8.2,ML+10,y-14,`Resumo por frente — Sócios: ${brl(F.sums.socio.val)} (${F.sums.socio.qtd}) · Ingressos: ${brl(F.sums.ingresso.val)} (${F.sums.ingresso.qtd}) · Produtos: ${brl(F.sums.produto.val)} (${F.sums.produto.qtd})`,'0.18 0.20 0.36'));
+      y-=34;
+    }else{
+      ops.push(txt('F2',10.5,ML,y-12,opts.title+' (continuação)','0.06 0.07 0.22'));
+      ops.push(txt('F1',8.2,ML+TW-140,y-12,`Emitido em ${opts.emitido}`,'0.42 0.45 0.58'));
+      ops.push(line(ML,y-19,ML+TW,y-19,'0.949 0.761 0.188',1.2));
+      y-=30;
+    }
+  };
+  const ensureSpace=(need,onNew)=>{if(y-need<52){newPage(false);if(onNew)onNew()}};
+  newPage(true);
+
+  const vCols=[
+    {lbl:'Data',x:ML+4,max:10},
+    {lbl:'Cliente',x:ML+58,max:22},
+    {lbl:'Tipo',x:ML+182,max:9},
+    {lbl:'Item',x:ML+236,max:28},
+    {lbl:'Qtd',x:ML+396,max:4},
+    {lbl:'Forma',x:ML+420,max:9},
+    {lbl:'Valor',x:ML+470,max:12}
+  ];
+  const drawVendasHead=()=>{
+    ops.push(rect(ML,y-19,TW,19,'0.10 0.12 0.34'));
+    for(const c of vCols)ops.push(txt('F2',8,c.x,y-12.5,c.lbl,'1 1 1'));
+    y-=19;
+  };
+  ops.push(txt('F2',10.5,ML,y-10,`Vendas consolidadas (${F.sales.length} ${F.sales.length===1?'lançamento':'lançamentos'})`,'0.06 0.07 0.22'));
+  y-=18;
+  if(F.sales.length){
+    drawVendasHead();
+    const rowH=18;
+    F.sales.forEach((r,idx)=>{
+      ensureSpace(rowH+20,drawVendasHead);
+      const ry=y-rowH;
+      if(idx%2===1)ops.push(rect(ML,ry,TW,rowH,'0.965 0.97 0.992'));
+      ops.push(line(ML,ry,ML+TW,ry,'0.88 0.90 0.95',0.45));
+      const by=ry+5.8;
+      const catRgb=r.cat==='socio'?'0.68 0.48 0.04':r.cat==='ingresso'?'0.12 0.36 0.76':'0.09 0.48 0.23';
+      ops.push(txt('F1',7.8,vCols[0].x,by,r.dataIso?fmtDateBR(r.dataIso):'—','0.30 0.33 0.46'));
+      ops.push(txt('F2',8,vCols[1].x,by,pdfClip(r.nome,vCols[1].max),'0.06 0.07 0.22'));
+      ops.push(txt('F2',7.8,vCols[2].x,by,VCAT_LBL[r.cat],catRgb));
+      ops.push(txt('F1',7.8,vCols[3].x,by,pdfClip(r.item,vCols[3].max),'0.16 0.19 0.34'));
+      ops.push(txt('F1',7.8,vCols[4].x,by,String(r.qtd),'0.16 0.19 0.34'));
+      ops.push(txt('F1',7.8,vCols[5].x,by,pdfClip(r.forma,vCols[5].max),'0.30 0.33 0.46'));
+      ops.push(txt('F2',8,vCols[6].x,by,brl(r.val),'0.09 0.48 0.23'));
+      y=ry;
+    });
+    const totV=F.sales.reduce((a,r)=>a+r.val,0),totQ=F.sales.reduce((a,r)=>a+r.qtd,0);
+    ensureSpace(24);
+    ops.push(rect(ML,y-20,TW,20,'0.93 0.945 0.985'));
+    ops.push(txt('F2',8.5,ML+6,y-13,`TOTAL DAS VENDAS LISTADAS (${totQ} ${totQ===1?'item':'itens'})`,'0.06 0.07 0.22'));
+    ops.push(txt('F2',8.8,vCols[6].x,y-13,brl(totV),'0.06 0.07 0.22'));
+    y-=32;
+  }else{
+    ops.push(txt('F1',8.6,ML,y-10,'Nenhuma venda confirmada neste filtro.','0.42 0.45 0.58'));
+    y-=24;
+  }
+
+  if(opts.includeCaixa&&F.L.length){
+    const cCols=[
+      {lbl:'Data',x:ML+4,max:10},
+      {lbl:'Descrição',x:ML+62,max:42},
+      {lbl:'Categoria',x:ML+304,max:14},
+      {lbl:'Forma',x:ML+388,max:12},
+      {lbl:'Valor',x:ML+458,max:14}
+    ];
+    const drawCaixaHead=()=>{
+      ops.push(rect(ML,y-19,TW,19,'0.10 0.12 0.34'));
+      for(const c of cCols)ops.push(txt('F2',8,c.x,y-12.5,c.lbl,'1 1 1'));
+      y-=19;
+    };
+    ensureSpace(58);
+    ops.push(txt('F2',10.5,ML,y-10,`Movimentações de caixa — Entradas e Saídas (${F.L.length})`,'0.06 0.07 0.22'));
+    y-=18;
+    drawCaixaHead();
+    const rowH=18;
+    F.L.forEach((f,idx)=>{
+      ensureSpace(rowH+12,drawCaixaHead);
+      const ry=y-rowH;
+      if(idx%2===1)ops.push(rect(ML,ry,TW,rowH,'0.965 0.97 0.992'));
+      ops.push(line(ML,ry,ML+TW,ry,'0.88 0.90 0.95',0.45));
+      const by=ry+5.8;
+      const isIn=f.tipo==='entrada';
+      ops.push(txt('F1',7.8,cCols[0].x,by,fmtDateBR(f.data),'0.30 0.33 0.46'));
+      ops.push(txt('F1',8,cCols[1].x,by,pdfClip(f.desc,cCols[1].max),'0.06 0.07 0.22'));
+      ops.push(txt('F1',7.8,cCols[2].x,by,pdfClip(f.cat,cCols[2].max),'0.26 0.29 0.42'));
+      ops.push(txt('F1',7.8,cCols[3].x,by,pdfClip(f.forma,cCols[3].max),'0.26 0.29 0.42'));
+      ops.push(txt('F2',8,cCols[4].x,by,(isIn?'+ ':'- ')+brl(f.valor),isIn?'0.09 0.48 0.23':'0.72 0.12 0.19'));
+      y=ry;
+    });
+  }
+
+  if(ops.length)pages.push(ops);
+  const totalPages=pages.length;
+  const streams=pages.map((pOps,pi)=>{
+    pOps.push(line(ML,36,ML+TW,36,'0.85 0.87 0.94',0.6));
+    pOps.push(txt('F1',8,ML,23,'Atlética Medicina Univaço (A.A.A.M.U.) · Relatório Financeiro e de Vendas','0.45 0.48 0.60'));
+    pOps.push(txt('F1',8,ML+TW-64,23,`Página ${pi+1} de ${totalPages}`,'0.45 0.48 0.60'));
+    return pOps.join('\n');
+  });
+  return assemblePdf(streams,W,H);
+}
+function assemblePdf(streams,W=595.28,H=841.89){
+  const objs=[];
+  const addObj=body=>{objs.push(body);return objs.length};
+  const catalogId=addObj('');
+  const pagesId=addObj('');
+  const font1Id=addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  const font2Id=addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const pageIds=[];
+  for(const st of streams){
+    const contentId=addObj(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
+    const pid=addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${font1Id} 0 R /F2 ${font2Id} 0 R >> >> /Contents ${contentId} 0 R >>`);
+    pageIds.push(pid);
+  }
+  objs[catalogId-1]=`<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+  objs[pagesId-1]=`<< /Type /Pages /Kids [${pageIds.map(id=>`${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
+  let pdf='%PDF-1.4\n';
+  const offsets=[0];
+  for(let i=0;i<objs.length;i++){
+    offsets.push(pdf.length);
+    pdf+=`${i+1} 0 obj\n${objs[i]}\nendobj\n`;
+  }
+  const xrefPos=pdf.length;
+  pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`;
+  for(let i=1;i<=objs.length;i++){
+    pdf+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;
+  }
+  pdf+=`trailer\n<< /Size ${objs.length+1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+  return pdf;
+}
+function triggerPdfDownload(pdfStr,filename){
+  const bytes=new Uint8Array(pdfStr.length);
+  for(let i=0;i<pdfStr.length;i++)bytes[i]=pdfStr.charCodeAt(i)&0xFF;
+  const blob=new Blob([bytes],{type:'application/pdf'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function downloadFinanceiroPdf(includeCaixa=true){
+  const F=getFinUnifiedData();
+  if(includeCaixa&&!F.allSales.length&&!F.L.length)return toast('Sem vendas ou movimentações neste período para gerar PDF.','warn');
+  if(!includeCaixa&&!F.sales.length)return toast('Nenhuma venda neste filtro para gerar PDF.','warn');
+  const mname=m=>m==='todos'?'Todos os meses':new Date(m+'-02').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  const filtroParts=[VCAT_LBL[finCat]||'Todas as vendas'];
+  if(finBusca.trim())filtroParts.push(`Busca: "${finBusca.trim()}"`);
+  const pdfStr=buildFinanceiroPdf(F,{
+    includeCaixa,
+    title:includeCaixa?'A.A.A.M.U. — RELATÓRIO FINANCEIRO E VENDAS':'A.A.A.M.U. — RELATÓRIO DE VENDAS CONSOLIDADAS',
+    emitido:fmtDateTimeBR(Date.now()),
+    periodo:mname(finMonth),
+    filtro:filtroParts.join(' · ')
+  });
+  const slug=finMonth==='todos'?'geral':finMonth;
+  triggerPdfDownload(pdfStr,`${includeCaixa?'financeiro-vendas':'vendas-consolidadas'}-aaamu-${slug}.pdf`);
+  toast('PDF baixado com sucesso.','ok');
 }
 function newFinForm(){
   $('#newFin').innerHTML=`<form class="panel" id="fFin"><div class="row"><div><label for="nTipo">Tipo</label><select id="nTipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div><div><label for="nCat">Categoria</label><select id="nCat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label for="nForma">Forma</label><select id="nForma">${FORMAS.map(c=>`<option>${c}</option>`).join('')}</select></div></div>
@@ -4199,7 +4549,7 @@ function tPedidos(){
    <div class="panel scroll"><div class="soc-adm-hd" style="margin-bottom:8px"><h3 style="font-size:22px">Sócios ativos (${socios.length})</h3><button type="button" class="mini b-gold" data-tab="socios">Ver aba Sócios e baixar PDF</button></div>${socios.length?`<table class="stack"><thead><tr><th>Nome</th><th>WhatsApp</th><th>Plano</th><th>Desde</th></tr></thead><tbody>${socios.map(s=>`<tr><td>${esc(s.nome)}</td><td>${esc(maskWa(s.whats||''))}</td><td>${esc(s.plano)}</td><td>${new Date(s.desde).toLocaleDateString('pt-BR')}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Nenhum sócio ainda.</p>'}</div>`;
 }
 
-/* área da diretoria: gestão de sócios + download direto em PDF */
+/* área da diretoria: gestão de sócios (quem é sócio e quem não é) + download direto em PDF */
 let socBusca='',socPlano='todos',socStatus='todos';
 function socioIsoDate(m){
   if(m.validadeIso&&/^\d{4}-\d{2}-\d{2}$/.test(m.validadeIso))return m.validadeIso;
@@ -4210,123 +4560,181 @@ function getSociosAdmData(){
   const ordById=new Map((S.orders||[]).map(o=>[o.id,o]));
   const custById=new Map((S.customers||[]).map(c=>[c.id,c]));
   const hoje=today();
-  const seenKeys=new Set();
-  const list=[];
+  const people=new Map();
+  const personKey=(cid,email,nome,whats)=>{
+    if(cid)return 'id:'+cid;
+    const em=String(email||'').trim().toLowerCase();
+    if(em)return 'em:'+em;
+    const nm=normTxt(nome);
+    const wa=String(whats||'').replace(/\D/g,'');
+    return wa?`nm:${nm}|${wa}`:`nm:${nm}`;
+  };
+  const upsert=(key,data)=>{
+    const prev=people.get(key);
+    if(!prev){people.set(key,data);return}
+    const rank={ativo:3,vencido:2,nao_socio:1};
+    const better=rank[data.situacao]>rank[prev.situacao]||(rank[data.situacao]===rank[prev.situacao]&&data.validadeIso>prev.validadeIso);
+    people.set(key,{
+      ...prev,
+      nome:prev.nome&&prev.nome!=='Sem nome'?prev.nome:data.nome,
+      turma:prev.turma||data.turma,
+      email:prev.email||data.email,
+      whats:prev.whats||data.whats,
+      pedidos:Math.max(prev.pedidos||0,data.pedidos||0),
+      ...(better?{
+        situacao:data.situacao,ativo:data.ativo,plano:data.plano,validade:data.validade,validadeIso:data.validadeIso,
+        code:data.code||prev.code,orderId:data.orderId||prev.orderId,criadoEm:data.criadoEm||prev.criadoEm
+      }:{})
+    });
+  };
+  const ordCountByKey=new Map();
+  for(const o of (S.orders||[])){
+    if(o.status!=='pago')continue;
+    const k=personKey(o.customerId,o.email,o.nome,o.whats);
+    ordCountByKey.set(k,(ordCountByKey.get(k)||0)+1);
+  }
   for(const m of (S.members||[])){
     const o=m.orderId?ordById.get(m.orderId):null;
     const cu=m.customerId?custById.get(m.customerId):null;
     const iso=socioIsoDate(m);
     const ativo=iso?iso>=hoje:true;
-    const key=m.orderId?`${m.orderId}::${normTxt(m.plano)}`:m.code;
-    seenKeys.add(key);
-    list.push({
-      code:m.code||'',
-      orderId:m.orderId||'',
-      nome:String(m.nome||o?.nome||cu?.nome||'Sem nome').trim(),
+    const nome=String(m.nome||o?.nome||cu?.nome||'Sem nome').trim();
+    const email=String(o?.email||cu?.email||'').trim();
+    const whats=String(o?.whats||cu?.whats||'').trim();
+    const k=personKey(m.customerId||o?.customerId,email,nome,whats);
+    upsert(k,{
+      situacao:ativo?'ativo':'vencido',ativo,
+      code:m.code||'',orderId:m.orderId||'',nome,
       plano:String(m.plano||'Sócio Croco').trim(),
-      validade:m.validade||(iso?fmtDateBR(iso):'—'),
-      validadeIso:iso,
-      ativo,
-      turma:String(o?.turma||cu?.turma||'').trim(),
-      email:String(o?.email||cu?.email||'').trim(),
-      whats:String(o?.whats||cu?.whats||'').trim(),
-      criadoEm:m.criadoEm||o?.pagoEm||o?.criado||0
+      validade:m.validade||(iso?fmtDateBR(iso):'—'),validadeIso:iso,
+      turma:String(o?.turma||cu?.turma||'').trim(),email,whats,
+      criadoEm:m.criadoEm||o?.pagoEm||o?.criado||0,pedidos:ordCountByKey.get(k)||1
     });
   }
   for(const o of (S.orders||[])){
     if(o.status!=='pago')continue;
+    const k=personKey(o.customerId,o.email,o.nome,o.whats);
+    let hasSocItem=false;
     for(const x of (o.itens||[])){
       const it=item(x.id);
-      const isSocItem=it?it.sec==='socio':String(x.id||'').startsWith('socio');
-      if(!isSocItem)continue;
-      const key=`${o.id}::${normTxt(x.nome)}`;
-      if(seenKeys.has(key))continue;
-      seenKeys.add(key);
-      const dtBase=new Date(o.pagoEm||o.criado||Date.now());
-      const y=dtBase.getFullYear()+(dtBase.getMonth()>=10?1:0);
-      const anual=/anual/i.test(x.nome);
-      const iso=anual?`${y}-12-31`:`${y}-06-30`;
-      list.push({
-        code:'—',
-        orderId:o.id||'',
-        nome:String(o.nome||'Sem nome').trim(),
-        plano:String(x.nome||'Sócio Croco').trim(),
-        validade:fmtDateBR(iso),
-        validadeIso:iso,
-        ativo:iso>=hoje,
-        turma:String(o.turma||'').trim(),
-        email:String(o.email||'').trim(),
-        whats:String(o.whats||'').trim(),
-        criadoEm:o.pagoEm||o.criado||0
+      if(it?it.sec==='socio':String(x.id||'').startsWith('socio')){
+        hasSocItem=true;
+        const dtBase=new Date(o.pagoEm||o.criado||Date.now());
+        const y=dtBase.getFullYear()+(dtBase.getMonth()>=10?1:0);
+        const anual=/anual/i.test(x.nome);
+        const iso=anual?`${y}-12-31`:`${y}-06-30`;
+        const ativo=iso>=hoje;
+        upsert(k,{
+          situacao:ativo?'ativo':'vencido',ativo,
+          code:'—',orderId:o.id||'',nome:String(o.nome||'Sem nome').trim(),
+          plano:String(x.nome||'Sócio Croco').trim(),
+          validade:fmtDateBR(iso),validadeIso:iso,
+          turma:String(o.turma||'').trim(),email:String(o.email||'').trim(),whats:String(o.whats||'').trim(),
+          criadoEm:o.pagoEm||o.criado||0,pedidos:ordCountByKey.get(k)||1
+        });
+      }
+    }
+    if(!hasSocItem&&o.nome&&o.nome!=='(conta excluída)'){
+      upsert(k,{
+        situacao:'nao_socio',ativo:false,
+        code:'—',orderId:o.id||'',nome:String(o.nome||'Sem nome').trim(),
+        plano:'Sem plano sócio',validade:'—',validadeIso:'',
+        turma:String(o.turma||'').trim(),email:String(o.email||'').trim(),whats:String(o.whats||'').trim(),
+        criadoEm:o.pagoEm||o.criado||0,pedidos:ordCountByKey.get(k)||1
       });
     }
   }
-  list.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{sensitivity:'base'}));
-  const planosSet=new Set(list.map(x=>x.plano));
+  for(const cu of (S.customers||[])){
+    if(!cu?.nome)continue;
+    const k=personKey(cu.id,cu.email,cu.nome,cu.whats);
+    upsert(k,{
+      situacao:'nao_socio',ativo:false,
+      code:'—',orderId:'',nome:String(cu.nome||'Sem nome').trim(),
+      plano:'Sem plano sócio',validade:'—',validadeIso:'',
+      turma:String(cu.turma||'').trim(),email:String(cu.email||'').trim(),whats:String(cu.whats||'').trim(),
+      criadoEm:cu.criadoEm||0,pedidos:ordCountByKey.get(k)||0
+    });
+  }
+  const list=[...people.values()].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR',{sensitivity:'base'}));
+  const planosSet=new Set(list.filter(x=>x.situacao!=='nao_socio').map(x=>x.plano));
   for(const it of (S.items||[]))if(it.sec==='socio'&&it.nome)planosSet.add(it.nome);
   const planos=[...planosSet];
   const q=normTxt(socBusca);
   const filtered=list.filter(s=>{
+    if(socStatus==='ativo'&&s.situacao!=='ativo')return false;
+    if(socStatus==='nao_socio'&&s.situacao!=='nao_socio')return false;
+    if(socStatus==='vencido'&&s.situacao!=='vencido')return false;
     if(socPlano!=='todos'&&s.plano!==socPlano)return false;
-    if(socStatus==='ativo'&&!s.ativo)return false;
-    if(socStatus==='vencido'&&s.ativo)return false;
     if(q){
-      const hay=normTxt([s.nome,s.plano,s.turma,s.email,s.whats,s.code,s.orderId].join(' '));
+      const stTxt=s.situacao==='ativo'?'socio ativo':s.situacao==='vencido'?'socio vencido':'nao e socio';
+      const hay=normTxt([s.nome,s.plano,s.turma,s.email,s.whats,s.code,s.orderId,stTxt].join(' '));
       if(!hay.includes(q))return false;
     }
     return true;
   });
-  const ativos=list.filter(s=>s.ativo).length;
-  const vencidos=list.length-ativos;
-  const anuais=list.filter(s=>/anual/i.test(s.plano)).length;
-  const semestrais=list.filter(s=>/semest/i.test(s.plano)).length;
-  return {all:list,filtered,planos,ativos,vencidos,anuais,semestrais};
+  const ativos=list.filter(s=>s.situacao==='ativo').length;
+  const vencidos=list.filter(s=>s.situacao==='vencido').length;
+  const naoSocios=list.filter(s=>s.situacao==='nao_socio').length;
+  const anuais=list.filter(s=>s.situacao!=='nao_socio'&&/anual/i.test(s.plano)).length;
+  const semestrais=list.filter(s=>s.situacao!=='nao_socio'&&/semest/i.test(s.plano)).length;
+  return {all:list,filtered,planos,ativos,vencidos,naoSocios,anuais,semestrais};
 }
+const SOC_SIT_LBL={ativo:'Sócio ativo',vencido:'Sócio vencido',nao_socio:'Não é sócio'};
 function renderSociosTable(D){
   if(!D.all.length){
-    return '<p class="note" style="margin:6px 0">Nenhum sócio cadastrado ainda. Assim que um aluno adquirir um plano Sócio Croco pela loja ou pela Venda manual, o nome aparece aqui automaticamente pronto para download em PDF.</p>';
+    return '<p class="note" style="margin:6px 0">Nenhuma pessoa cadastrada ainda. Assim que alunos criarem conta ou comprarem planos/produtos/ingressos, todos aparecem aqui indicando quem é sócio e quem não é.</p>';
   }
   if(!D.filtered.length){
-    return `<p class="note" style="margin:6px 0">Nenhum sócio encontrado com os filtros atuais${socBusca?` ("${esc(socBusca)}")`:''}.</p>`;
+    return `<p class="note" style="margin:6px 0">Nenhuma pessoa encontrada com os filtros atuais${socBusca?` ("${esc(socBusca)}")`:''}.</p>`;
   }
-  return `<table class="stack"><thead><tr><th>#</th><th>Nome completo</th><th>Plano</th><th>Turma</th><th>Contato</th><th>Validade</th><th>Status</th><th>Código</th></tr></thead><tbody>${D.filtered.map((s,idx)=>`<tr>
+  return `<table class="stack"><thead><tr><th>#</th><th>Nome completo</th><th>Situação</th><th>Plano</th><th>Turma</th><th>Contato</th><th>Validade</th><th>Código</th></tr></thead><tbody>${D.filtered.map((s,idx)=>{
+    const cls=s.situacao==='ativo'?'st-ok':s.situacao==='vencido'?'st-wait':'st-none';
+    const sub=s.situacao==='nao_socio'?(s.pedidos?`${s.pedidos} ${s.pedidos===1?'compra':'compras'} sem plano`:'Conta cadastrada'):(s.criadoEm?'Desde '+new Date(s.criadoEm).toLocaleDateString('pt-BR'):'');
+    return `<tr>
     <td>${idx+1}</td>
-    <td><b>${esc(s.nome)}</b>${s.criadoEm?`<br><span class="note">Desde ${new Date(s.criadoEm).toLocaleDateString('pt-BR')}</span>`:''}</td>
-    <td>${esc(s.plano)}</td>
+    <td><b>${esc(s.nome)}</b>${sub?`<br><span class="note">${esc(sub)}</span>`:''}</td>
+    <td><span class="st ${cls}">${SOC_SIT_LBL[s.situacao]}</span></td>
+    <td>${s.situacao==='nao_socio'?'<span class="note">Sem plano sócio</span>':esc(s.plano)}</td>
     <td>${s.turma?esc(s.turma):'<span class="note">—</span>'}</td>
     <td>${s.whats?esc(maskWa(s.whats)):''}${s.whats&&s.email?'<br>':''}${s.email?`<span class="note">${esc(s.email)}</span>`:(!s.whats?'<span class="note">—</span>':'')}</td>
     <td>${esc(s.validade)}</td>
-    <td><span class="st ${s.ativo?'st-ok':'st-out'}">${s.ativo?'Ativo':'Vencido'}</span></td>
     <td><code class="soc-code">${esc(s.code)}</code></td>
-  </tr>`).join('')}</tbody></table>`;
+  </tr>`}).join('')}</tbody></table>`;
 }
 function tSocios(){
   expire();
   const D=getSociosAdmData();
   const vazio=!D.filtered.length;
+  const pct=D.all.length?Math.round(D.ativos/D.all.length*100):0;
   $('#tabBody').innerHTML=`<div class="kpis">
-      <div class="kpi"><span>Total de sócios</span><b>${D.all.length}</b></div>
-      <div class="kpi pos"><span>Sócios ativos</span><b>${D.ativos}</b>${D.vencidos?`<small style="display:block;font-size:12px;color:var(--mute);margin-top:3px">${D.vencidos} vencido${D.vencidos===1?'':'s'}</small>`:''}</div>
-      <div class="kpi"><span>Plano anual</span><b>${D.anuais}</b></div>
-      <div class="kpi"><span>Plano semestral</span><b>${D.semestrais}</b></div>
+      <div class="kpi"><span>Total de cadastrados</span><b>${D.all.length}</b></div>
+      <div class="kpi pos"><span>São sócios (ativos)</span><b>${D.ativos}</b><small style="display:block;font-size:12px;color:var(--mute);margin-top:3px">${pct}% do total${D.vencidos?` · ${D.vencidos} vencido${D.vencidos===1?'':'s'}`:''}</small></div>
+      <div class="kpi"><span>Não são sócios</span><b>${D.naoSocios}</b></div>
+      <div class="kpi"><span>Planos ativos/reg.</span><b>${D.anuais+D.semestrais}</b><small style="display:block;font-size:12px;color:var(--mute);margin-top:3px">Anual: ${D.anuais} · Semestral: ${D.semestrais}</small></div>
     </div>
     <div class="panel">
       <div class="soc-adm-hd">
         <div>
-          <h3>Lista de Sócios Croco</h3>
-          <p class="note" style="margin:4px 0 0">Consulte todos os alunos com plano sócio e baixe a relação oficial em PDF.</p>
+          <h3>Controle de Sócios e Não Sócios</h3>
+          <p class="note" style="margin:4px 0 0">Veja quem possui plano Sócio Croco e quem ainda não é sócio, filtre como preferir e baixe a lista em PDF.</p>
         </div>
         <div class="soc-adm-acts">
-          <button type="button" class="b-gold" id="socPdf" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>Baixar PDF dos sócios (${D.filtered.length})</button>
+          <button type="button" class="b-gold" id="socPdf" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>Baixar PDF (${D.filtered.length})</button>
           <button type="button" class="b-ghost" id="socCsv" ${vazio?'disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Exportar CSV</button>
         </div>
       </div>
+      <div class="soc-stabs" role="tablist" aria-label="Filtrar por situação de sócio">
+        <button type="button" role="tab" data-soc-status="todos" aria-selected="${socStatus==='todos'}">Todos (${D.all.length})</button>
+        <button type="button" role="tab" data-soc-status="ativo" aria-selected="${socStatus==='ativo'}">São sócios (${D.ativos})</button>
+        <button type="button" role="tab" data-soc-status="nao_socio" aria-selected="${socStatus==='nao_socio'}">Não são sócios (${D.naoSocios})</button>
+        <button type="button" role="tab" data-soc-status="vencido" aria-selected="${socStatus==='vencido'}">Vencidos (${D.vencidos})</button>
+      </div>
       <div class="soc-adm-filters">
         <div>
-          <label for="socBusca">Buscar sócio</label>
+          <label for="socBusca">Buscar pessoa</label>
           <div class="ent-search">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input id="socBusca" type="search" placeholder="Nome, turma, e-mail ou código…" value="${esc(socBusca)}" aria-label="Buscar sócio por nome, turma, e-mail ou código">
+            <input id="socBusca" type="search" placeholder="Nome, turma, e-mail ou código…" value="${esc(socBusca)}" aria-label="Buscar pessoa por nome, turma, e-mail ou código">
           </div>
         </div>
         <div>
@@ -4339,9 +4747,10 @@ function tSocios(){
         <div>
           <label for="socStatus">Situação</label>
           <select id="socStatus">
-            <option value="todos" ${socStatus==='todos'?'selected':''}>Todos</option>
-            <option value="ativo" ${socStatus==='ativo'?'selected':''}>Somente ativos</option>
-            <option value="vencido" ${socStatus==='vencido'?'selected':''}>Vencidos</option>
+            <option value="todos" ${socStatus==='todos'?'selected':''}>Todos (Sócios + Não sócios)</option>
+            <option value="ativo" ${socStatus==='ativo'?'selected':''}>Somente sócios ativos</option>
+            <option value="nao_socio" ${socStatus==='nao_socio'?'selected':''}>Somente não sócios</option>
+            <option value="vencido" ${socStatus==='vencido'?'selected':''}>Sócios vencidos</option>
           </select>
         </div>
       </div>
@@ -4358,9 +4767,11 @@ function syncSociosListView(){
     const svg=pdfBtn.querySelector('svg');
     pdfBtn.textContent='';
     if(svg)pdfBtn.appendChild(svg);
-    pdfBtn.appendChild(document.createTextNode(`Baixar PDF dos sócios (${D.filtered.length})`));
+    pdfBtn.appendChild(document.createTextNode(`Baixar PDF (${D.filtered.length})`));
   }
   if(csvBtn)csvBtn.disabled=!D.filtered.length;
+  document.querySelectorAll('[data-soc-status]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.socStatus===socStatus)));
+  if($('#socStatus'))$('#socStatus').value=socStatus;
 }
 function pdfWinAnsi(str){
   const map={0x2013:0x96,0x2014:0x97,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2026:0x85,0x20AC:0x80};
@@ -4384,11 +4795,11 @@ function buildSociosPdf(rows,meta){
   const W=595.28,H=841.89,ML=36,MR=36,TW=W-ML-MR;
   const cols=[
     {lbl:'#',x:ML+4,max:4},
-    {lbl:'Nome completo',x:ML+28,max:32},
-    {lbl:'Plano',x:ML+206,max:22},
-    {lbl:'Turma',x:ML+326,max:13},
-    {lbl:'Validade',x:ML+398,max:11},
-    {lbl:'Status',x:ML+462,max:10}
+    {lbl:'Nome completo',x:ML+28,max:30},
+    {lbl:'Situação',x:ML+192,max:14},
+    {lbl:'Plano',x:ML+268,max:20},
+    {lbl:'Turma',x:ML+384,max:12},
+    {lbl:'Validade',x:ML+456,max:11}
   ];
   const pages=[];
   const firstPerPage=28,nextPerPage=35;
@@ -4400,8 +4811,9 @@ function buildSociosPdf(rows,meta){
     if(offset>=rows.length)break;
   }
   const totalPages=pages.length;
-  const ativos=rows.filter(r=>r.ativo).length;
-  const vencidos=rows.length-ativos;
+  const ativos=rows.filter(r=>r.situacao==='ativo').length;
+  const naoSocios=rows.filter(r=>r.situacao==='nao_socio').length;
+  const vencidos=rows.filter(r=>r.situacao==='vencido').length;
   const txt=(font,size,x,y,s,rgb='0.06 0.07 0.22')=>`BT /${font} ${size} Tf ${rgb} rg 1 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)} Tm (${pdfWinAnsi(s)}) Tj ET`;
   const rect=(x,y,w,h,rgb)=>`${rgb} rg ${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`;
   const line=(x1,y1,x2,y2,rgb='0.86 0.88 0.94',lw=0.6)=>`${rgb} RG ${lw} w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`;
@@ -4411,19 +4823,19 @@ function buildSociosPdf(rows,meta){
     if(pi===0){
       ops.push(rect(ML,y-68,TW,68,'0.043 0.047 0.173'));
       ops.push(rect(ML,y-68,TW,3.5,'0.949 0.761 0.188'));
-      ops.push(txt('F2',15,ML+16,y-24,'A.A.A.M.U. — LISTA OFICIAL DE SÓCIOS CROCO','1 1 1'));
-      ops.push(txt('F1',9.5,ML+16,y-40,'Atlética Medicina Univaço · Relação nominal de planos sócios','0.84 0.86 0.96'));
+      ops.push(txt('F2',14.5,ML+16,y-24,'A.A.A.M.U. — CONTROLE DE SÓCIOS CROCO','1 1 1'));
+      ops.push(txt('F1',9.5,ML+16,y-40,'Atlética Medicina Univaço · Relação nominal de sócios e não sócios','0.84 0.86 0.96'));
       ops.push(txt('F1',8.5,ML+16,y-54,`Emitido em ${meta.emitido} · Filtro: ${meta.filtro}`,'0.95 0.84 0.44'));
       y-=82;
       ops.push(rect(ML,y-28,TW,28,'0.95 0.96 0.99'));
       ops.push(line(ML,y-28,ML+TW,y-28,'0.85 0.87 0.94',0.7));
-      ops.push(txt('F2',9.5,ML+12,y-17,`Total listado: ${rows.length} sócio${rows.length===1?'':'s'}`,'0.06 0.07 0.22'));
-      ops.push(txt('F2',9.5,ML+168,y-17,`Ativos: ${ativos}`,'0.09 0.48 0.23'));
-      ops.push(txt('F2',9.5,ML+258,y-17,`Vencidos: ${vencidos}`,vencidos?'0.72 0.12 0.19':'0.42 0.45 0.58'));
-      ops.push(txt('F1',8.5,ML+352,y-17,pdfClip(`Anuais: ${rows.filter(r=>/anual/i.test(r.plano)).length} · Semestrais: ${rows.filter(r=>/semest/i.test(r.plano)).length}`,34),'0.32 0.35 0.48'));
+      ops.push(txt('F2',9.2,ML+12,y-17,`Total listado: ${rows.length}`,'0.06 0.07 0.22'));
+      ops.push(txt('F2',9.2,ML+126,y-17,`São sócios: ${ativos}`,'0.09 0.48 0.23'));
+      ops.push(txt('F2',9.2,ML+244,y-17,`Não são sócios: ${naoSocios}`,'0.35 0.38 0.52'));
+      ops.push(txt('F2',9.2,ML+390,y-17,`Vencidos: ${vencidos}`,vencidos?'0.72 0.12 0.19':'0.42 0.45 0.58'));
       y-=40;
     }else{
-      ops.push(txt('F2',11,ML,y-12,'A.A.A.M.U. — Lista oficial de Sócios Croco (continuação)','0.06 0.07 0.22'));
+      ops.push(txt('F2',11,ML,y-12,'A.A.A.M.U. — Controle de Sócios Croco (continuação)','0.06 0.07 0.22'));
       ops.push(txt('F1',8.5,ML+TW-140,y-12,`Emitido em ${meta.emitido}`,'0.42 0.45 0.58'));
       ops.push(line(ML,y-19,ML+TW,y-19,'0.949 0.761 0.188',1.2));
       y-=30;
@@ -4438,74 +4850,41 @@ function buildSociosPdf(rows,meta){
       if(idx%2===1)ops.push(rect(ML,ry,TW,rowH,'0.965 0.97 0.992'));
       ops.push(line(ML,ry,ML+TW,ry,'0.88 0.90 0.95',0.5));
       const baseY=ry+6.5;
-      ops.push(txt('F1',8.5,cols[0].x,baseY,String(startIdx+idx+1),'0.42 0.45 0.58'));
-      ops.push(txt('F2',8.8,cols[1].x,baseY,pdfClip(r.nome,cols[1].max),'0.06 0.07 0.22'));
-      ops.push(txt('F1',8.4,cols[2].x,baseY,pdfClip(r.plano,cols[2].max),'0.16 0.19 0.34'));
-      ops.push(txt('F1',8.4,cols[3].x,baseY,pdfClip(r.turma||'—',cols[3].max),'0.28 0.31 0.44'));
-      ops.push(txt('F1',8.4,cols[4].x,baseY,pdfClip(r.validade||'—',cols[4].max),'0.16 0.19 0.34'));
-      ops.push(txt('F2',8.4,cols[5].x,baseY,r.ativo?'Ativo':'Vencido',r.ativo?'0.09 0.48 0.23':'0.72 0.12 0.19'));
+      const sitRgb=r.situacao==='ativo'?'0.09 0.48 0.23':r.situacao==='vencido'?'0.72 0.38 0.04':'0.40 0.43 0.56';
+      ops.push(txt('F1',8.3,cols[0].x,baseY,String(startIdx+idx+1),'0.42 0.45 0.58'));
+      ops.push(txt('F2',8.5,cols[1].x,baseY,pdfClip(r.nome,cols[1].max),'0.06 0.07 0.22'));
+      ops.push(txt('F2',8.2,cols[2].x,baseY,SOC_SIT_LBL[r.situacao],sitRgb));
+      ops.push(txt('F1',8.1,cols[3].x,baseY,pdfClip(r.situacao==='nao_socio'?'—':r.plano,cols[3].max),'0.16 0.19 0.34'));
+      ops.push(txt('F1',8.1,cols[4].x,baseY,pdfClip(r.turma||'—',cols[4].max),'0.28 0.31 0.44'));
+      ops.push(txt('F1',8.1,cols[5].x,baseY,pdfClip(r.validade||'—',cols[5].max),'0.16 0.19 0.34'));
       y=ry;
     });
     ops.push(line(ML,36,ML+TW,36,'0.85 0.87 0.94',0.6));
-    ops.push(txt('F1',8,ML,23,'Atlética Medicina Univaço (A.A.A.M.U.) · Documento de controle da Diretoria','0.45 0.48 0.60'));
+    ops.push(txt('F1',8,ML,23,'Atlética Medicina Univaço (A.A.A.M.U.) · Controle de Sócios da Diretoria','0.45 0.48 0.60'));
     ops.push(txt('F1',8,ML+TW-64,23,`Página ${pi+1} de ${totalPages}`,'0.45 0.48 0.60'));
     return ops.join('\n');
   });
-  const objs=[];
-  const addObj=body=>{objs.push(body);return objs.length};
-  const catalogId=addObj('');
-  const pagesId=addObj('');
-  const font1Id=addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
-  const font2Id=addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
-  const pageIds=[];
-  for(const st of streams){
-    const contentId=addObj(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
-    const pid=addObj(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 ${font1Id} 0 R /F2 ${font2Id} 0 R >> >> /Contents ${contentId} 0 R >>`);
-    pageIds.push(pid);
-  }
-  objs[catalogId-1]=`<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
-  objs[pagesId-1]=`<< /Type /Pages /Kids [${pageIds.map(id=>`${id} 0 R`).join(' ')}] /Count ${pageIds.length} >>`;
-  let pdf='%PDF-1.4\n';
-  const offsets=[0];
-  for(let i=0;i<objs.length;i++){
-    offsets.push(pdf.length);
-    pdf+=`${i+1} 0 obj\n${objs[i]}\nendobj\n`;
-  }
-  const xrefPos=pdf.length;
-  pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`;
-  for(let i=1;i<=objs.length;i++){
-    pdf+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;
-  }
-  pdf+=`trailer\n<< /Size ${objs.length+1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
-  return pdf;
+  return assemblePdf(streams,W,H);
 }
 function downloadSociosPdf(){
   const D=getSociosAdmData();
-  if(!D.filtered.length)return toast('Nenhum sócio para gerar PDF neste filtro.','warn');
-  const filtroParts=[];
-  filtroParts.push(socPlano==='todos'?'Todos os planos':socPlano);
-  if(socStatus==='ativo')filtroParts.push('Somente ativos');
-  else if(socStatus==='vencido')filtroParts.push('Vencidos');
+  if(!D.filtered.length)return toast('Nenhuma pessoa para gerar PDF neste filtro.','warn');
+  const sitLbl={todos:'Todos (Sócios + Não sócios)',ativo:'Somente sócios ativos',nao_socio:'Somente não sócios',vencido:'Sócios vencidos'};
+  const filtroParts=[sitLbl[socStatus]||'Todos'];
+  if(socPlano!=='todos')filtroParts.push(socPlano);
   if(socBusca.trim())filtroParts.push(`Busca: "${socBusca.trim()}"`);
   const pdfStr=buildSociosPdf(D.filtered,{emitido:fmtDateTimeBR(Date.now()),filtro:filtroParts.join(' · ')});
-  const bytes=new Uint8Array(pdfStr.length);
-  for(let i=0;i<pdfStr.length;i++)bytes[i]=pdfStr.charCodeAt(i)&0xFF;
-  const blob=new Blob([bytes],{type:'application/pdf'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download=`lista-socios-aaamu-${today()}.pdf`;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-  toast(`PDF baixado com ${D.filtered.length} sócio${D.filtered.length===1?'':'s'}.`,'ok');
+  const slug=socStatus==='ativo'?'socios-ativos':socStatus==='nao_socio'?'nao-socios':socStatus==='vencido'?'socios-vencidos':'socios-e-nao-socios';
+  triggerPdfDownload(pdfStr,`lista-${slug}-aaamu-${today()}.pdf`);
+  toast(`PDF baixado com ${D.filtered.length} registro${D.filtered.length===1?'':'s'}.`,'ok');
 }
 function exportSociosCsv(){
   const D=getSociosAdmData();
-  if(!D.filtered.length)return toast('Nenhum sócio para exportar neste filtro.','warn');
+  if(!D.filtered.length)return toast('Nenhuma pessoa para exportar neste filtro.','warn');
   const cell=v=>{let s=String(v??'').replace(/[\r\n]+/g,' ');if(/^[=+\-@\t]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
   const linhas=[
-    ['#','Nome completo','Plano','Turma','WhatsApp','E-mail','Validade','Status','Código','Pedido'].map(cell),
-    ...D.filtered.map((s,i)=>[i+1,cell(s.nome),cell(s.plano),cell(s.turma),cell(maskWa(s.whats||'')),cell(s.email),cell(s.validade),cell(s.ativo?'Ativo':'Vencido'),cell(s.code),cell(s.orderId)])
+    ['#','Nome completo','Situação','Plano','Turma','WhatsApp','E-mail','Validade','Código','Pedido'].map(cell),
+    ...D.filtered.map((s,i)=>[i+1,cell(s.nome),cell(SOC_SIT_LBL[s.situacao]),cell(s.plano),cell(s.turma),cell(maskWa(s.whats||'')),cell(s.email),cell(s.validade),cell(s.code),cell(s.orderId)])
   ];
   const blob=new Blob(['\uFEFF'+linhas.map(l=>l.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob);
@@ -4513,7 +4892,7 @@ function exportSociosCsv(){
   a.href=url;a.download=`lista-socios-aaamu-${today()}.csv`;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  toast('Planilha CSV de sócios baixada.','ok');
+  toast('Planilha CSV baixada.','ok');
 }
 function tIngressos(){
   const ev={};for(const t of S.tickets){ev[t.evento]??={v:0,u:0};ev[t.evento].v++;if(t.usado)ev[t.evento].u++}
@@ -4986,6 +5365,10 @@ document.addEventListener('click',e=>{
   else if(d.repView){haptic(10);rep.view=d.repView;tRelatorio()}
   else if(b.id==='repCsv'){haptic(10);exportRelatorioCsv()}
   else if(b.id==='repPrint'){haptic(10);printRelatorio()}
+  else if(b.id==='finPdf'){haptic(10);downloadFinanceiroPdf(true)}
+  else if(b.id==='finVendasPdf'){haptic(10);downloadFinanceiroPdf(false)}
+  else if(d.finCat){haptic(10);finCat=d.finCat;document.querySelectorAll('[data-fin-cat]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.finCat===finCat)));syncFinVendasView()}
+  else if(d.socStatus){haptic(10);socStatus=d.socStatus;if(socStatus==='nao_socio'){socPlano='todos';if($('#socPlano'))$('#socPlano').value='todos'}syncSociosListView()}
   else if(b.id==='socPdf'){haptic(10);downloadSociosPdf()}
   else if(b.id==='socCsv'){haptic(10);exportSociosCsv()}
   else if(b.id==='repDemoToggle'){haptic(10);setRepDemo(!repDemoOn);tRelatorio();toast(repDemoOn?'11 vendas simuladas ativadas para teste.':'Vendas simuladas desativadas. Exibindo apenas pedidos reais.',repDemoOn?'ok':undefined)}
@@ -5024,6 +5407,7 @@ document.addEventListener('input',e=>{
   if(['pWa','dWa','ctTel'].includes(e.target.id))e.target.value=maskWa(e.target.value);
   if(e.target.id==='entBusca'){entBusca=e.target.value;const el=$('#entList');if(el)el.innerHTML=renderEntregasList(buildEntregasQueue())}
   if(e.target.id==='socBusca'){socBusca=e.target.value;syncSociosListView()}
+  if(e.target.id==='finBusca'){finBusca=e.target.value;syncFinVendasView()}
 });
 document.addEventListener('change',e=>{if(e.target.id==='socPlano'||e.target.id==='socStatus'){socPlano=$('#socPlano')?.value||socPlano;socStatus=$('#socStatus')?.value||socStatus;syncSociosListView();return}if(e.target.id==='ctFotoFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const side=Math.min(im.width,im.height),sx=Math.round((im.width-side)/2),sy=Math.round(Math.max(0,(im.height-side)*0.25)),out=Math.min(480,side),c=document.createElement('canvas');c.width=out;c.height=out;c.getContext('2d').drawImage(im,sx,sy,side,side,0,0,out,out);contatoDraftFoto=c.toDataURL('image/jpeg',.80);const prev=document.querySelector('#fContato .ct-foto-prev img');if(prev)prev.src=contatoDraftFoto;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ct-foto-prev';d.innerHTML=`<img src="${esc(contatoDraftFoto)}" alt=""><button type="button" class="mini b-ghost" id="ctFotoClear">Remover foto</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='ftCapaFile'&&e.target.files[0]){const f=e.target.files[0],r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,600/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);fotoDraftCapa=c.toDataURL('image/jpeg',.78);const prev=document.querySelector('#fFoto .ft-capa-prev img');if(prev)prev.src=fotoDraftCapa;else{const holder=e.target.closest('.row');if(holder){const d=document.createElement('div');d.className='ft-capa-prev';d.innerHTML=`<img src="${esc(fotoDraftCapa)}" alt=""><button type="button" class="mini b-ghost" id="ftCapaClear">Usar capa padrão</button>`;holder.appendChild(d)}}};im.src=r.result};r.readAsDataURL(f);return}if(e.target.id==='scanFile'&&e.target.files[0]){scanPhoto(e.target.files[0]);e.target.value=''}if(e.target.id==='fMes'){finMonth=e.target.value;renderAdm()}if(e.target.id==='repPay'||e.target.id==='repRet'||e.target.id==='repTurma'){const ini=$('#repIni')?.value||'',fim=$('#repFim')?.value||'';if(ini!==rep.ini||fim!==rep.fim){if(ini&&fim&&ini>fim){if($('#repErr'))$('#repErr').textContent='A data inicial não pode ser maior que a data final.';return}rep.ini=ini;rep.fim=fim;rep.preset=(!ini&&!fim)?'tudo':'custom'}rep.turma=$('#repTurma')?.value||rep.turma;rep.pay=$('#repPay')?.value||rep.pay;rep.ret=$('#repRet')?.value||rep.ret;tRelatorio()}});
 $('#scrim').onclick=()=>{closeDrawer();closeModal()};
