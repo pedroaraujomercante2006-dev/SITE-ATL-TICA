@@ -1,10 +1,14 @@
-const CACHE = 'aamu-pwa-v1';
+const CACHE = 'aamu-pwa-v2';
 const SHELL = [
   '/',
   '/index.html',
   '/dados.js',
   '/manifest.json',
+  '/config.js',
+  '/vendor/supabase.js',
+  '/vendor/qrcode.min.js',
   '/logo.webp',
+  '/carteirinha.webp',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/apple-touch-icon.png'

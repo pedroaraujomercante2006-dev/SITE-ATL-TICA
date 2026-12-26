@@ -10,11 +10,23 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Crocs Store">
 <title>Atlética Medicina Univaço</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlética Medicina Univaço">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://site-atl-tica.aamu.workers.dev/">
+<meta property="og:title" content="Atlética Medicina Univaço · Crocs Store">
+<meta property="og:description" content="Seja sócio, garanta seu ingresso e compre os produtos oficiais do Crocodilo.">
+<meta property="og:image" content="https://site-atl-tica.aamu.workers.dev/assets/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vista o Crocodilo. Atlética Medicina Univaço: sócios, ingressos e produtos oficiais.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
 <link rel="icon" href="logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
@@ -34,7 +46,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,syste
 /* textura sutil de granulado (poster impresso, 2.6% opacidade) */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:35;opacity:.026;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px}
 h1,h2,h3,.poster{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.005em;margin:0}
-.scroll{overflow-x:auto}html{scroll-padding-top:76px}
+.scroll{overflow-x:auto}html{scroll-padding-top:calc(var(--hh,68px) + env(safe-area-inset-top,0px) + 12px)}
 a{color:inherit;text-underline-offset:3px}
 button,input,select,textarea{font:inherit;font-size:16px}
 button{cursor:pointer;border:0;border-radius:var(--r);min-height:46px;padding:0 18px;font-weight:700;letter-spacing:.01em;touch-action:manipulation;transition:transform .16s var(--ease),background-color .15s ease,border-color .15s ease,color .15s ease}
@@ -98,7 +110,7 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
 }
 @media(max-width:1240px) and (min-width:1021px){nav a,.dd-m a{padding:8px 8px;font-size:14px}}
 @media(max-width:1020px){
-  header .wrap{gap:8px;flex-wrap:nowrap;min-height:62px}html{scroll-padding-top:78px}
+  header .wrap{gap:8px;flex-wrap:nowrap;min-height:62px}
   .brand{margin-right:auto;flex:0 1 auto;min-width:0}
   header nav{display:flex;align-items:center;flex:none}
   .dd{position:static}
@@ -185,7 +197,7 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--gold)}
 .card .pic.img-sk.loaded img{opacity:1}
 
 /* seções da loja */
-section.sec{padding:clamp(54px,6.5vw,76px) 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--hh,68px) + env(safe-area-inset-top,0px) + 12px)}
+section.sec{--sp:clamp(54px,6.5vw,76px);padding:var(--sp) 0;border-top:1px solid var(--line);scroll-margin-top:calc(24px - var(--sp))}
 .sec-h{margin-bottom:26px;max-width:48ch}
 .sec-h h2{font-size:clamp(34px,5vw,52px)}
 .sec-h p{margin:8px 0 0;color:var(--mute)}
@@ -339,15 +351,34 @@ section.sec{padding:clamp(54px,6.5vw,76px) 0;border-top:1px solid var(--line);sc
   .card3d-body{padding:14px 16px}
   .c3d-qr{width:38px;height:38px}
 }
+/* arte da carteirinha: couro, garras e logo ficam na imagem; nome, validade, plano e QR são texto por cima */
+.card3d{container-type:inline-size;aspect-ratio:1557/953;border:0;border-radius:3.4%/5.5%;background:#05081a url(carteirinha.webp) center/100% 100% no-repeat;box-shadow:0 26px 48px rgba(2,3,15,.72)}
+.card3d::before{display:none}
+.card3d-holo{opacity:calc(var(--glare)*.55)}
+.cr-body{display:block;padding:0}
+.cr-nm{position:absolute;left:5%;top:53.6%;max-width:56%;font-size:4.15cqw;line-height:1.3;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-nm.cr-l{max-width:90%;font-size:3.3cqw}
+.cr-meta{position:absolute;left:4.8%;bottom:7.4%;width:75%;display:flex;align-items:center}
+.cr-meta>div{display:flex;align-items:baseline;gap:1.3cqw;min-width:0}
+.cr-meta>div+div{margin-left:3.6cqw;padding-left:3.6cqw;border-left:1.5px solid var(--gold)}
+.cr-meta small{font-size:2.65cqw;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+.cr-meta b{font-size:2.75cqw;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card3d .c3d-qr.cr-qr{position:absolute;right:3.2%;bottom:6.2%;width:14.2cqw;height:14.2cqw;padding:1cqw;border-radius:1cqw}
+.card3d .cr-qr svg{width:100%;height:100%}
+@container (max-width:430px){
+  .cr-meta>div{flex-direction:column;align-items:flex-start;gap:0}
+  .cr-meta{bottom:5.6%}
+  .cr-meta small{font-size:max(9px,2.5cqw)}
+  .cr-meta b{font-size:max(11.5px,3.2cqw)}
+  .cr-nm{font-size:4.6cqw}
+  .cr-nm.cr-l{font-size:3.6cqw}
+}
 /* carteirinha real do sócio em Minha conta (Cartão Black com QR Code pessoal) */
 .mc-soc-list{display:grid;gap:22px;max-width:460px}
 .mc-soc-item{display:grid;gap:12px}
 .mc-soc-stage{width:100%}
-.card3d.card3d-real{aspect-ratio:1.586/1;min-height:224px}
-.card3d.card3d-real .c3d-foot{align-items:flex-end;gap:12px}
-.card3d.card3d-real .c3d-meta{flex-wrap:wrap;gap:8px 16px;min-width:0;flex:1}
-.card3d.card3d-real .c3d-meta>div{min-width:0}
-.card3d.card3d-real .c3d-meta b{word-break:break-word}
+.card3d.card3d-real .c3d-qr.cr-qr{position:absolute;width:18.5cqw;height:18.5cqw}
+.card3d.card3d-real .cr-body{padding:0;height:100%}
 .c3d-qr.c3d-qr-real{width:84px;height:84px;padding:5px;border-radius:8px;background:#fff;cursor:pointer;position:relative;z-index:4;box-shadow:0 8px 20px rgba(0,0,0,.55),0 0 0 1px rgba(242,194,48,.45);transition:transform .16s var(--ease),box-shadow .16s ease}
 .c3d-qr.c3d-qr-real img,.c3d-qr.c3d-qr-real canvas{width:100%!important;height:100%!important;display:block;border-radius:3px}
 .c3d-qr.c3d-qr-real:hover,.c3d-qr.c3d-qr-real:focus-visible{transform:scale(1.06);box-shadow:0 12px 26px rgba(0,0,0,.68),0 0 0 2px var(--gold);outline:none}
@@ -355,9 +386,6 @@ section.sec{padding:clamp(54px,6.5vw,76px) 0;border-top:1px solid var(--line);sc
 .mc-soc-bar code{font-size:12px;color:var(--mute);word-break:break-all;letter-spacing:.03em}
 .mc-soc-bar button{min-height:38px;padding:0 14px;font-size:13px;flex:none}
 @media(max-width:440px){
-  .card3d.card3d-real{aspect-ratio:auto;min-height:216px}
-  .card3d.card3d-real .card3d-body{gap:14px}
-  .c3d-qr.c3d-qr-real{width:74px;height:74px;padding:4px}
   .mc-soc-bar{flex-direction:column;align-items:stretch;text-align:center}
   .mc-soc-bar button{width:100%}
 }
@@ -406,8 +434,11 @@ section.sec{padding:clamp(54px,6.5vw,76px) 0;border-top:1px solid var(--line);sc
 .lbook-frame{position:relative;width:100%;aspect-ratio:9/15;border-radius:16px;overflow:hidden;background:#07081c;border:1px solid rgba(242,194,48,.34);box-shadow:0 28px 60px rgba(2,3,16,.72),0 0 0 1px rgba(255,255,255,.05) inset}
 .lbook-vid{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .lbook-fade{position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(180deg,transparent,rgba(7,8,28,.72));pointer-events:none}
-.lbook-mute{position:absolute;right:12px;bottom:12px;z-index:2;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(11,12,44,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:background .16s ease,border-color .16s ease}
-.lbook-mute:hover{background:rgba(11,12,44,.9);border-color:rgba(242,194,48,.55)}
+.lbook-som{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(11,12,44,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .16s ease}
+.lbook-som:hover{border-color:rgba(242,194,48,.55)}
+.lbook-mute{min-height:44px;min-width:44px;padding:0 13px;border:0;border-radius:10px;background:none;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.lbook-vol{width:112px;height:44px;margin:0 14px 0 0;accent-color:var(--gold);cursor:pointer;touch-action:none}
+.lbook-vol[hidden]{display:none}
 .lbook-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .lbook-copy h2{font-size:clamp(34px,5vw,56px);line-height:.98;color:#fff;margin:0;text-wrap:balance}
 .lbook-copy h2 em{font-style:normal;color:var(--gold)}
@@ -1238,6 +1269,8 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
   header,.dd-m{background:rgba(11,12,44,.96)}
   .b-ghost,button:not([class]),.close{background:var(--card-2)}
 }
+/* links do login: texto simples, sem caixa de vidro em volta */
+.alinks button,.alinks button:hover{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:8px 2px}
 /* dados obrigatórios do titular por ingresso no carrinho */
 .tk-holders{margin:14px 0 6px;display:flex;flex-direction:column;gap:10px}
 .tk-holders-hd{display:flex;flex-direction:column;gap:3px}
@@ -1254,6 +1287,7 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
 .tk-hgrid input{margin:0;min-height:40px;font-size:14px}
 .tk-hrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:440px){.tk-hrow2{grid-template-columns:1fr}}
+@media(pointer:coarse){.tk-hgrid input{font-size:16px}} /* abaixo de 16px o iPhone dá zoom ao tocar */
 .tk-sub{margin:3px 0 6px;font-size:12.5px;color:var(--mute);line-height:1.4}
 .tk-sub strong{color:var(--ink);font-weight:700}
 .ing-adm-filters{display:grid;grid-template-columns:minmax(200px,1.5fr) minmax(170px,1fr) minmax(150px,.85fr);gap:10px;margin:12px 0 14px;align-items:end}
@@ -1300,8 +1334,8 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
 <div class="page" id="p-loja">
   <div class="hero">
     <div class="hero-bg" id="heroBg" aria-hidden="true">
-      <img class="on" src="assets/aistudio/DSC_1653_05b22cad.jpg" alt="" fetchpriority="high" decoding="async">
-      <img src="assets/aistudio/DSC_2100_a12c4345.jpg" alt="" loading="lazy" decoding="async">
+      <img class="on" src="assets/aistudio/DSC_1653_05b22cad-1920.webp" srcset="assets/aistudio/DSC_1653_05b22cad-960.webp 960w, assets/aistudio/DSC_1653_05b22cad-1920.webp 1920w" sizes="(max-width:680px) 160vw, 100vw" alt="" fetchpriority="high" decoding="async">
+      <img src="assets/aistudio/DSC_2100_a12c4345-1920.webp" srcset="assets/aistudio/DSC_2100_a12c4345-960.webp 960w, assets/aistudio/DSC_2100_a12c4345-1920.webp 1920w" sizes="(max-width:680px) 160vw, 100vw" alt="" loading="lazy" decoding="async">
       <img src="assets/aistudio/foto00008-M_1852ce01.jpg" alt="" loading="lazy" decoding="async">
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
@@ -1329,28 +1363,13 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
           <div class="card3d" id="card3d" aria-label="Prévia interativa da carteirinha digital Sócio Croco A.A.A.M.U.">
             <div class="card3d-holo" aria-hidden="true"></div>
             <div class="card3d-glare" aria-hidden="true"></div>
-            <div class="card3d-body">
-              <div class="c3d-top">
-                <div class="c3d-brand">
-                  <img src="logo.webp" alt="">
-                  <div><b>A.A.A.M.U.</b><span>Medicina Univaço</span></div>
-                </div>
-                <div class="c3d-chip">
-                  <svg width="28" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="20" rx="4" stroke="rgba(242,194,48,.7)" stroke-width="1.4" fill="rgba(242,194,48,.14)"/><path d="M1 8h8M1 14h8M19 8h8M19 14h8M9 1v20M19 1v20" stroke="rgba(242,194,48,.55)" stroke-width="1.2"/></svg>
-                  <span class="c3d-tag">Black</span>
-                </div>
+            <div class="card3d-body cr-body">
+              <span class="cr-nm" id="c3dName">Seu nome aqui</span>
+              <div class="cr-meta">
+                <div><small>Validade</small><b>2027/1 · 2027/2</b></div>
+                <div><small>Plano</small><b>Anual</b></div>
               </div>
-              <div class="c3d-mid">
-                <div class="c3d-title">SÓCIO CROCO</div>
-                <span class="c3d-nm" id="c3dName">Seu nome aqui</span>
-              </div>
-              <div class="c3d-foot">
-                <div class="c3d-meta">
-                  <div><small>Validade</small><b>2027/1 · 2027/2</b></div>
-                  <div><small>Emissão</small><b><i class="c3d-dot" aria-hidden="true"></i>Na hora</b></div>
-                </div>
-                <div class="c3d-qr" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h7v7H2V2zm2 2v3h3V4H4zm11-2h7v7h-7V2zm2 2v3h3V4h-3zM2 15h7v7H2v-7zm2 2v3h3v-3H4zm7-9h2v2h-2V8zm0 4h2v2h-2v-2zm4-1h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 2h2v2h-2v-2zm2 2h2v2h-2v-2zm4-2h2v5h-5v-2h3v-3zm-9 3h2v2h-2v-2z"/></svg></div>
-              </div>
+              <div class="c3d-qr cr-qr" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M2 2h7v7H2V2zm2 2v3h3V4H4zm11-2h7v7h-7V2zm2 2v3h3V4h-3zM2 15h7v7H2v-7zm2 2v3h3v-3H4zm7-9h2v2h-2V8zm0 4h2v2h-2v-2zm4-1h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 2h2v2h-2v-2zm2 2h2v2h-2v-2zm4-2h2v5h-5v-2h3v-3zm-9 3h2v2h-2v-2z"/></svg></div>
             </div>
           </div>
         </div>
@@ -1366,9 +1385,9 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
          (ex.: src="./video-festa.mp4" e poster="./capa-festa.jpg").
          ================================================================= -->
     <video class="vban-vid" id="vbanVid"
-      src="assets/aistudio/SaveClip.App_AQNOfqmnoumZQbp5kcgr9qTAOytveL0QKZg7lUpIaawcMf6NxU5cc7-arzq6RGi3ex2Vk82Vh6eWQFIkq0IUjUyqaSl1h2BOxdmiQv8_ef98c395.mp4"
-      poster="assets/aistudio/DSC_2100_a12c4345.jpg"
-      autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      src="assets/aistudio/video-festa.mp4"
+      poster="assets/aistudio/DSC_2100_a12c4345-960.webp"
+      muted loop playsinline preload="none" aria-hidden="true"></video>
     <div class="vban-scrim" aria-hidden="true"></div>
     <div class="vban-in" id="vbanTxt">
       <span class="vban-sub">Festas e jogos · A.A.A.M.U.</span>
@@ -1394,14 +1413,17 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
       <div class="lbook-grid rv">
         <div class="lbook-frame">
           <video class="lbook-vid" id="lbookVid"
-            src="assets/aistudio/SaveClip.App_AQOiNopgqYURCuIGQrZjIlXJxdN_5diWvLflcFAbeyLEWjidnll_AZQkOZacTNCq6GPNxYIcfIPmKweuIM2p56FHvwf9wkyf5ItNbnE_bfbf6c58.mp4"
-            autoplay muted loop playsinline preload="metadata"
+            src="assets/aistudio/video-ensaio.mp4" poster="assets/aistudio/video-ensaio-capa.webp"
+            muted loop playsinline preload="none"
             aria-label="Vídeo dos modelos usando os produtos oficiais da Atlética Medicina Univaço"></video>
           <div class="lbook-fade" aria-hidden="true"></div>
+          <div class="lbook-som">
           <button type="button" class="lbook-mute" id="lbookMute" aria-pressed="false" aria-label="Ativar som do vídeo">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
             <span>Ativar som</span>
           </button>
+          <input type="range" class="lbook-vol" id="lbookVol" min="0" max="100" step="5" value="60" aria-label="Volume do vídeo" hidden>
+          </div>
         </div>
         <div class="lbook-copy">
           <h2>O caimento real das <em>nossas peças</em>.</h2>
@@ -1446,7 +1468,7 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
     </div>
   </div></section>
   <section class="pban" id="pbanEsporte" aria-label="Esportes da Atlética Medicina Univaço">
-    <img class="pban-img" src="assets/aistudio/esporte_e2826403.png" alt="Atletas da Atlética em quadra" loading="lazy" decoding="async">
+    <img class="pban-img" src="assets/aistudio/esporte_e2826403.webp" alt="Atletas da Atlética em quadra" loading="lazy" decoding="async">
     <div class="pban-scrim" aria-hidden="true"></div>
     <div class="pban-in rv">
       <h2>Raça em <em>quadra</em> e na arquibancada.</h2>
@@ -1533,7 +1555,7 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
         <div><label for="gCode">Código do ingresso ou retirada</label><input id="gCode" autocomplete="off" placeholder="ING-… ou RET-…"></div>
         <button class="b-royal" type="submit">Validar</button>
       </form></details>
-      <div class="panel"><h3 style="font-size:22px;margin-bottom:8px">Retiradas no plantão (QR Code)</h3><p class="note">Escaneie o passe de retirada do aluno no plantão ou toque em "Simular leitura" para dar baixa na entrega na hora.</p><div class="scroll" id="gatePickups"></div></div>
+      <div class="panel"><h3 style="font-size:22px;margin-bottom:8px">Retiradas no plantão (QR Code)</h3><p class="note">Escaneie o passe de retirada do aluno ou use o botão da lista para dar baixa na entrega.</p><div class="scroll" id="gatePickups"></div></div>
       <div class="panel"><h3 style="font-size:22px;margin-bottom:8px">Ingressos vendidos</h3><p class="note" id="gateHelp">Para testar sem um segundo celular: "Simular leitura" faz o mesmo que escanear o QR. Os três ingressos de teste (Ana, Lucas e Rafael) têm imagens de QR prontas para escanear.</p><button class="mini b-ghost" id="resetTest" style="margin-bottom:10px">Restaurar dados de teste</button><div class="scroll" id="gateList"></div></div>
     </div>
   </div>
@@ -1609,8 +1631,7 @@ header{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,
 <script src="dados.js"></script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="vendor/qrcode.min.js"></script>
 <script>
 {
 /* ===== Movimento fluido: nada "teleporta" =====
@@ -1629,7 +1650,8 @@ const KEEPC=['loaded','pop'];
 function sameNode(a,b){
   if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName)return false;
   if(a.nodeType!==1)return true;
-  if((b.id&&a.id!==b.id)||keyOf(a)!==keyOf(b))return false;
+  // botões e campos com id diferente nunca são o mesmo (ex.: "Entrar" do carrinho não vira "Gerar Pix")
+  if(((b.id||/^(BUTTON|A|FORM|INPUT|SELECT|TEXTAREA)$/.test(a.nodeName))&&a.id!==b.id)||keyOf(a)!==keyOf(b))return false;
   if(/^(INPUT|SELECT|TEXTAREA)$/.test(a.nodeName)&&a.getAttribute('type')!==b.getAttribute('type'))return false;
   if(a.nodeName==='IMG'&&a.getAttribute('src')!==b.getAttribute('src'))return false;
   if(/^(CANVAS|VIDEO|svg)$/i.test(a.nodeName))return a.outerHTML===b.outerHTML;
@@ -1794,7 +1816,7 @@ if(!sb&&(!S.tickets.some(t=>t.teste)||!S.pickups.some(p=>p.teste)))addTestTicket
 /* ===================== Supabase: login e banco reais =====================
    Só roda quando config.js tem url e chave. Preço, estoque, pagamento e
    portaria são decididos no servidor (funções em supabase/migrations/). */
-let sess=null,perfil=null;
+let sess=null,perfil=null,lojaPronta=!sb,lojaErro=false;
 const DT=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'';
 const ms=t=>t?new Date(t).getTime():undefined;
 const dbErr=e=>['P0001','P0002','28000','42501'].includes(e?.code)?e.message:/rate|limit|seconds/i.test(e?.message||'')?'Muitas tentativas. Espere um minuto e tente de novo.':'Algo deu errado. Confira a internet e tente de novo.';
@@ -1811,7 +1833,7 @@ function liberarReservaDb(){
   return sb.rpc('liberar_reserva_carrinho',{p_sessao:RES_SID}).then(({error})=>{if(isMissingRpc(error))dbResCapable=false}).catch(()=>{});
 }
 function isNetErr(e){const m=String(e?.message||e?.details||e||'');return !navigator.onLine||/Failed to fetch|NetworkError|Load failed|network|ERR_/i.test(m)}
-addEventListener('online',()=>{if(typeof sb!=='undefined'&&sb&&Object.keys(cart||{}).length)syncCartDb(true)});
+addEventListener('online',()=>{if(sb&&(semNet||lojaErro))carregar();if(typeof sb!=='undefined'&&sb&&Object.keys(cart||{}).length)syncCartDb(true)});
 function syncCartDb(silent=false){
   if(!sb||!dbResCapable)return Promise.resolve();
   cartSyncQ=cartSyncQ.then(async()=>{
@@ -1895,6 +1917,15 @@ async function dbItens(){
   if(!S.items.some(isEncomenda)){
     const demoEnc=seed().items.filter(isEncomenda);
     for(const it of demoEnc)if(!S.items.some(x=>x.id===it.id))S.items.push({...it,demoCatalog:true});
+  }
+  lojaPronta=true;
+  {
+    // confere o carrinho guardado com o que a loja vende agora
+    for(const [k,n] of Object.entries(cartPend))if(item(k))cart[k]=n;
+    cartPend={};
+    const fora=Object.keys(cart).filter(k=>!item(k));
+    if(fora.length){for(const k of fora){delete cart[k];delete lastSyncedCart[k]}toast('Um item do carrinho saiu da loja e foi retirado.','warn');if(!Object.keys(cart).length)cartExp=0}
+    saveCart();
   }
   if(dbResCapable&&!cartSyncBusy&&hasStockedItems(cart)){
     if(srvExp>Date.now()){
@@ -2100,15 +2131,43 @@ function redesenhar(){
   if(curPage==='loja')renderShop();else if(curPage==='minha-conta')renderConta();else if(curPage==='portaria')renderGate();else if(curPage==='diretoria')renderAdm();
   if($('#drawer').classList.contains('on')&&view==='cart')renderCart();
 }
+/* Cópia dos ingressos no aparelho: sem sinal na porta do evento, o QR ainda abre.
+   Só guarda o que é da própria pessoa e é apagada ao sair da conta. */
+const OKEY='aamu-offline-v1';
+let semNet=0;
+const apagarOffline=()=>{semNet=0;try{localStorage.removeItem(OKEY)}catch(e){}};
+/* ingresso é meu se eu comprei ou se sou o titular (comprado por outra pessoa para mim) */
+function meuIngresso(t,c,ordIds){
+  const em=String(c.email||'').trim().toLowerCase();
+  return ordIds.has(t.orderId)||(!!t.customerId&&t.customerId===c.id)||(!!t.titularId&&t.titularId===c.id)||(!!em&&String(t.email||'').trim().toLowerCase()===em);
+}
+function guardarOffline(){
+  const c=me();if(!c)return;
+  const meus=S.orders.filter(o=>o.customerId===c.id),ids=new Set(meus.map(o=>o.id));
+  try{localStorage.setItem(OKEY,JSON.stringify({em:Date.now(),c:{id:c.id,email:c.email,nome:c.nome,turma:c.turma,whats:'',waOk:false},orders:meus.map(o=>({...o,whats:''})),tickets:S.tickets.filter(t=>meuIngresso(t,c,ids)).map(t=>({...t,telefone:''})),members:S.members.filter(m=>m.customerId===c.id),pickups:S.pickups.filter(p=>p.customerId===c.id)}))}catch(e){}
+}
+function abrirOffline(){
+  let g=null;try{g=JSON.parse(localStorage.getItem(OKEY))}catch(e){}
+  if(!g?.c?.id||(sess&&sess.user.id!==g.c.id))return false;
+  S.customers=[g.c];S.me=g.c.id;S.user=null;S.orders=g.orders||[];S.tickets=g.tickets||[];S.members=g.members||[];S.pickups=g.pickups||[];
+  semNet=g.em||1;return true;
+}
 async function carregar(){
-  try{await Promise.all([dbSessao(),dbPlantao(),dbFotos(),dbTreinos(),dbContatos()]);await dbItens();await dbConta()}
-  catch(e){console.error(e);toast('Não consegui falar com o servidor. Confira a internet e recarregue a página.')}
+  let deu=true;
+  try{
+    await Promise.all([dbSessao(),dbPlantao(),dbFotos(),dbTreinos(),dbContatos()]);await dbItens();await dbConta();
+    semNet=0;lojaErro=false;if(sess)guardarOffline();else apagarOffline();
+  }catch(e){
+    deu=false;console.error(e);if(!lojaPronta)lojaErro=true;
+    if(isNetErr(e)&&abrirOffline())toast('Sem internet. Seus ingressos salvos estão em Minha conta.','warn');
+    else toast('Não consegui falar com o servidor. Confira a internet e tente de novo.','warn');
+  }
   redesenhar();
+  return deu;
 }
 /* depois de entrar (Google ou código): pede o cadastro na primeira vez ou completa a turma se faltar */
 async function aposEntrar(){
-  await carregar();
-  if(!sess)return;
+  if(!await carregar()||!sess)return;
   if(!perfil||(dbTurmaColOk&&!isValidTurma(perfil.turma))){
     const md=sess.user.user_metadata||{};
     auth={step:'profile',email:sess.user.email,nome:perfil?.nome||md.full_name||md.name||'',turma:perfil?.turma||'',whats:perfil?.whatsapp||'',waOk:!!perfil?.whatsapp_ok,existing:!!perfil};renderAuth();
@@ -2118,11 +2177,12 @@ async function aposEntrar(){
 }
 async function iniciarDb(){
   const volta=sessionStorage.getItem('volta');
-  await carregar();
-  const faltaCadastro=!perfil||(dbTurmaColOk&&!isValidTurma(perfil.turma));
+  const deu=await carregar();
+  // sem resposta do banco não dá para saber se falta cadastro
+  const faltaCadastro=deu&&(!perfil||(dbTurmaColOk&&!isValidTurma(perfil.turma)));
   if(volta){sessionStorage.removeItem('volta');const [h,next]=volta.split('|');if(sess){afterLogin=next||null;if(faltaCadastro)return aposEntrar();loggedIn();if(h&&h!=='#loja'&&location.hash!==h)location.hash=h}}
   else if(sess&&faltaCadastro)aposEntrar();
-  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')setTimeout(carregar,0)});
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){apagarOffline();setTimeout(carregar,0)}});
 }
 async function googleDb(){
   sessionStorage.setItem('volta',(location.hash||'#loja')+'|'+(afterLogin||''));
@@ -2200,11 +2260,11 @@ async function authSubmitDb(id){
     }
   }finally{if(btn&&document.body.contains(btn))btn.disabled=false}
 }
-async function sairDb(){await liberarReservaDb();await sb.auth.signOut();cart={};cartExp=0;cartExpired=false;saveCart();await carregar();location.hash='loja';toast('Você saiu da conta.')}
+async function sairDb(){await liberarReservaDb();await sb.auth.signOut();apagarOffline();cart={};cartExp=0;cartExpired=false;saveCart();await carregar();location.hash='loja';toast('Você saiu da conta.')}
 async function excluirDb(){
   const {error}=await sb.rpc('excluir_minha_conta');
   if(error)return toast(dbErr(error));
-  await sb.auth.signOut({scope:'local'});await carregar();toast('Conta excluída.');
+  await sb.auth.signOut({scope:'local'});apagarOffline();await carregar();toast('Conta excluída.');
 }
 async function salvarDadosDb(){
   const nome=$('#dNome').value.trim().replace(/\s+/g,' '),turma=cleanTurma($('#dTurma')?.value),wa=$('#dWa').value.replace(/\D/g,'');
@@ -2434,13 +2494,13 @@ function avail(i,t){if(i.estoque==null||isEncomenda(i))return Infinity;if(sb&&i.
 let pickSize={};
 /* o carrinho fica guardado neste navegador: recarregar a página não esvazia */
 const CKEY='aamu-carrinho-v1',EKEY='aamu-carrinho-exp-v1';
-let cartExp=0,cartExpired=false;
+let cartExp=0,cartExpired=false,cartPend={};
 try{
   const c=JSON.parse(localStorage.getItem(CKEY)||'{}');
-  for(const [k,n] of Object.entries(c)){const i=item(k);if(i&&n>0)cart[k]=Math.min(+n,i.sec==='socio'?1:isEncomenda(i)?20:avail(i,sz(k)))}
+  for(const [k,n] of Object.entries(c)){const i=item(k);if(sb){if(n>0){if(i)cart[k]=+n;else cartPend[k]=+n}}else if(i&&n>0)cart[k]=Math.min(+n,i.sec==='socio'?1:isEncomenda(i)?20:avail(i,sz(k)))}
   const ex=Number(localStorage.getItem(EKEY))||0;
   if(Object.keys(cart).length&&hasStockedItems(cart)){
-    if(ex&&ex<=Date.now()){cart={};cartExp=0;localStorage.removeItem(CKEY);localStorage.removeItem(EKEY)}
+    if(ex&&ex<=Date.now()){cart={};cartPend={};cartExp=0;localStorage.removeItem(CKEY);localStorage.removeItem(EKEY)}
     else cartExp=ex>Date.now()?ex:Date.now()+RES_MS;
   }
 }catch(e){}
@@ -2448,7 +2508,7 @@ for(const k in cart)if(!(cart[k]>0))delete cart[k];
 if(!Object.keys(cart).length||!hasStockedItems(cart))cartExp=0;
 function saveCart(){
   try{
-    localStorage.setItem(CKEY,JSON.stringify(cart));
+    localStorage.setItem(CKEY,JSON.stringify({...cartPend,...cart}));
     if(cartExp>0&&Object.keys(cart).length&&hasStockedItems(cart))localStorage.setItem(EKEY,String(cartExp));
     else localStorage.removeItem(EKEY);
   }catch(e){}
@@ -2457,6 +2517,7 @@ const DIAS=['dom','seg','ter','qua','qui','sex','sáb'],MESES=['jan','fev','mar'
 function quando(i){if(!i.data&&!i.local)return '';const p=[];if(i.data){const [y,m,d]=i.data.split('-').map(Number);const dt=new Date(y,m-1,d);p.push(`${DIAS[dt.getDay()]}, ${d} ${MESES[m-1]}`)}if(i.hora)p.push(i.hora);if(i.local)p.push(i.local);return p.join(' · ')}
 function passDateParts(i){if(!i.data)return null;const [y,m,d]=i.data.split('-').map(Number);if(!y||!m||!d)return null;const dt=new Date(y,m-1,d);return {day:String(d).padStart(2,'0'),mon:MESES[m-1],wd:DIAS[dt.getDay()],full:`${DIAS[dt.getDay()]}, ${d} ${MESES[m-1]}`}}
 function lotInfo(i){const a=avail(i),tot=Math.max(Number(i.loteTotal)||0,Number(i.estoque)||0,a),pct=tot>0?Math.min(100,Math.max(0,Math.round((a/tot)*100))):0,cls=(pct<=15||a<=5)?'lot-low':pct<=45?'lot-mid':'lot-ok',cnt=a<=5?(a===1?'Último ingresso':'Últimos '+a+' ingressos'):`${a} de ${tot} disponíveis`;return {a,tot,pct,cls,cnt}}
+const eventoPassou=i=>i.sec==='ingresso'&&!!i.data&&i.data<today();
 function unit(i,n){const ing=i.sec==='ingresso';return n===1?(ing?'ingresso':'peça'):(ing?'ingressos':'peças')}
 function stockTag(i){
   if(i.estoque==null||isEncomenda(i))return '';
@@ -2475,8 +2536,10 @@ function renderNav(){const st=!!S.user;document.querySelectorAll('.staff-only').
 function renderAcctBtn(){const c=me();$('#acctBtn').textContent=c?c.nome.split(' ')[0]:'Entrar';const c3n=$('#c3dName');if(c3n)c3n.textContent=c?c.nome:'Seu nome aqui'}
 function openAuth(next){afterLogin=next||null;auth={step:'start'};renderAuth();openModal()}
 const GSVG=`<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2 5.1-4.4 6.7v5.6h7.1C42.6 36.9 45 31.2 45 24.5z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.6c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>`;
+const NO_INSTA=/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
 function authDb(st){
-  const G=`<button class="gbtn" id="aGoogle">${GSVG}Continuar com Google</button><div class="or">ou</div>`;
+  const G=NO_INSTA?`<div class="sim"><b>Você abriu o site por dentro do Instagram.</b> O Google não deixa entrar por aqui. Toque nos três pontinhos (•••) e em "Abrir no navegador" para usar o Google, ou siga com seu e-mail abaixo.</div>`
+    :`<button class="gbtn" id="aGoogle">${GSVG}Continuar com Google</button><p class="note" style="text-align:center;margin:8px 0 0">O jeito mais rápido: sem senha e sem esperar código.</p><div class="or">ou</div>`;
   const tab=auth.tab||'entrar';
   if(st==='start')return `<h2>${tab==='criar'?'Crie sua conta':'Entre na sua conta'}</h2><p class="note">Sua conta guarda seus ingressos, sua carteirinha de sócio e seus pedidos.</p>
     <div class="atabs" role="tablist" aria-label="Entrar ou criar conta"><button type="button" role="tab" aria-selected="${tab==='entrar'}" data-atab="entrar">Entrar</button><button type="button" role="tab" aria-selected="${tab==='criar'}" data-atab="criar">Criar conta</button></div>${G}`+
@@ -2512,7 +2575,7 @@ function renderAuth(){
     <label for="pTurma">Turma <span style="color:var(--gold)" aria-hidden="true">*</span></label><select id="pTurma" required>${turmaOpts(auth.turma,'Selecione sua turma…')}</select>
     <label for="pWa">WhatsApp com DDD (opcional)</label><input id="pWa" inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999" value="${esc(maskWa(auth.whats||''))}">
     <label class="chk"><input type="checkbox" id="pWaOk" ${auth.waOk?'checked':''}>Quero receber o aviso de compra no WhatsApp</label>
-    ${auth.existing?'':`<label class="chk"><input type="checkbox" id="pLgpd">Li e aceito que a Atlética use meu nome, e-mail e WhatsApp só para meus pedidos, ingressos e plano sócio (LGPD), e concordo com os <a href="termos.html" target="_blank">Termos de Uso</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</label>`}
+    ${auth.existing?'':`<label class="chk"><input type="checkbox" id="pLgpd"><span>Li e aceito que a Atlética use meu nome, e-mail e WhatsApp só para meus pedidos, ingressos e plano sócio (LGPD), e concordo com os <a href="termos.html" target="_blank">Termos de Uso</a> e a <a href="privacidade.html" target="_blank">Política de Privacidade</a>.</span></label>`}
     <p class="err" id="aErr"></p><button class="b-lime" style="width:100%;margin-top:12px">${auth.existing?'Salvar e continuar':'Criar minha conta'}</button></form>`;
   $('#mBox').innerHTML=`<div class="authbox">${h}<button class="b-ghost" style="width:100%;margin-top:8px" data-closem>Cancelar</button></div>`;
   if($('#modal').classList.contains('on')){tituloModal();if(!$('#mBox').contains(document.activeElement))$('#mBox').focus({preventScroll:true})}
@@ -2556,7 +2619,7 @@ function nextPlantao(){
     const [h1,m1]=hrs[1]||[Math.min(23,h0+2),m0];
     const dt0=new Date(y,m-1,d,h0,m0,0,0);
     const dt1=new Date(y,m-1,d,h1,m1,0,0);
-    if(!isNaN(dt0)){
+    if(!isNaN(dt0)&&dt1>=new Date()){
       const dataBR=`${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`;
       const curto=`${DIAS[dt0.getDay()]}, ${d} ${MESES[m-1]}`;
       const longo=`${nomes[dt0.getDay()]}, ${d} de ${MESES[m-1]} (${dataBR})`;
@@ -2566,7 +2629,7 @@ function nextPlantao(){
       return {configured:true,data:cfg.data,dataBR,dt0,dt1,curto,longo,horario,local,resumo:`Retirada no próximo plantão: ${parts.join(' · ')}`};
     }
   }
-  return {configured:false,data:'',dataBR:'',dt0:null,dt1:null,curto:'A confirmar',longo:'Próxima data a confirmar',horario:cfg.horario||'A confirmar',local:cfg.local||'Espaço de convivência / Sala da Atlética',resumo:PLANTAO_DEFAULT_MSG};
+  return {configured:false,data:'',dataBR:'',dt0:null,dt1:null,curto:'A confirmar',longo:'Próxima data a confirmar',passou:okDate,horario:'A confirmar',local:'A confirmar',resumo:PLANTAO_DEFAULT_MSG};
 }
 function plantaoNoticeHtml(pl,extraCls=''){
   const ico='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
@@ -2648,43 +2711,23 @@ function renderConta(){
   const myEmail=String(c.email||'').trim().toLowerCase();
   const mem=S.members.filter(m=>m.customerId===c.id);
   const ords=S.orders.filter(o=>o.customerId===c.id);
-  const tk=S.tickets.filter(t=>{
-    if(ords.some(o=>o.id===t.orderId))return true;
-    if(t.customerId&&t.customerId===c.id)return true;
-    if(t.titularId&&t.titularId===c.id)return true;
-    if(myEmail&&t.email&&String(t.email).trim().toLowerCase()===myEmail)return true;
-    return false;
-  }).sort((a,b)=>a.usado-b.usado);
+  const ordIds=new Set(ords.map(o=>o.id));
+  const tk=S.tickets.filter(t=>meuIngresso(t,c,ordIds)).sort((a,b)=>a.usado-b.usado);
   const pk=(S.pickups||[]).filter(p=>ords.some(o=>o.id===p.orderId)||p.customerId===c.id).sort((a,b)=>(a.status==='retirado')-(b.status==='retirado'));
   const pl=nextPlantao();
   const badge={pago:'st-ok',aguardando:'st-wait',expirado:'st-out'};
-  el.innerHTML=`<h2 class="h3">Carteirinha de sócio</h2>${mem.length?`<div class="mc-soc-list">${mem.map((m,k)=>`<div class="mc-soc-item">
+  el.innerHTML=`${semNet?`<div class="panel" role="status" style="border-color:var(--gold)"><b>Você está sem internet.</b><p class="note" style="margin:4px 0 0">Estes são os ingressos salvos neste aparelho em ${new Date(semNet).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}. O QR funciona normalmente na portaria.</p></div>`:''}<h2 class="h3">Carteirinha de sócio</h2>${mem.length?`<div class="mc-soc-list">${mem.map((m,k)=>`<div class="mc-soc-item">
     <div class="card3d-stage mc-soc-stage" id="mcCardStage${k}">
       <div class="card3d card3d-real" id="mcCard${k}" aria-label="Carteirinha digital Sócio Croco Black de ${esc(m.nome)}">
         <div class="card3d-holo" aria-hidden="true"></div>
         <div class="card3d-glare" aria-hidden="true"></div>
-        <div class="card3d-body">
-          <div class="c3d-top">
-            <div class="c3d-brand">
-              <img src="logo.webp" alt="">
-              <div><b>A.A.A.M.U.</b><span>Medicina Univaço</span></div>
-            </div>
-            <div class="c3d-chip">
-              <svg width="28" height="22" viewBox="0 0 28 22" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="20" rx="4" stroke="rgba(242,194,48,.7)" stroke-width="1.4" fill="rgba(242,194,48,.14)"/><path d="M1 8h8M1 14h8M19 8h8M19 14h8M9 1v20M19 1v20" stroke="rgba(242,194,48,.55)" stroke-width="1.2"/></svg>
-              <span class="c3d-tag">Black</span>
-            </div>
+        <div class="card3d-body cr-body">
+          <span class="cr-nm${String(m.nome||'').length>20?' cr-l':''}">${esc(m.nome)}</span>
+          <div class="cr-meta">
+            <div><small>${socioValido(m)?'Validade':'Venceu em'}</small><b>${esc(m.validade)}</b></div>
+            <div><small>Plano</small><b>${esc(String(m.plano||'').replace(/^s[óo]cio\s+croco\s+/i,'').replace(/^./,x=>x.toUpperCase()))}</b></div>
           </div>
-          <div class="c3d-mid">
-            <div class="c3d-title">SÓCIO CROCO</div>
-            <span class="c3d-nm">${esc(m.nome)}</span>
-          </div>
-          <div class="c3d-foot">
-            <div class="c3d-meta">
-              <div><small>Validade</small><b>${esc(m.validade)}</b></div>
-              <div><small>Plano</small><b><i class="c3d-dot" aria-hidden="true"></i>${esc(m.plano)}</b></div>
-            </div>
-            <div class="c3d-qr c3d-qr-real" id="mq${k}" data-qrfocus="${esc(m.code)}" role="button" tabindex="0" aria-label="Ampliar QR Code da carteirinha Sócio Croco"></div>
-          </div>
+          <div class="c3d-qr c3d-qr-real cr-qr" id="mq${k}" data-qrfocus="${esc(m.code)}" role="button" tabindex="0" aria-label="Ampliar QR Code da carteirinha Sócio Croco"></div>
         </div>
       </div>
     </div>
@@ -2788,7 +2831,8 @@ const colTitleOf=cid=>{
 const brlc=v=>brl(v).replace(/,00$/,'');
 const hasPrice=i=>Number(i?.preco)>0;
 const hasSocioPrice=i=>!!(i&&i.sec!=='socio'&&Number(i.precoSocio)>0&&Number(i.precoSocio)<i.preco);
-const isSocio=()=>!!(me()&&S.members.some(m=>m.customerId===me().id))||Object.keys(cart).some(k=>item(k)?.sec==='socio');
+const socioValido=m=>String(m.validade||'').split('/').reverse().join('-')>=today();
+const isSocio=()=>!!(me()&&S.members.some(m=>m.customerId===me().id&&socioValido(m)))||Object.keys(cart).some(k=>item(k)?.sec==='socio');
 const unitPrice=i=>(isSocio()&&hasSocioPrice(i))?i.precoSocio:i.preco;
 const priceHtml=i=>!hasPrice(i)?`<div class="price" style="font-size:19px;color:var(--mute)">Valor a definir</div>`:hasSocioPrice(i)?`<div class="price price-cmp"><s class="p-old">${brl(i.preco)}</s><span class="p-row"><strong class="p-soc">${brl(i.precoSocio)}</strong><span class="p-lbl">Sócio</span></span></div>`:`<div class="price">${brl(i.preco)}</div>`;
 let sheetProdId='',prodSkelTm=0;
@@ -2929,7 +2973,7 @@ function switchProdTab(apply){
 function renderShop(){
   expire();
   const c3n=$('#c3dName');if(c3n)c3n.textContent=me()?me().nome:'Seu nome aqui';
-  const lst=$('#liveStatusTxt');if(lst)lst.textContent=S.items.some(i=>i.sec==='ingresso'&&avail(i)>0)?'Lote aberto · Crocs Store':'Loja aberta · Crocs Store';
+  const lst=$('#liveStatusTxt');if(lst)lst.textContent=S.items.some(i=>i.sec==='ingresso'&&avail(i)>0&&!eventoPassou(i))?'Lote aberto · Crocs Store':'Loja aberta · Crocs Store';
   document.querySelectorAll('[data-pmode]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.pmode===prodMode)));
   document.querySelectorAll('[data-ctab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.ctab===prodCat)));
   const sub=$('#prodSubtabs');
@@ -2989,12 +3033,17 @@ function renderShop(){
     if(gProd){gProd.hidden=false;gProd.classList.add('in');gProd.setAttribute('aria-labelledby',prodCat==='vestimentas'?'gtab-'+prodGen:'ctab-'+prodCat)}
   }
 
-  for(const s of ['socio','ingresso','produto']){
+  if(!lojaPronta){
+    // com o banco ligado, a loja só aparece com os preços de verdade
+    if(colsWrap)colsWrap.innerHTML='';
+    if(gProd)gProd.hidden=false;
+    if(lojaErro)for(const s of ['socio','ingresso','produto'])$('#g-'+s).innerHTML='<div class="panel empty"><b>A loja não carregou.</b><p class="note">Confira a internet e tente de novo.</p><button type="button" class="b-gold" data-recarregar>Tentar de novo</button></div>';
+  }else for(const s of ['socio','ingresso','produto']){
     if(s==='produto'&&prodMode==='encomenda'&&!curCol)continue;
     // lotes de ingresso esgotados saem da vitrine
     const lista=s==='produto'
       ?(prodMode==='encomenda'?curCol.itens:S.items.filter(i=>i.sec==='produto'&&matchProd(i)))
-      :S.items.filter(i=>i.sec===s&&!(s==='ingresso'&&avail(i)<=0));
+      :S.items.filter(i=>i.sec===s&&!(s==='ingresso'&&(avail(i)<=0||eventoPassou(i))));
     $('#g-'+s).innerHTML=lista.length?lista.map(i=>{
       const enc=isEncomenda(i),a=avail(i),sold=!enc&&a<=0,noPrice=s==='produto'&&!hasPrice(i),maxQ=enc?20:a;
       const bodyVtag=s==='produto'?`<div class="card-vtag">${vendaTagHtml(enc)}</div>`:'';
@@ -3047,9 +3096,12 @@ function renderShop(){
   renderTreinos();
   renderFotos();
   renderContatos();
+  syncCartCount();
+  saveCart();
+}
+function syncCartCount(){
   const qtd=Object.values(cart).reduce((a,b)=>a+b,0);
   {const c=$('#cartCount'),old=+c.textContent||0;c.textContent=qtd;if(qtd>old){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}}$('#cartCount').hidden=!qtd;$('#openCart').setAttribute('aria-label',qtd?`Abrir carrinho, ${qtd} ${qtd===1?'item':'itens'}`:'Abrir carrinho');
-  saveCart();
 }
 let treinoCat='todos';
 function renderTreinos(){
@@ -3613,9 +3665,12 @@ function validate(code){
 /* leitura do QR: câmera ao vivo; se o navegador bloquear, foto pelo celular */
 let camStream=null,camLoop=0,lastCode='',lastAt=0;
 function decodeCanvas(c){const g=c.getContext('2d',{willReadFrequently:true}),d=g.getImageData(0,0,c.width,c.height);const r=window.jsQR&&jsQR(d.data,c.width,c.height,{inversionAttempts:'dontInvert'});return r&&r.data}
+/* o leitor de QR (250 KB) só é baixado por quem abre a Portaria */
+let jsqrP=null;
+const carregarLeitor=()=>window.jsQR?Promise.resolve():jsqrP??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/jsqr.js';s.onload=ok;s.onerror=()=>{jsqrP=null;s.remove();no()};document.head.appendChild(s)});
 async function startScan(){
   primeGateAudio();
-  if(!window.jsQR){toast('Leitor de QR ainda carregando. Tente de novo.');return}
+  try{await carregarLeitor()}catch(e){toast('Não consegui carregar o leitor de QR. Confira a internet e tente de novo.','warn');return}
   try{
     if(!navigator.mediaDevices?.getUserMedia)throw 0;
     camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
@@ -3636,7 +3691,7 @@ function renderGateList(){
   const pEl=$('#gatePickups');
   if(pEl){
     const pks=S.pickups||[];
-    pEl.innerHTML=pks.length?`<table class="stack"><thead><tr><th>Aluno</th><th>Itens para entrega</th><th>Status</th><th></th></tr></thead><tbody>`+pks.map(p=>`<tr><td><b>${esc(p.nome)}</b><br><span class="note">${esc(p.orderId)}</span></td><td>${p.itens.map(x=>`${x.qtd}× ${esc(x.nome)}${x.brinde?' · Brinde':''}`).join('<br>')}</td><td>${p.status==='retirado'?'<span class="st st-out">Retirado</span>':'<span class="st st-ok">Pronto</span>'}</td><td><button class="mini b-lime" data-val="${esc(p.code)}">Simular leitura</button></td></tr>`).join('')+'</tbody></table>':'<p class="note">Nenhuma retirada pendente no plantão.</p>';
+    pEl.innerHTML=pks.length?`<table class="stack"><thead><tr><th>Aluno</th><th>Itens para entrega</th><th>Status</th><th></th></tr></thead><tbody>`+pks.map(p=>`<tr><td><b>${esc(p.nome)}</b><br><span class="note">${esc(p.orderId)}</span></td><td>${p.itens.map(x=>`${x.qtd}× ${esc(x.nome)}${x.brinde?' · Brinde':''}`).join('<br>')}</td><td>${p.status==='retirado'?'<span class="st st-out">Retirado</span>':'<span class="st st-ok">Pronto</span>'}</td><td><button class="mini b-lime" data-val="${esc(p.code)}">${sb?'Dar baixa':'Simular leitura'}</button></td></tr>`).join('')+'</tbody></table>':'<p class="note">Nenhuma retirada pendente no plantão.</p>';
   }
   $('#gateList').innerHTML=S.tickets.length?`<table class="stack"><thead><tr><th>Nome</th><th>Evento</th><th>Status</th><th></th></tr></thead><tbody>`+S.tickets.map(t=>`<tr><td>${esc(t.nome)}</td><td>${esc(t.evento)}</td><td>${t.usado?'<span class="st st-out">Usado</span>':'<span class="st st-ok">Válido</span>'}</td><td>${sb?'':`<button class="mini b-royal" data-val="${esc(t.code)}">Simular leitura</button>`}</td></tr>`).join('')+'</tbody></table>':'<p class="note">Nenhum ingresso vendido ainda. Compre um na loja para testar.</p>';
 }
@@ -3644,7 +3699,7 @@ function renderGate(){
   const ok=S.user&&ROLES[S.user.role].pode.includes('portaria');
   $('#gateOn').hidden=!ok;if(sb){$('#resetTest').hidden=true;$('#gateHelp').hidden=true}
   $('#gateLock').innerHTML=ok?`<div class="who"><span>Validando como <b>${esc(S.user.nome)}</b></span></div>`:`<div class="panel"><p>A portaria precisa de login da equipe (Presidência ou Portaria).</p><a href="#diretoria"><button class="b-royal">Entrar</button></a></div>`;
-  if(ok)renderGateList();
+  if(ok){renderGateList();carregarLeitor().catch(()=>{})}
 }
 
 /* diretoria */
@@ -3687,7 +3742,7 @@ function tProdutos(){
   if(fotoEditId&&!ed){fotoEditId='';fotoDraftCapa=''}
   const capaVal=fotoDraftCapa==='__CLEAR__'?'':(fotoDraftCapa||(ed?.capa||''));
   $('#tabBody').innerHTML=`<form class="panel pl-cfg" id="fPlantao" novalidate>
-     <div class="pl-cfg-hd"><h3>Próximo Plantão de Entrega</h3><span class="st ${pl.configured?'st-ok':'st-wait'}">${pl.configured?'Data definida':'Data a confirmar'}</span></div>
+     <div class="pl-cfg-hd"><h3>Próximo Plantão de Entrega</h3><span class="st ${pl.configured?'st-ok':'st-wait'}">${pl.configured?'Data definida':pl.passou?'A data já passou: marque a próxima':'Data a confirmar'}</span></div>
      <p class="note" style="margin:0 0 12px">Configure a data, o horário e o local do próximo plantão. O aviso aparece automaticamente no carrinho, na confirmação do pedido e em Minha conta para quem comprar produtos em <b>Estoque (Pronta Entrega)</b>.</p>
      <div class="row">
        <div><label for="plData" style="margin-top:0">Data do plantão</label><input id="plData" type="date" value="${esc(cfg.data)}"></div>
@@ -3697,7 +3752,7 @@ function tProdutos(){
      <p class="err" id="plErr"></p>
      <div class="row" style="margin-top:10px;align-items:center">
        <button type="submit" class="b-gold">Salvar plantão</button>
-       ${pl.configured?'<button type="button" class="b-ghost" id="plClear">Limpar data</button>':''}
+       ${pl.configured||pl.passou?'<button type="button" class="b-ghost" id="plClear">Limpar data</button>':''}
      </div>
      <div class="pl-preview"><small>Como aparece para o cliente:</small>${esc(pl.resumo)}</div>
    </form>
@@ -4274,7 +4329,7 @@ function tFin(){
      </div>
      <div class="scroll" id="finVendasWrap">${renderFinVendasTable(F)}</div>
    </div>
-   <div class="panel"><h3 style="font-size:22px;margin-bottom:10px">Por categoria (Caixa)</h3><div class="bars">${byCat.filter(x=>x.e||x.s).map(x=>`${x.e?`<div class="bar"><span>${x.c}</span><i style="width:${x.e/max*100}%"></i><span class="v">+ ${brl(x.e)}</span></div>`:''}${x.s?`<div class="bar"><span>${x.e?'':x.c}</span><i class="out" style="width:${x.s/max*100}%"></i><span class="v">− ${brl(x.s)}</span></div>`:''}`).join('')||'<p class="note">Sem lançamentos neste mês.</p>'}</div><p class="note">Azul: entradas. Vermelho: saídas.</p></div>
+   <div class="panel"><h3 style="font-size:22px;margin-bottom:10px">Por categoria (Caixa)</h3><div class="bars">${byCat.filter(x=>x.e||x.s).map(x=>`${x.e?`<div class="bar"><span>${x.c}</span><i style="width:${x.e/max*100}%"></i><span class="v">+ ${brl(x.e)}</span></div>`:''}${x.s?`<div class="bar"><span>${x.e?'':x.c}</span><i class="out" style="width:${x.s/max*100}%"></i><span class="v">− ${brl(x.s)}</span></div>`:''}`).join('')||'<p class="note">Sem lançamentos neste mês.</p>'}</div><p class="note">Amarelo: entradas. Vermelho: saídas.</p></div>
    <div id="newFin"></div><div id="csvOut"></div>
    <div class="panel scroll"><h3 style="font-size:22px;margin-bottom:10px">Lançamentos do caixa</h3>${L.length?`<table class="stack"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Forma</th><th class="n">Valor</th></tr></thead><tbody>${L.map(f=>`<tr><td>${f.data.split('-').reverse().join('/')}</td><td>${esc(f.desc)}${f.auto?' <span class="st st-wait">automático</span>':''}</td><td>${esc(f.cat)}</td><td>${esc(f.forma)}</td><td class="n" style="color:${f.tipo==='entrada'?'var(--ok)':'var(--bad)'}">${f.tipo==='entrada'?'+':'−'} ${brl(f.valor)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Sem lançamentos no caixa para este período.</p>'}</div>`;
 }
@@ -5646,7 +5701,10 @@ function goSec(id){
   const el=document.getElementById(id);if(!el)return;
   el.querySelectorAll('.rv,.rvg').forEach(x=>x.classList.add('in'));
   setActiveSec(id);
-  if(lenis){lenis.resize();lenis.scrollTo(el,{offset:-hdrOff(),duration:1.0})}
+  // o título para 24 px abaixo do topo, seja qual for o espaço de cima da seção
+  const folga=(parseFloat(getComputedStyle(el).paddingTop)||0)-24;
+  el.style.scrollMarginTop=-folga+'px';
+  if(lenis){lenis.resize();lenis.scrollTo(el,{duration:1.0})}
   else el.scrollIntoView({behavior:BEH(),block:'start'});
 }
 const topo=suave=>{if(lenis){lenis.resize();lenis.scrollTo(0,suave?{duration:1}:{immediate:true})}else scrollTo({top:0,behavior:suave?BEH():'instant'})};
@@ -5696,6 +5754,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-skip]')){e.preventDefault();const m=$('#conteudo');m.focus({preventScroll:true});m.querySelector('.page.on h1,.page.on h2')?.scrollIntoView();return}
   const sl=e.target.closest('a[data-s]');if(sl){haptic(10);if(curPage==='loja'&&location.hash===sl.getAttribute('href')){e.preventDefault();ddSet(false);goSec(sl.dataset.s);return}}
   const tl=e.target.closest('a[href^="#"]');if(tl&&!tl.dataset.s&&location.hash===tl.getAttribute('href')){e.preventDefault();topo(true);return}
+  if(e.target.closest('[data-recarregar]')){lojaErro=false;toast('Carregando a loja…');carregar();return}
   const g2=e.target.closest('[data-go2]');if(g2){e.preventDefault();goSec(g2.dataset.go2);return}
   const zm=e.target.closest('[data-zoom]');if(zm){e.stopPropagation();haptic(10);openImgZoom(zm.dataset.zoom);return}
   const pr=e.target.closest('[data-prod]');if(pr){haptic(10);openProductSheet(pr.dataset.prod);return}
@@ -5918,6 +5977,7 @@ addEventListener('scroll',()=>{if(!secRaf)secRaf=requestAnimationFrame(markSec)}
 setInterval(()=>{const before=S.orders.filter(o=>o.status==='aguardando').length;expire();if(S.orders.filter(o=>o.status==='aguardando').length!==before&&location.hash.slice(1)!=='diretoria')renderShop()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncResBar();if(sb&&curPage==='loja')dbItens().then(()=>{renderShop();if($('#drawer').classList.contains('on')&&view==='cart'&&!document.activeElement?.closest?.('#dBody'))renderCart()},()=>{})}});
 renderAcctBtn();
+syncCartCount();
 route();
 syncResBar();
 /* movimento ao rolar (respeita "reduzir movimento") */
@@ -6054,7 +6114,7 @@ bindCard3d($('#card3dStage'),$('#card3d'),'p-loja',$('#card3dIosHint'));
   };
   const syncPlay=()=>{
     const ok=inView&&!document.hidden&&$('#p-loja').classList.contains('on');
-    if(ok){vid.play().catch(()=>{});if(!reduced&&!rafV)rafV=requestAnimationFrame(drawV)}
+    if(ok&&!navigator.connection?.saveData){vid.play().catch(()=>{});if(!reduced&&!rafV)rafV=requestAnimationFrame(drawV)}
     else vid.pause();
   };
   if('IntersectionObserver' in window){
@@ -6066,7 +6126,7 @@ bindCard3d($('#card3dStage'),$('#card3d'),'p-loja',$('#card3dIosHint'));
 })();
 /* lookbook em vídeo vertical dos produtos: play/pause sob demanda e controle de som */
 (()=>{
-  const sec=$('#lbookProd'),vid=$('#lbookVid'),muteBtn=$('#lbookMute');
+  const sec=$('#lbookProd'),vid=$('#lbookVid'),muteBtn=$('#lbookMute'),vol=$('#lbookVol');
   if(!sec||!vid)return;
   let inView=false;
   const syncPlay=()=>{
@@ -6080,17 +6140,28 @@ bindCard3d($('#card3dStage'),$('#card3d'),'p-loja',$('#card3dIosHint'));
   document.addEventListener('visibilitychange',syncPlay);
   addEventListener('hashchange',syncPlay);
   if(muteBtn){
-    muteBtn.addEventListener('click',()=>{
-      haptic(10);
-      vid.muted=!vid.muted;
-      if(!vid.muted)vid.play().catch(()=>{});
+    /* começa em volume confortável; o iPhone ignora vid.volume (só os botões do aparelho mudam), então lá o controle fica escondido */
+    const VOL_INI=60;
+    vid.volume=VOL_INI/100;
+    const pintaSom=()=>{
       const on=!vid.muted;
+      vol.hidden=!on||(vid.volume===1&&+vol.value<100);
       muteBtn.setAttribute('aria-pressed',String(on));
       muteBtn.setAttribute('aria-label',on?'Silenciar vídeo':'Ativar som do vídeo');
       muteBtn.innerHTML=on
-        ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Silenciar</span>'
+        ?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>'+(vol.hidden?'<span>Silenciar</span>':'')
         :'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>Ativar som</span>';
+    };
+    muteBtn.addEventListener('click',()=>{
+      haptic(10);
+      if(vid.muted&&+vol.value===0){vol.value=VOL_INI;vid.volume=VOL_INI/100}
+      vid.muted=!vid.muted;
+      if(!vid.muted)vid.play().catch(()=>{});
+      pintaSom();
     });
+    vol.addEventListener('input',()=>{vid.volume=vol.value/100});
+    /* no zero, ao soltar, volta para "Ativar som" */
+    vol.addEventListener('change',()=>{if(+vol.value===0){vid.muted=true;pintaSom();muteBtn.focus({preventScroll:true})}});
   }
 })();
 

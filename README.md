@@ -17,6 +17,8 @@ Site da loja da atlética: plano de sócio, ingressos das calouradas e eventos, 
 | `public/fotos/` | Fotos dos produtos (opcional) | Só para pôr fotos |
 | `public/index.html` | O site inteiro: visual, carrinho, portaria, área da diretoria | Só para mudar textos ou o layout |
 | `public/logo.webp` | Logo da atlética | Só se o logo mudar |
+| `public/_headers` | Regras de segurança e cache da hospedagem | Só se o site passar a carregar algo de outro endereço |
+| `public/assets/compartilhar.jpg` | Imagem que aparece quando alguém manda o link no WhatsApp | Se quiser trocar a arte |
 
 ## Como mudar um preço, produto ou ingresso (pelo navegador, sem instalar nada)
 
