@@ -8,6 +8,7 @@ const SHELL = [
   '/vendor/supabase.js',
   '/vendor/qrcode.min.js',
   '/logo.webp',
+  '/carteirinha.webp',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/apple-touch-icon.png'
